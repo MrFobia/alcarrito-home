@@ -13,7 +13,7 @@
     "@fontsource-variable/roboto": "^5.3.1",
     "@react-three/fiber": "^9.8.2",
     "@tailwindcss/vite": "^4.3.5",
-    "antonia-bookcase": "file:../../Documents/sistema-de-dise-o-caos",
+    "antonia-bookcase": "file:./vendor/antonia-bookcase-1.0.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
