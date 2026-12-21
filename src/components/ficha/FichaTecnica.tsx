@@ -1,0 +1,80 @@
+import { useState } from 'react'
+import { Button } from 'antonia-bookcase'
+import type { Product } from '../../data/catalog'
+import { fichaTecnica, type FilaFicha } from '../../data/ficha/ficha-tecnica'
+import { useReveal } from '../useReveal'
+import { useParallax } from '../useParallax'
+import divisor from '../../assets/ficha/ficha-tecnica/divisor.svg'
+
+/** Divisor de 0,5 px de Figma: no ocupa alto, la línea queda centrada en una caja de 0. */
+function Divisor() {
+  return (
+    <div aria-hidden="true" className="relative h-0 w-full shrink-0">
+      <img src={divisor} alt="" className="absolute inset-x-0 -top-[0.25px] block h-[0.5px] w-full max-w-none" />
+    </div>
+  )
+}
+
+function Columna({ filas }: { filas: FilaFicha[] }) {
+  return (
+    <dl className="flex w-[316px] flex-col gap-3">
+      {filas.map(([k, v], i) => (
+        <div key={k} className="flex flex-col gap-3">
+          {i > 0 && <Divisor />}
+          <div className="flex items-center justify-between gap-4">
+            <dt className="text-[13px] font-normal leading-5 text-[#99a3b2]">{k}</dt>
+            <dd className="text-right text-[13px] font-semibold leading-5 text-white">{v}</dd>
+          </div>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+const callout = 'absolute w-[216px] rounded-2xl border border-[#ffffff24] bg-[#12141a9e] px-4 py-3 text-center backdrop-blur-[12px] transition-transform duration-200 ease-out'
+
+/**
+ * Sección 03 · Lente desmontable + ficha técnica sin cajas (Figma 3307:2244). Foto con parallax y etiquetas de cristal,
+ * como la escena destacada del home. Solo se pinta si el producto tiene datos.
+ */
+export function FichaTecnica({ product }: { product: Product }) {
+  const datos = fichaTecnica[product.id]
+  const ref = useReveal<HTMLElement>()
+  const { box, img, tag } = useParallax()
+  const [completa, setCompleta] = useState(false)
+
+  if (!datos) return null
+  const extra = datos.filasExtra ?? []
+  const filas = completa ? [...datos.filas, ...extra] : datos.filas
+  const mitad = Math.ceil(filas.length / 2)
+
+  return (
+    <section ref={ref} aria-label="Ficha técnica" className="reveal mx-auto flex min-h-[580px] max-w-[1440px] items-start gap-12 px-14 py-16">
+      <div ref={box} className="relative h-[452px] w-[616px] shrink-0 overflow-hidden rounded-[24px] bg-[#0f1217]">
+        <img ref={img} src={datos.imagen} alt={datos.alt} className="absolute inset-0 size-full object-cover transition-transform duration-200 ease-out will-change-transform" />
+        <div ref={tag(0)} className={`${callout} left-6 top-6`}>
+          <p className="text-[11px] font-medium leading-5 text-[#9ca3af]">{datos.etiquetas[0].label}</p>
+          <p className="mt-1 text-[13px] font-semibold leading-5 text-[#fefefe]">{datos.etiquetas[0].texto}</p>
+        </div>
+        <div ref={tag(1)} className={`${callout} bottom-6 right-6`}>
+          <p className="text-[11px] font-medium leading-5 text-[#9ca3af]">{datos.etiquetas[1].label}</p>
+          <p className="mt-1 text-[13px] font-semibold leading-5 text-[#fefefe]">{datos.etiquetas[1].texto}</p>
+        </div>
+      </div>
+
+      <div className="flex w-[664px] flex-col items-start gap-[18px]">
+        <p className="text-[11px] font-semibold leading-5 tracking-[0.1em] text-[#9ca3af]">{datos.eyebrow}</p>
+        <h2 className="text-[30px] font-medium leading-[39px] tracking-[-0.01em] text-white">{datos.titulo}</h2>
+        <div className="flex gap-8">
+          <Columna filas={filas.slice(0, mitad)} />
+          {filas.length > mitad && <Columna filas={filas.slice(mitad)} />}
+        </div>
+        {extra.length > 0 && (
+          <Button variant="tertiary" size="sm" aria-expanded={completa} onClick={() => setCompleta((v) => !v)}>
+            {completa ? 'Ver menos' : 'Ver ficha técnica completa'}
+          </Button>
+        )}
+      </div>
+    </section>
+  )
+}

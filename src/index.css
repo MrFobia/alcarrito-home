@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource-variable/roboto";
+
+/*
+ * Tokens, fuentes y utilidades de los componentes: antonia-bookcase/style.css (se importa en main.tsx).
+ * Los alias de abajo apuntan a variables de CAOS. Los pocos valores sin variable (los que el archivo de Figma usa
+ * como literales: gris de apoyo, estrella, cristal) quedan aquí, con el nombre con que Figma los usa.
+ */
+:root:root {
+  /* Figma: typography/family/primary = Roboto. Se cambia la variable para que también la usen los componentes de CAOS. */
+  --ds-primitives-typography-family-primary: "Roboto Variable", "Roboto";
+  --ds-primitives-typography-family-secondary: "Roboto Variable", "Roboto";
+  /* El style.css de CAOS redefine --font-sans con la pila del sistema y, al importarse después, ganaría. */
+  --font-sans: "Roboto Variable", "Roboto", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-sans: "Roboto Variable", "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--color-ds-primitives-color-primary-n01);
+  --color-card: var(--color-ds-primitives-color-primary-g14);
+  --color-line: var(--color-ds-primitives-color-primary-g12);
+  --color-field: var(--color-ds-primitives-color-primary-g11);
+  --color-label: var(--color-ds-primitives-color-primary-g05);
+  --color-nav: var(--color-ds-primitives-color-primary-g08);
+  --color-spec: var(--color-ds-primitives-color-primary-g09);
+  --color-body: var(--color-ds-primitives-color-primary-g06);
+  --color-ink: var(--color-ds-primitives-color-primary-g01);
+  --color-ink-btn: var(--color-ds-primitives-color-primary-g13);
+  --color-underline: var(--color-ds-primitives-color-primary-g10);
+  --color-accent: var(--color-ds-primitives-color-tertiary-m02);
+  --color-accent-ink: var(--color-ds-primitives-color-tertiary-m06);
+  --color-brand: var(--color-ds-primitives-color-tertiary-m03);
+  --color-link: var(--color-ds-primitives-color-secondary-a03);
+  --color-info: var(--color-ds-primitives-color-information-ai02);
+  --color-info-ink: var(--color-ds-primitives-color-information-ai06);
+  /* Sin variable en CAOS: literales del archivo de Figma. */
+  --color-sub: #c7ccd6;
+  --color-meta: #ccd1db;
+  --color-star: #ffc83d;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Info Glass de las cards de producto (Figma 3137:2606 y 3137:2684). */
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: #14171c9e;
+  border: 1px solid #ffffff47;
+  box-shadow: 0 8px 10px #00000042;
+}
+.glass-sm {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: #14171c8a;
+  border: 1px solid #ffffff3d;
+  box-shadow: 0 6px 18px #00000038;
+}
+/* Dock flotante (Figma 3460:12006). */
+.glass-dock {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: #14171cb8;
+  border: 1px solid #ffffff2e;
+  box-shadow: 0 6px 18px #0000003d;
+}
+
+/*
+ * Extensión de la card de producto en hover y con foco dentro (Figma: ON_HOVER → variante Hover, con las acciones
+ * Button 0,3 s). El panel crece (grid 0fr → 1fr) y su contenido aparece; en pantallas táctiles queda expandido.
+ */
+.pc-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease-out; }
+.pc-more > div { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .25s ease-out; }
+.pc-rating { opacity: 0; transition: opacity .25s ease-out; }
+.pcard-lg .pc-panel { transition: padding-block .3s ease-out; }
+/* el panel va dentro del padding de 24 px del Card de CAOS: 0 = margen 24, -12 = margen 12 */
+.pcard-sm .pc-panel { left: 0; right: 0; bottom: 0; transition: left .3s ease-out, right .3s ease-out, bottom .3s ease-out; }
+.pcard:hover .pc-more, .pcard:focus-within .pc-more { grid-template-rows: 1fr; }
+.pcard:hover .pc-more > div, .pcard:focus-within .pc-more > div, .pcard:hover .pc-rating, .pcard:focus-within .pc-rating { opacity: 1; }
+.pcard-lg:hover .pc-panel, .pcard-lg:focus-within .pc-panel { padding-block: 14px; }
+.pcard-sm:hover .pc-panel, .pcard-sm:focus-within .pc-panel { left: -12px; right: -12px; bottom: -12px; }
+@media (hover: none) {
+  .pcard .pc-more { grid-template-rows: 1fr; }
+  .pcard .pc-more > div, .pcard .pc-rating { opacity: 1; }
+  .pcard-lg .pc-panel { padding-block: 14px; }
+  .pcard-sm .pc-panel { left: -12px; right: -12px; bottom: -12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-more, .pc-more > div, .pc-rating, .pcard-lg .pc-panel, .pcard-sm .pc-panel { transition: none; }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+.animate-fade-up { animation: fade-up .5s ease both; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.animate-pop { animation: pop .45s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
