@@ -7,8 +7,9 @@ export async function compartir(data: { title: string; text: string }, notify: (
       await navigator.clipboard.writeText(url)
       notify('Enlace copiado')
     }
-  } catch {
-    /* el usuario canceló */
+  } catch (e) {
+    // Cancelar el menú del sistema no es un error; lo demás sí se avisa.
+    if (!(e instanceof DOMException && e.name === 'AbortError')) notify('No se pudo compartir. Copia el enlace desde la barra del navegador')
   }
 }
 

@@ -1,176 +1,8 @@
-import type { DatosConoce } from '../conoce'
 import type { DatosFichaTecnica } from '../ficha-tecnica'
-import { allProducts } from '../../catalog'
-
-/** Datos de relleno (por validar) de las secciones 02 y 03 para el grupo «accesorios». Las fotos `-uso` y `-oscura` se generan a partir de `src/assets/ficha/relleno/prompts.json`; se referencian con `new URL` para no romper el build mientras faltan. */
-
-export const conoceaccesorios: Record<string, DatosConoce> = {
-  sd64: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Guarda cientos de fotos y videos',
-        demo: 'Ver en uso · 0:14',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/sd64-uso.jpg', import.meta.url).href,
-        alt: 'Manos sosteniendo una tarjeta SD junto a una cámara',
-        etiqueta: 'CAPACIDAD · 64 GB',
-        texto: 'Más de 9 h de video HD · 00:14',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Escritura rápida y sin pausas',
-        demo: 'Ver en uso · 0:12',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/sd64-oscura.jpg', import.meta.url).href,
-        alt: 'Tarjeta SD negra sobre piedra oscura',
-        etiqueta: 'VELOCIDAD · CLASE 10',
-        texto: 'Hasta 80 MB/s en lectura · 00:12',
-      },
-      {
-        id: 'producto',
-        titulo: 'Compatible con tu cámara',
-        demo: 'Ver en uso · 0:11',
-        imagen: allProducts.sd64!.image,
-        alt: 'Tarjeta SD negra de frente',
-        etiqueta: 'FORMATO · SD / SDXC',
-        texto: 'Funciona en cámaras y lectores · 00:11',
-      },
-    ],
-  },
-  sdUhs: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Mejor para video y ráfagas',
-        demo: 'Ver en uso · 0:15',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/sd64-uso.jpg', import.meta.url).href,
-        alt: 'Manos sosteniendo una tarjeta SD junto a una cámara',
-        etiqueta: 'VELOCIDAD · UHS-I U3',
-        texto: 'Graba 4K sin cortes · 00:15',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Archivos grandes sin esperas',
-        demo: 'Ver en uso · 0:12',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/sd64-oscura.jpg', import.meta.url).href,
-        alt: 'Tarjeta SD negra sobre piedra oscura',
-        etiqueta: 'TRANSFERENCIA · 95 MB/S',
-        texto: 'Pasa tus tomas al computador rápido · 00:12',
-      },
-      {
-        id: 'producto',
-        titulo: 'Tarjeta de 64 GB para viajar',
-        demo: 'Ver en uso · 0:13',
-        imagen: allProducts.sdUhs!.image,
-        alt: 'Tarjeta SD negra de frente',
-        etiqueta: 'CAPACIDAD · 64 GB',
-        texto: 'Espacio para todo el viaje · 00:13',
-      },
-    ],
-  },
-  bolsoDV: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Tu cámara protegida en el camino',
-        demo: 'Ver en uso · 0:18',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/bolsoDV-uso.jpg', import.meta.url).href,
-        alt: 'Viajero con el bolso de cámara cruzado',
-        etiqueta: 'PROTECCIÓN · ACOLCHADO INTERNO',
-        texto: 'Absorbe golpes y roces · 00:18',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Todo a la mano',
-        demo: 'Ver en uso · 0:15',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/bolsoDV-oscura.jpg', import.meta.url).href,
-        alt: 'Bolso gris acolchado sobre piedra oscura',
-        etiqueta: 'ORGANIZACIÓN · DIVISORES AJUSTABLES',
-        texto: 'Cámara, lente y accesorios · 00:15',
-      },
-      {
-        id: 'producto',
-        titulo: 'Cómodo en jornadas largas',
-        demo: 'Ver en uso · 0:14',
-        imagen: allProducts.bolsoDV!.image,
-        alt: 'Bolso gris de cámara de frente',
-        etiqueta: 'COMODIDAD · CORREA ACOLCHADA',
-        texto: 'Reparte el peso en el hombro · 00:14',
-      },
-    ],
-  },
-  bolsoCompacto: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Ligero para el viaje',
-        demo: 'Ver en uso · 0:16',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/bolsoDV-uso.jpg', import.meta.url).href,
-        alt: 'Viajero con el bolso cruzado en una calle empedrada',
-        etiqueta: 'PESO · SOLO 540 G',
-        texto: 'Ideal para llevarlo todo el día · 00:16',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Agua afuera, cámara adentro',
-        demo: 'Ver en uso · 0:14',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/bolsoDV-oscura.jpg', import.meta.url).href,
-        alt: 'Bolso gris acolchado sobre piedra oscura',
-        etiqueta: 'PROTECCIÓN · RESISTENTE AL AGUA',
-        texto: 'Tela y cremalleras sellada · 00:14',
-      },
-      {
-        id: 'producto',
-        titulo: 'Compacto y organizado',
-        demo: 'Ver en uso · 0:13',
-        imagen: allProducts.bolsoCompacto!.image,
-        alt: 'Bolso gris compacto de frente',
-        etiqueta: 'ORGANIZACIÓN · COMPARTIMENTOS',
-        texto: 'Cámara, tarjetas y cables · 00:13',
-      },
-    ],
-  },
-  kitBaterias: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Una batería siempre lista',
-        demo: 'Ver en uso · 0:15',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/kitBaterias-uso.jpg', import.meta.url).href,
-        alt: 'Hombre con su cámara y una batería de repuesto con su cargador sobre la mesa',
-        etiqueta: 'REPUESTO · 2 BATERÍAS',
-        texto: 'Cambia y sigue grabando · 00:15',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Carga las dos a la vez',
-        demo: 'Ver en uso · 0:13',
-        imagen: new URL('../../../assets/ficha/relleno/accesorios/kitBaterias-oscura.jpg', import.meta.url).href,
-        alt: 'Baterías y cargador doble sobre piedra oscura',
-        etiqueta: 'CARGADOR · DOBLE POR USB-C',
-        texto: 'Listas en unas 2 horas · 00:13',
-      },
-      {
-        id: 'producto',
-        titulo: 'Todo lo que necesitas para la sesión',
-        demo: 'Ver en uso · 0:14',
-        imagen: allProducts.kitBaterias!.image,
-        alt: 'Cámara, baterías y accesorios sobre fondo claro',
-        etiqueta: 'KIT · BATERÍAS RECARGABLES',
-        texto: 'Más horas de grabación · 00:14',
-      },
-    ],
-  },
-}
 
 export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
   sd64: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/accesorios/sd64-oscura.jpg', import.meta.url).href,
     alt: 'Tarjeta SD negra sobre piedra oscura con luz lateral cálida',
     etiquetas: [
@@ -198,8 +30,7 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
     ],
   },
   sdUhs: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/accesorios/sd64-oscura.jpg', import.meta.url).href,
     alt: 'Tarjeta SD negra sobre piedra oscura con luz lateral cálida',
     etiquetas: [
@@ -227,8 +58,7 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
     ],
   },
   bolsoDV: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/accesorios/bolsoDV-oscura.jpg', import.meta.url).href,
     alt: 'Bolso gris oscuro acolchado sobre piedra oscura con luz lateral',
     etiquetas: [
@@ -256,8 +86,7 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
     ],
   },
   bolsoCompacto: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/accesorios/bolsoDV-oscura.jpg', import.meta.url).href,
     alt: 'Bolso gris oscuro acolchado sobre piedra oscura con luz lateral',
     etiquetas: [
@@ -285,8 +114,7 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
     ],
   },
   kitBaterias: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/accesorios/kitBaterias-oscura.jpg', import.meta.url).href,
     alt: 'Dos baterías recargables y un cargador doble sobre piedra oscura con luz lateral',
     etiquetas: [

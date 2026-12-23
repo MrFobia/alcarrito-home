@@ -1,208 +1,8 @@
-import type { DatosConoce } from '../conoce'
 import type { DatosFichaTecnica } from '../ficha-tecnica'
-import { allProducts } from '../../catalog'
-
-/** Datos de relleno (por validar) de las secciones 02 y 03 para el grupo «tecnologia». Las fotos `-uso` y `-oscura` se generan a partir de `src/assets/ficha/relleno/prompts.json`; se referencian con `new URL` para no romper el build mientras faltan. */
-
-export const conocetecnologia: Record<string, DatosConoce> = {
-  studio: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Silencio en cualquier lugar',
-        demo: 'Ver en uso · 0:22',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/studio-uso.jpg', import.meta.url).href,
-        alt: 'Mujer con los audífonos puestos mientras trabaja en una laptop en una oficina luminosa',
-        etiqueta: 'ACÚSTICA · ANC ADAPTATIVA',
-        texto: 'Cancelación que se ajusta al ruido · 00:22',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Comodidad para todo el día',
-        demo: 'Ver en uso · 0:18',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/studio-oscura.jpg', import.meta.url).href,
-        alt: 'Audífonos negros con almohadillas acolchadas sobre una superficie de piedra oscura',
-        etiqueta: 'ERGONOMÍA · ALMOHADILLAS MEMORY',
-        texto: 'Cojines suaves y diadema ligera · 00:18',
-      },
-      {
-        id: 'producto',
-        titulo: 'Batería para toda la semana',
-        demo: 'Ver en uso · 0:26',
-        imagen: allProducts.studio!.image,
-        alt: 'Audífonos negros de frente sobre fondo claro',
-        etiqueta: 'AUTONOMÍA · 40 H POR CARGA',
-        texto: 'Carga rápida por USB-C · 00:26',
-      },
-    ],
-  },
-  parlante: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Música en cada plan',
-        demo: 'Ver en uso · 0:19',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/parlante-uso.jpg', import.meta.url).href,
-        alt: 'Parlante naranja en un parque',
-        etiqueta: 'SONIDO · 10 W ESTÉREO',
-        texto: 'Volumen que llena el parque · 00:19',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Cabe donde lo lleves',
-        demo: 'Ver en uso · 0:14',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/parlante-oscura.jpg', import.meta.url).href,
-        alt: 'Parlante naranja de tela sobre fondo oscuro',
-        etiqueta: 'DISEÑO · TELA Y CORREA',
-        texto: 'Compacto, con correa de agarre · 00:14',
-      },
-      {
-        id: 'producto',
-        titulo: 'Hasta 12 horas sin cable',
-        demo: 'Ver en uso · 0:21',
-        imagen: allProducts.parlante!.image,
-        alt: 'Parlante naranja de frente',
-        etiqueta: 'AUTONOMÍA · 12 H DE MÚSICA',
-        texto: 'Carga por USB-C · 00:21',
-      },
-    ],
-  },
-  parlanteAtelier: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Un sonido que llena la sala',
-        demo: 'Ver en uso · 0:23',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/parlanteAtelier-uso.jpg', import.meta.url).href,
-        alt: 'Parlante hexagonal en una sala',
-        etiqueta: 'SONIDO · 360° ESTÉREO',
-        texto: 'Audio envolvente desde un solo punto · 00:23',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Diseño que decora tu espacio',
-        demo: 'Ver en uso · 0:16',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/parlanteAtelier-oscura.jpg', import.meta.url).href,
-        alt: 'Parlante hexagonal sobre madera oscura',
-        etiqueta: 'DISEÑO · TELA FACETADA',
-        texto: 'Forma hexagonal en tela mate · 00:16',
-      },
-      {
-        id: 'producto',
-        titulo: 'Conéctalo sin complicaciones',
-        demo: 'Ver en uso · 0:20',
-        imagen: allProducts.parlanteAtelier!.image,
-        alt: 'Parlante hexagonal de frente',
-        etiqueta: 'CONEXIÓN · BLUETOOTH Y WI-FI',
-        texto: 'Emparejado en segundos · 00:20',
-      },
-    ],
-  },
-  camara: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Revela el momento al instante',
-        demo: 'Ver en uso · 0:17',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/camara-uso.jpg', import.meta.url).href,
-        alt: 'Joven con la cámara instantánea en una terraza',
-        etiqueta: 'REVELADO · FOTO EN 90 SEGUNDOS',
-        texto: 'La foto sale en tus manos · 00:17',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Luz justa con el flash integrado',
-        demo: 'Ver en uso · 0:13',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/camara-oscura.jpg', import.meta.url).href,
-        alt: 'Cámara instantánea lila sobre fondo oscuro',
-        etiqueta: 'FLASH · AUTOMÁTICO',
-        texto: 'Ajusta la luz de cada toma · 00:13',
-      },
-      {
-        id: 'producto',
-        titulo: 'Tan simple como apuntar',
-        demo: 'Ver en uso · 0:15',
-        imagen: allProducts.camara!.image,
-        alt: 'Cámara instantánea lila de frente',
-        etiqueta: 'USO · UN SOLO BOTÓN',
-        texto: 'Apunta, encuadra y dispara · 00:15',
-      },
-    ],
-  },
-  mirrorless: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Encuadra con control total',
-        demo: 'Ver en uso · 0:25',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/mirrorless-uso.jpg', import.meta.url).href,
-        alt: 'Fotógrafo usando la cámara en una calle',
-        etiqueta: 'CONTROL · DIALES MANUALES',
-        texto: 'Ajustes a un giro · 00:25',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Cambia de lente en segundos',
-        demo: 'Ver en uso · 0:19',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/mirrorless-oscura.jpg', import.meta.url).href,
-        alt: 'Cámara y lente desmontado sobre piedra oscura',
-        etiqueta: 'BAYONETA · LENTE INTERCAMBIABLE',
-        texto: 'Del retrato al paisaje · 00:19',
-      },
-      {
-        id: 'producto',
-        titulo: 'Detalle que se nota al ampliar',
-        demo: 'Ver en uso · 0:22',
-        imagen: allProducts.mirrorless!.image,
-        alt: 'Cámara mirrorless negra de frente',
-        etiqueta: 'SENSOR · 24 MP APS-C',
-        texto: 'Más nitidez con poca luz · 00:22',
-      },
-    ],
-  },
-  kitCreador: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Grábate con audio limpio',
-        demo: 'Ver en uso · 0:24',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/kitCreador-uso.jpg', import.meta.url).href,
-        alt: 'Creadora grabándose con la cámara y el micrófono',
-        etiqueta: 'AUDIO · MICRÓFONO DIRECCIONAL',
-        texto: 'Voz clara sin ruido de fondo · 00:24',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Todo listo desde la caja',
-        demo: 'Ver en uso · 0:18',
-        imagen: new URL('../../../assets/ficha/relleno/tecnologia/kitCreador-oscura.jpg', import.meta.url).href,
-        alt: 'Cámara, trípode y micrófono sobre fondo oscuro',
-        etiqueta: 'KIT · 3 PIEZAS INCLUIDAS',
-        texto: 'Cámara, trípode y micrófono · 00:18',
-      },
-      {
-        id: 'producto',
-        titulo: 'Un set completo para crear',
-        demo: 'Ver en uso · 0:21',
-        imagen: allProducts.kitCreador!.image,
-        alt: 'Piezas del kit alineadas sobre fondo claro',
-        etiqueta: 'CONTENIDO · BATERÍAS Y TARJETA',
-        texto: 'Con baterías y tarjeta SD · 00:21',
-      },
-    ],
-  },
-}
 
 export const fichatecnologia: Record<string, DatosFichaTecnica> = {
   studio: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/tecnologia/studio-oscura.jpg', import.meta.url).href,
     alt: 'Audífonos negros sobre una superficie de piedra oscura con luz lateral cálida',
     etiquetas: [
@@ -231,8 +31,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
     ],
   },
   parlante: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/tecnologia/parlante-oscura.jpg', import.meta.url).href,
     alt: 'Parlante naranja de tela sobre una superficie de madera oscura con luz lateral',
     etiquetas: [
@@ -260,8 +59,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
     ],
   },
   parlanteAtelier: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/tecnologia/parlanteAtelier-oscura.jpg', import.meta.url).href,
     alt: 'Parlante hexagonal negro sobre una mesa de madera oscura con luz lateral',
     etiquetas: [
@@ -290,8 +88,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
     ],
   },
   camara: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/tecnologia/camara-oscura.jpg', import.meta.url).href,
     alt: 'Cámara instantánea lila sobre una superficie oscura con fotos reveladas',
     etiquetas: [
@@ -319,8 +116,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
     ],
   },
   mirrorless: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/tecnologia/mirrorless-oscura.jpg', import.meta.url).href,
     alt: 'Cámara mirrorless negra y su lente sobre piedra oscura con luz lateral cálida',
     etiquetas: [
@@ -349,8 +145,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
     ],
   },
   kitCreador: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/tecnologia/kitCreador-oscura.jpg', import.meta.url).href,
     alt: 'Cámara, trípode y micrófono sobre piedra oscura con luz lateral cálida',
     etiquetas: [

@@ -7,15 +7,16 @@ import { useCart } from '../../cart'
 import { CarritoEnDock } from '../Dock'
 import { DockPill } from '../DockPill'
 import { compartir } from '../../compartir'
+import type { Seleccion } from './useSeleccion'
 import { TABLET, useMedia } from '../../useMedia'
 
 /**
  * Dock flotante acompañante (Figma 3328:1514): píldora de cristal abajo y centrada con el avatar del producto,
- * «nombre · precio», «Agregar al carrito» y «Compartir». Aparece cuando el botón «Agregar al carrito» de la sección 01
+ * nombre, precio y variante elegida, «Agregar al carrito» y «Compartir». Aparece cuando el botón «Agregar al carrito» de la sección 01
  * (`#ficha-agregar`) sale de la vista hacia arriba y se oculta al volver. Con movimiento reducido no anima.
  * Al agregar algo desde la ficha muestra la confirmación y luego se queda con el carrito, también arriba.
  */
-export function DockFicha({ product: p }: { product: Product }) {
+export function DockFicha({ product: p, seleccion: sel }: { product: Product; seleccion: Seleccion }) {
   const { add, notify, bump, count } = useCart()
   const tablet = useMedia(TABLET)
   const [bumpInicial] = useState(bump)
@@ -49,17 +50,12 @@ export function DockFicha({ product: p }: { product: Product }) {
             <Icon name="close" size={12} />
           </button>
         </div>
-        {tablet ? (
-          <p className="w-[192px] truncate text-[15px] font-medium leading-5 text-white">
-            {shortName[p.id] ?? p.name} · {formatCOP(p.price)}
-          </p>
-        ) : (
-          <p className="min-w-0 flex-1 text-[14px] font-medium leading-5 text-white">
-            <span className="block truncate">{shortName[p.id] ?? p.name}</span>
-            <span className="block font-semibold">{formatCOP(p.price)}</span>
-          </p>
-        )}
-        <Button size="sm" onClick={() => add(p)} aria-label={`Agregar al carrito: ${p.name}`}>{tablet ? 'Agregar al carrito' : 'Agregar'}</Button>
+        {/* El precio va en su propia línea: con nombres largos se cortaba. */}
+        <p className="min-w-0 flex-1 text-[14px] font-medium leading-5 text-white tablet:w-[220px] tablet:flex-none">
+          <span className="block truncate">{shortName[p.id] ?? p.name}</span>
+          <span className="block truncate"><span className="font-semibold">{formatCOP(sel.price * sel.qty)}</span>{(sel.qty > 1 || (tablet && sel.variant)) && <span className="text-[12px] font-normal text-sub"> · {[sel.qty > 1 && `${sel.qty} unidades`, tablet && sel.variant].filter(Boolean).join(' · ')}</span>}</span>
+        </p>
+        <Button size="sm" onClick={() => sel.validar() && add(sel.producto, sel.qty)} aria-label={sel.falta ? undefined : `Agregar al carrito: ${p.name}`}>{sel.falta ? 'Elegir talla' : tablet ? 'Agregar al carrito' : 'Agregar'}</Button>
         {tablet ? (
           <Button size="sm" variant="secondary" onClick={share}>Compartir</Button>
         ) : (

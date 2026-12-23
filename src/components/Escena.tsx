@@ -137,7 +137,7 @@ export function Escena() {
   const [active, setActive] = useState<string | null>(products.lampara.id)
 
   return (
-    <section ref={ref} className="reveal mx-auto flex max-w-[1440px] flex-col gap-5 overflow-x-clip px-canva pb-10 pt-8 tablet:gap-7 wide:gap-[52px] wide:pb-[84px]">
+    <section ref={ref} className="reveal mx-auto flex max-w-[1440px] flex-col gap-5 overflow-x-clip px-canva pb-10 pt-8 tablet:gap-7 wide:pb-[84px]">
       <div className="flex flex-col items-start gap-4 tablet:flex-row tablet:items-end tablet:justify-between">
         <h2 className="text-balance pb-[2px] text-[24px] font-medium leading-[32px] tablet:text-[32px] tablet:leading-[44px] tracking-[-0.32px]">Un espacio curado. Cada objeto, a un clic.</h2>
         <Button variant="secondary" size="sm" href="#">Ver las 3 piezas</Button>

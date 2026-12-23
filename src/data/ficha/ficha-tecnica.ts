@@ -6,7 +6,6 @@ import lente from '../../assets/ficha/ficha-tecnica/lente.jpg'
 export type FilaFicha = [clave: string, valor: string]
 
 export type DatosFichaTecnica = {
-  eyebrow: string
   titulo: string
   imagen: string
   alt: string
@@ -24,8 +23,7 @@ export const fichaTecnica: Record<string, DatosFichaTecnica> = {
   ...fichahogar,
   ...fichaaccesorios,
   camaraDV: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: lente,
     alt: 'Cámara con su lente gran angular desmontado',
     etiquetas: [

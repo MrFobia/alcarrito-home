@@ -29,6 +29,8 @@ export type Product = {
   oldPrice?: number
   image: string
   meta: string
+  /** Variante elegida en la ficha («1 L · Verde»); solo en las líneas del carrito. */
+  variant?: string
   rating: number
   category: Category
 }
@@ -50,6 +52,9 @@ export const products: Record<string, Product> = {
 
 /** Todos los productos con ficha: los del home y los de la ficha de Figma (cámara DV HD y accesorios). */
 export const allProducts: Record<string, Product> = { ...products, ...productosFicha }
+
+/** Identifica una línea del carrito: el mismo producto en dos variantes son dos líneas. */
+export const lineKey = (p: Product) => (p.variant ? `${p.id}|${p.variant}` : p.id)
 
 export const searchable = Object.values(allProducts)
 export const findProduct = (id: string): Product | undefined => allProducts[id]

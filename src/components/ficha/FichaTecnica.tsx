@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from 'antonia-bookcase'
 import type { Product } from '../../data/catalog'
 import { fichaTecnica, type FilaFicha } from '../../data/ficha/ficha-tecnica'
+import { TituloFicha } from '../ui'
 import { useReveal } from '../useReveal'
 import { useParallax } from '../useParallax'
 import divisor from '../../assets/ficha/ficha-tecnica/divisor.svg'
@@ -49,7 +50,7 @@ export function FichaTecnica({ product }: { product: Product }) {
   const mitad = Math.ceil(filas.length / 2)
 
   return (
-    <section ref={ref} aria-label="Ficha técnica" className="reveal mx-auto grid max-w-[1440px] items-start gap-6 px-canva py-8 desktop:min-h-[580px] desktop:grid-cols-[616fr_664fr] desktop:gap-12 desktop:py-16">
+    <section ref={ref} aria-label="Ficha técnica" className="reveal mx-auto grid max-w-[1440px] items-start gap-5 px-canva py-8 tablet:gap-7 desktop:min-h-[580px] desktop:grid-cols-[616fr_664fr] desktop:gap-12 desktop:py-16">
       <div ref={box} className="relative h-[300px] w-full tablet:h-[452px] overflow-hidden rounded-[24px] bg-[#0f1217]">
         <img ref={img} src={datos.imagen} alt={datos.alt} className="absolute inset-0 size-full object-cover transition-transform duration-200 ease-out will-change-transform" />
         <div ref={tag(0)} className={`${callout} left-3 top-3 tablet:left-6 tablet:top-6`}>
@@ -63,9 +64,9 @@ export function FichaTecnica({ product }: { product: Product }) {
       </div>
 
       <div className="flex min-w-0 flex-col items-start gap-[18px]">
-        <p className="text-[11px] font-semibold leading-5 tracking-[0.1em] text-[#9ca3af]">{datos.eyebrow}</p>
-        <h2 className="text-[24px] font-medium leading-[32px] tablet:text-[30px] tablet:leading-[39px] tracking-[-0.01em] text-white">{datos.titulo}</h2>
-        <div className="grid w-full gap-3 tablet:grid-cols-2 tablet:gap-8 desktop:grid-cols-1 desktop:gap-3 wide:grid-cols-2 wide:gap-8">
+        <TituloFicha>{datos.titulo}</TituloFicha>
+        {/* 18 px de separación de la columna + 2 o 10 = 20 en móvil y 28 desde tablet, como las demás secciones. */}
+        <div className="mt-0.5 grid w-full tablet:mt-2.5 gap-3 tablet:grid-cols-2 tablet:gap-8 desktop:grid-cols-1 desktop:gap-3 wide:grid-cols-2 wide:gap-8">
           <Columna filas={filas.slice(0, mitad)} />
           {/* Con las columnas apiladas, el divisor que las une. */}
           {filas.length > mitad && <div className="tablet:hidden desktop:block wide:hidden"><Divisor /></div>}

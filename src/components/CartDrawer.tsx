@@ -1,5 +1,5 @@
 import { Modal, NumberPicker } from 'antonia-bookcase'
-import { formatCOP } from '../data/catalog'
+import { formatCOP, lineKey } from '../data/catalog'
 import { useCart } from '../cart'
 import { compartirCarrito } from '../compartir'
 import { TABLET, useMedia } from '../useMedia'
@@ -20,12 +20,15 @@ export function CartDrawer() {
     >
       {lines.length === 0 && <p className="text-[14px] font-light text-sub">Aún no tienes productos. Explora el feed y agrega lo que te guste.</p>}
       {lines.map(({ product: p, qty }) => (
-        <div key={p.id} className="flex gap-4">
+        <div key={lineKey(p)} className="flex gap-4">
           <img src={p.image} alt="" className="size-20 rounded-xl object-cover" />
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
-            <p className="text-[14px]">{p.name}</p>
+            <div>
+              <p className="text-[14px]">{p.name}</p>
+              {p.variant && <p className="text-[12px] leading-5 text-sub">{p.variant}</p>}
+            </div>
             <div className="flex items-center justify-between gap-2">
-              <NumberPicker size="md" aria-label={`Cantidad de ${p.name}`} min={0} value={qty} onValueChange={(v) => setQty(p.id, v ?? 0)} decrementLabel="Menos" incrementLabel="Más" className="w-[132px]" />
+              <NumberPicker size="md" aria-label={`Cantidad de ${p.name}`} min={0} value={qty} onValueChange={(v) => setQty(lineKey(p), v ?? 0)} decrementLabel="Menos" incrementLabel="Más" className="w-[132px]" />
               <p className="text-[14px] font-semibold">{formatCOP(p.price * qty)}</p>
             </div>
           </div>

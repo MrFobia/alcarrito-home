@@ -24,11 +24,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('studio', 'tecnologia'),
     resenas: 312,
     vendidos: 840,
-    datosClave: [
-      { valor: '42 dB', etiqueta: 'Cancelación de ruido' },
-      { valor: '40 h', etiqueta: 'Batería con ANC' },
-      { valor: '248 g', etiqueta: 'Diadema plegable' },
-    ],
     colores: [
       { id: 'negro', label: 'Negro' },
       { id: 'plata', label: 'Plata' },
@@ -48,11 +43,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('parlante', 'tecnologia'),
     resenas: 204,
     vendidos: 560,
-    datosClave: [
-      { valor: '10 W', etiqueta: 'Sonido estéreo' },
-      { valor: '12 h', etiqueta: 'De autonomía' },
-      { valor: 'IPX5', etiqueta: 'Resiste salpicaduras' },
-    ],
     colores: [
       { id: 'naranja', label: 'Naranja' },
       { id: 'negro', label: 'Negro' },
@@ -72,11 +62,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('parlanteAtelier', 'tecnologia'),
     resenas: 96,
     vendidos: 210,
-    datosClave: [
-      { valor: '30 W', etiqueta: 'Potencia RMS' },
-      { valor: '360°', etiqueta: 'Sonido envolvente' },
-      { valor: '4 en red', etiqueta: 'Enlaza parlantes' },
-    ],
     colores: [
       { id: 'grafito', label: 'Negro grafito' },
       { id: 'arena', label: 'Arena' },
@@ -96,18 +81,13 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('camara', 'tecnologia'),
     resenas: 148,
     vendidos: 320,
-    datosClave: [
-      { valor: '90 s', etiqueta: 'Revelado instantáneo' },
-      { valor: '62 × 46 mm', etiqueta: 'Tamaño de la foto' },
-      { valor: '307 g', etiqueta: 'Con 2 pilas AA' },
-    ],
     kitLabel: 'Kit',
     kits: [
       { id: 'solo', label: 'Solo la cámara', price: 389000 },
       { id: 'pelicula', label: 'Con 20 películas', price: 469000 },
     ],
     colores: [
-      { id: 'blanco', label: 'Blanco' },
+      { id: 'lila', label: 'Lila' },
       { id: 'negro', label: 'Negro' },
       { id: 'menta', label: 'Menta' },
     ],
@@ -126,11 +106,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('mirrorless', 'tecnologia'),
     resenas: 87,
     vendidos: 140,
-    datosClave: [
-      { valor: '24 MP', etiqueta: 'Sensor APS-C' },
-      { valor: '4K 30p', etiqueta: 'Video con 5 ejes' },
-      { valor: '410 g', etiqueta: 'Solo el cuerpo' },
-    ],
     kitLabel: 'Kit',
     kits: [
       { id: 'cuerpo', label: 'Solo el cuerpo', price: 1499000 },
@@ -155,11 +130,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('kitCreador', 'tecnologia'),
     resenas: 164,
     vendidos: 270,
-    datosClave: [
-      { valor: '24 MP', etiqueta: 'Foto y video HD' },
-      { valor: '3 piezas', etiqueta: 'Cámara, trípode, micro' },
-      { valor: '1,1 kg', etiqueta: 'Con bolsa de viaje' },
-    ],
     kitLabel: 'Memoria',
     kits: [
       { id: 'sd64', label: 'SD 64 GB', price: 1389000 },
@@ -184,11 +154,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('libreta', 'hogar'),
     resenas: 176,
     vendidos: 610,
-    datosClave: [
-      { valor: 'A5', etiqueta: '14,8 × 21 cm' },
-      { valor: '192 hojas', etiqueta: 'Papel marfil 120 g' },
-      { valor: '420 g', etiqueta: 'Tapa dura en tela' },
-    ],
     kitLabel: 'Interior',
     kits: [
       { id: 'punteado', label: 'Punteado' },
@@ -215,11 +180,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('termo', 'hogar'),
     resenas: 243,
     vendidos: 720,
-    datosClave: [
-      { valor: '24 h', etiqueta: 'Mantiene el frío' },
-      { valor: '12 h', etiqueta: 'Mantiene el calor' },
-      { valor: '460 g', etiqueta: 'Acero inoxidable' },
-    ],
     kitLabel: 'Capacidad',
     kits: [
       { id: '750', label: '750 ml', price: 109000 },
@@ -245,11 +205,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('reloj', 'hogar'),
     resenas: 118,
     vendidos: 260,
-    datosClave: [
-      { valor: '38 mm', etiqueta: 'Caja de acero' },
-      { valor: 'Zafiro', etiqueta: 'Cristal antirrayas' },
-      { valor: '3 ATM', etiqueta: 'Resiste salpicaduras' },
-    ],
     kitLabel: 'Correa',
     kits: [
       { id: 'cafe', label: 'Cuero café' },
@@ -276,11 +231,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('tenis', 'hogar'),
     resenas: 189,
     vendidos: 430,
-    datosClave: [
-      { valor: 'Cuero', etiqueta: 'Piel natural' },
-      { valor: 'Caucho', etiqueta: 'Suela vulcanizada' },
-      { valor: '380 g', etiqueta: 'Peso por par' },
-    ],
     kitLabel: 'Talla',
     kits: [
       { id: '38', label: '38' },
@@ -308,11 +258,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('lampara', 'hogar'),
     resenas: 73,
     vendidos: 150,
-    datosClave: [
-      { valor: '2700 K', etiqueta: 'Luz cálida LED' },
-      { valor: '3 niveles', etiqueta: 'Intensidad regulable' },
-      { valor: '32 cm', etiqueta: 'Altura' },
-    ],
     colores: [
       { id: 'nogal', label: 'Nogal' },
       { id: 'roble', label: 'Roble claro' },
@@ -332,11 +277,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('dialTermo', 'hogar'),
     resenas: 58,
     vendidos: 120,
-    datosClave: [
-      { valor: '4 sem.', etiqueta: 'Batería del dial' },
-      { valor: '500 ml', etiqueta: 'Termo de acero' },
-      { valor: '540 g', etiqueta: 'Peso del set' },
-    ],
     colores: [
       { id: 'negro', label: 'Negro mate' },
       { id: 'grafito', label: 'Grafito' },
@@ -357,11 +297,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     resenas: 134,
     vendidos: 390,
     oferta: OFERTA,
-    datosClave: [
-      { valor: '3 meses', etiqueta: 'Duración del aroma' },
-      { valor: '100 ml', etiqueta: 'Aceites esenciales' },
-      { valor: '7 varillas', etiqueta: 'De ratán negro' },
-    ],
     kitLabel: 'Aroma',
     kits: [
       { id: 'ambar', label: 'Ámbar y madera' },
@@ -383,11 +318,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('sd64', 'accesorios'),
     resenas: 402,
     vendidos: 1250,
-    datosClave: [
-      { valor: '64 GB', etiqueta: 'Formato SDXC' },
-      { valor: 'Clase 10', etiqueta: 'Video Full HD' },
-      { valor: '80 MB/s', etiqueta: 'Lectura máxima' },
-    ],
     kitLabel: 'Capacidad',
     kits: [
       { id: '32', label: '32 GB', price: 34900 },
@@ -409,11 +339,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('sdUhs', 'accesorios', 'sd64'),
     resenas: 226,
     vendidos: 680,
-    datosClave: [
-      { valor: 'U3 · V30', etiqueta: 'Video 4K Ultra HD' },
-      { valor: '95 MB/s', etiqueta: 'Lectura máxima' },
-      { valor: '60 MB/s', etiqueta: 'Escritura máxima' },
-    ],
     kitLabel: 'Capacidad',
     kits: [
       { id: '64', label: '64 GB', price: 49900 },
@@ -435,11 +360,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('bolsoDV', 'accesorios'),
     resenas: 91,
     vendidos: 230,
-    datosClave: [
-      { valor: '10 mm', etiqueta: 'Espuma acolchada' },
-      { valor: '680 g', etiqueta: 'Nailon repelente' },
-      { valor: '3 bolsillos', etiqueta: 'Frontal y laterales' },
-    ],
     colores: [
       { id: 'carbon', label: 'Gris carbón' },
       { id: 'negro', label: 'Negro' },
@@ -460,11 +380,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('bolsoCompacto', 'accesorios', 'bolsoDV'),
     resenas: 64,
     vendidos: 170,
-    datosClave: [
-      { valor: 'IPX3', etiqueta: 'Resiste al agua' },
-      { valor: '540 g', etiqueta: 'Poliéster 600D' },
-      { valor: '22 × 12 cm', etiqueta: 'Compacto por fuera' },
-    ],
     colores: [
       { id: 'carbon', label: 'Gris carbón' },
       { id: 'negro', label: 'Negro' },
@@ -484,11 +399,6 @@ export const compraRelleno: Record<string, DatosCompra> = {
     galeria: galeria('kitBaterias', 'accesorios'),
     resenas: 108,
     vendidos: 340,
-    datosClave: [
-      { valor: '1200 mAh', etiqueta: 'Cada batería' },
-      { valor: '500+', etiqueta: 'Ciclos de carga' },
-      { valor: 'USB-C', etiqueta: 'Carga en 2 h' },
-    ],
     kitLabel: 'Contenido',
     kits: [
       { id: 'x2', label: 'Kit x2', price: 89900 },

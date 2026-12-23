@@ -3,6 +3,7 @@ import { allProducts, type Product } from '../../data/catalog'
 import { datosMasDeTienda } from '../../data/ficha/tienda'
 import { useCart } from '../../cart'
 import { ProductCard } from '../ProductCard'
+import { TituloFicha } from '../ui'
 import { useReveal } from '../useReveal'
 
 /**
@@ -17,12 +18,7 @@ export function MasDeTienda({ product }: { product: Product }) {
 
   return (
     <section ref={ref} className="reveal mx-auto flex max-w-[1440px] flex-col gap-5 px-canva py-8 tablet:gap-7 desktop:py-10">
-      <div className="flex flex-col items-start gap-1 tablet:h-12 tablet:flex-row tablet:items-end tablet:justify-between">
-        <h2 className="text-[24px] font-semibold leading-8 tablet:text-[28px] tablet:leading-9 text-ink">Más de {tienda.name}</h2>
-        <div className="flex items-center tablet:h-12">
-          <Button variant="tertiary" size="sm" onClick={visitar}>Visitar tienda</Button>
-        </div>
-      </div>
+      <TituloFicha>Más de {tienda.name}</TituloFicha>
       <div className="flex flex-col gap-4 tablet:flex-row tablet:flex-wrap wide:flex-nowrap">
         <Card variant="photo" contrast="on-canva" interactive src={foto} className="!h-[360px] !w-full shrink-0 wide:!h-[404px] wide:!w-auto wide:flex-[0_0_calc(100%*428/1328)]">
           <div className="flex flex-col items-start gap-3">
@@ -35,7 +31,7 @@ export function MasDeTienda({ product }: { product: Product }) {
             </div>
             <p className="text-[22px] font-medium leading-[30px] tracking-[-0.3px] text-white">{tienda.name} · {tienda.tagline}</p>
             <p className="text-[16px] font-light leading-[22px] text-sub">{tienda.detail}</p>
-            <Button size="sm" onClick={visitar}>Visitar tienda oficial</Button>
+            <Button size="sm" onClick={visitar}>Visitar tienda</Button>
           </div>
         </Card>
         {productos.map((id) => (

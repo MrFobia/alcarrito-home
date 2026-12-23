@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { Product } from './data/catalog'
+import { lineKey, type Product } from './data/catalog'
 import { shortName } from './data/ficha/productos'
 
 type Line = { product: Product; qty: number }
@@ -19,7 +19,8 @@ type Cart = {
   /** Confirma en el dock lo agregado; `add` ya lo llama, solo hace falta al agregar varios productos a la vez. */
   confirm: (products: Product[], qty?: number) => void
   add: (p: Product, qty?: number) => void
-  setQty: (id: string, qty: number) => void
+  /** `key` es el `lineKey` de la línea. */
+  setQty: (key: string, qty: number) => void
   favorites: Set<string>
   toggleFav: (id: string) => void
 }
@@ -56,16 +57,17 @@ export function CartProvider({ initial, children }: { initial: Line[]; children:
 
   const add = useCallback((p: Product, qty = 1) => {
     setLines((ls) => {
-      const found = ls.find((l) => l.product.id === p.id)
-      if (found) return ls.map((l) => (l.product.id === p.id ? { ...l, qty: l.qty + qty } : l))
+      const key = lineKey(p)
+      const found = ls.find((l) => lineKey(l.product) === key)
+      if (found) return ls.map((l) => (lineKey(l.product) === key ? { ...l, qty: l.qty + qty } : l))
       return [...ls, { product: p, qty }]
     })
     setBump((b) => b + 1)
     confirm([p], qty)
   }, [confirm])
 
-  const setQty = useCallback((id: string, qty: number) => {
-    setLines((ls) => (qty <= 0 ? ls.filter((l) => l.product.id !== id) : ls.map((l) => (l.product.id === id ? { ...l, qty } : l))))
+  const setQty = useCallback((key: string, qty: number) => {
+    setLines((ls) => (qty <= 0 ? ls.filter((l) => lineKey(l.product) !== key) : ls.map((l) => (lineKey(l.product) === key ? { ...l, qty } : l))))
   }, [])
 
   const toggleFav = useCallback((id: string) => {

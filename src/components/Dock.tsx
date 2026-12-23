@@ -1,5 +1,5 @@
 import { Button, Icon } from 'antonia-bookcase'
-import { formatCOP } from '../data/catalog'
+import { formatCOP, lineKey } from '../data/catalog'
 import { compartirCarrito } from '../compartir'
 import { useCart } from '../cart'
 import { DockPill } from './DockPill'
@@ -35,10 +35,10 @@ export function CarritoEnDock() {
     <>
       <ul className="flex shrink-0 items-center -space-x-3.5" aria-label="Productos en el carrito">
         {shown.map(({ product: p, qty }, i) => (
-          <li key={p.id} className="relative size-[46px] shrink-0" style={{ zIndex: MAX + 1 - i }}>
+          <li key={lineKey(p)} className="relative size-[46px] shrink-0" style={{ zIndex: MAX + 1 - i }}>
             <img src={p.image} alt={p.name} className="absolute left-0 top-[2px] size-[44px] rounded-full border-[1.5px] border-[#14171f] object-cover" />
             {tablet && <button
-              onClick={() => setQty(p.id, 0)}
+              onClick={() => setQty(lineKey(p), 0)}
               aria-label={`Quitar ${p.name}`}
               className="absolute left-[28px] top-0 grid size-[18px] cursor-pointer place-items-center rounded-full border-[1.5px] border-[#14171f] bg-spec text-ink-btn"
             >

@@ -1,5 +1,6 @@
 import { allProducts, products, type Product } from '../catalog'
 import { idsDeLaTienda, tiendaDe, type Tienda } from './productos'
+import { comboDe } from './combo'
 import tecnoFotoFoto from '../../assets/ficha/tienda/tecnoFoto.jpg'
 import tecnoFotoLogo from '../../assets/ficha/tienda/tecnoFotoLogo.png'
 import huila from '../../assets/img/store-huila.png'
@@ -28,7 +29,8 @@ export function datosMasDeTienda(product: Product): DatosTienda {
   if (propios) return propios
   const tienda = tiendaDe(product)
   // Solo productos de la misma tienda (hasta 3); la foto de la card de tienda es la del primero.
-  const ids = idsDeLaTienda(product, Object.values(products)).slice(0, 3)
+  // Tecno Foto no está en el catálogo del home: sus productos son los del combo, como en la cámara de Figma.
   const esTecnoFoto = tienda.name === 'Tecno Foto'
+  const ids = esTecnoFoto ? comboDe(product).items.slice(1).map((i) => i.id) : idsDeLaTienda(product, Object.values(products)).slice(0, 3)
   return { tienda, foto: esTecnoFoto ? tecnoFotoFoto : allProducts[ids[0]]?.image ?? product.image, logo: logos[tienda.name], productos: ids }
 }

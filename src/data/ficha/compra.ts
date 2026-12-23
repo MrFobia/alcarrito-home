@@ -23,7 +23,6 @@ export type DatosCompra = {
   vendidos?: number
   /** Nota bajo el precio (si no, solo «IVA incluido»). */
   oferta?: string
-  datosClave?: { valor: string; etiqueta: string }[]
   /** Primera fila de variantes (por defecto «Kit»). Sin `price`, el chip muestra solo el nombre y el precio no cambia. */
   kitLabel?: string
   kits?: OpcionCompra[]
@@ -50,14 +49,8 @@ export const compra: Record<string, DatosCompra> = {
       { thumb: asset('thumb5.jpg'), foto: asset('thumb5.jpg') },
     ],
     avatar: asset('thumb2.jpg'),
-    resenas: 128,
     vendidos: 350,
     oferta: 'Oferta hasta el 31 dic · IVA incluido',
-    datosClave: [
-      { valor: '24 MP', etiqueta: 'Sensor alta nitidez' },
-      { valor: 'Abatible 3"', etiqueta: 'Giro 180° vlogging' },
-      { valor: '450 g', etiqueta: 'Wi-Fi & USB-C' },
-    ],
     kits: [
       { id: 'lente', label: 'Con lente gran angular', price: 1249900 },
       { id: 'lente-sd', label: 'Con lente y SD 64 GB', price: 1329900 },

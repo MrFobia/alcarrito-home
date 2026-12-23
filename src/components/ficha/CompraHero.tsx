@@ -1,38 +1,51 @@
 import { useState } from 'react'
-import { Breadcrumb, BreadcrumbItem, Button, ButtonCorner, Card, Chip, ChipGroup, NumberPicker, NumberRating, StarRating, Tag } from 'antonia-bookcase'
+import { Breadcrumb, BreadcrumbItem, Button, ButtonCorner, Card, Chip, ChipGroup, NumberPicker, StarRating, Tag } from 'antonia-bookcase'
 import { formatCOP, type Product } from '../../data/catalog'
 import { shortName, tiendaDe } from '../../data/ficha/productos'
 import { compra, envioNeutro, pagos, politicas } from '../../data/ficha/compra'
+import { resenas } from '../../data/ficha/resenas'
 import { useCart } from '../../cart'
+import { irA } from '../../scroll'
+import type { Seleccion } from './useSeleccion'
 import { DESKTOP, TABLET, useMedia } from '../../useMedia'
 
 const rating = (n: number) => n.toLocaleString('es-CO', { maximumFractionDigits: 1 })
 const line = <div role="separator" className="h-px w-full shrink-0 bg-white/[.14]" />
 
+/** Nombre de la fila de variantes con lo elegido: «Color: Negro». */
+function Etiqueta({ nombre, valor }: { nombre: string; valor?: string }) {
+  return (
+    <span className="text-[12px] font-medium leading-5 text-[#b8c2d1]">
+      {nombre}{valor && <>: <span className="text-white">{valor}</span></>}
+    </span>
+  )
+}
+
 /**
  * Sección 01 · Hero de producto y compra abierta (Figma 3307:280): breadcrumb y vendedor, riel de miniaturas, foto
  * principal, «Sobre…» y columna de compra. La foto cambia con las miniaturas; el chip de kit cambia el precio.
  */
-export function CompraHero({ product: p }: { product: Product }) {
+export function CompraHero({ product: p, seleccion: sel }: { product: Product; seleccion: Seleccion }) {
   const { add, setOpen, favorites, toggleFav, notify } = useCart()
   const d = compra[p.id]
   const tienda = tiendaDe(p)
   const galeria = d?.galeria ?? [{ thumb: p.image, foto: p.image }]
   const [active, setActive] = useState(0)
-  const [qty, setQty] = useState(1)
-  // Arranca en la variante que cuesta el precio del producto (la base), aunque no sea la primera de la fila.
-  const [kit, setKit] = useState((d?.kits?.find((k) => k.price === p.price) ?? d?.kits?.[0])?.id)
-  const [color, setColor] = useState(d?.colores?.[0]?.id)
-
-  const kitSel = d?.kits?.find((k) => k.id === kit)
-  const price = kitSel?.price ?? p.price
-  const discount = p.oldPrice && p.oldPrice > price ? Math.round((1 - price / p.oldPrice) * 100) : 0
+  const { price, kitSel, colorSel } = sel
+  // El precio anterior es el de la variante base: con otra variante no se compara.
+  const oldPrice = price === p.price ? p.oldPrice : undefined
+  const discount = oldPrice && oldPrice > price ? Math.round((1 - price / oldPrice) * 100) : 0
   const fav = favorites.has(p.id)
   const maxQty = d?.stock ?? 99
   const tablet = useMedia(TABLET)
   const desktop = useMedia(DESKTOP)
 
-  const conteo = [`${rating(p.rating)}`, d?.resenas ? `${d.resenas} reseñas` : null, d?.vendidos ? `${d.vendidos} vendidos` : null].filter(Boolean).join(' · ')
+  // Si la ficha tiene la sección de reseñas, el conteo es el de esa sección y lleva a ella.
+  const conResenas = resenas[p.id]
+  const totalResenas = conResenas?.total ?? d?.resenas
+  // Las fotos son del primer color; al elegir otro se avisa para que nadie espere verlo en la foto.
+  const colorDeFotos = d?.colores?.[0]
+  const avisoFotos = colorDeFotos && colorSel && colorSel.id !== colorDeFotos.id
   const envio = d?.envio ?? envioNeutro
 
   // En móvil las miniaturas van debajo de la foto; «Sobre…» baja después de la compra hasta que hay dos columnas.
@@ -61,9 +74,9 @@ export function CompraHero({ product: p }: { product: Product }) {
     <Button
       variant="tertiary"
       size="xs"
-      onClick={() => document.getElementById('conoce-producto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+      onClick={() => irA('dia-a-dia')}
     >
-      Ver descripción completa
+      Ver cómo es en el día a día
     </Button>
   </div>
           )
@@ -73,15 +86,12 @@ export function CompraHero({ product: p }: { product: Product }) {
       <div className="flex flex-col items-start gap-2 tablet:h-[26px] tablet:flex-row tablet:items-center tablet:justify-between">
         <Breadcrumb>
           <BreadcrumbItem href="#">Inicio</BreadcrumbItem>
-          <BreadcrumbItem>{d?.categoria ?? p.category}</BreadcrumbItem>
+          <BreadcrumbItem href="#universos">{d?.categoria ?? p.category}</BreadcrumbItem>
           <BreadcrumbItem current truncate>{d?.crumb ?? shortName[p.id] ?? p.name}</BreadcrumbItem>
         </Breadcrumb>
-        <div className="flex items-center gap-2.5">
-          <span className="text-[12px] font-medium leading-5 text-[#b8c2d1]">
-  Vendido por {tienda.name}{tienda.oficial ? ' · Tienda oficial' : ''}
-          </span>
-          <NumberRating value={tienda.rating} />
-        </div>
+        <span className="text-[12px] font-medium leading-5 text-[#b8c2d1]">
+          Vendido por {tienda.name}{tienda.oficial ? ' · Tienda oficial' : ''}
+        </span>
       </div>
 
       <div className="mt-4 grid gap-6 tablet:mt-6 desktop:grid-cols-[756fr_532fr] desktop:gap-10">
@@ -113,57 +123,56 @@ export function CompraHero({ product: p }: { product: Product }) {
 
         <div className="flex min-w-0 flex-col gap-[14px]">
           <div className="flex flex-wrap items-center gap-2.5">
-  {discount > 0 && <Tag type="success" size="sm" iconLeft={false}>{`-${discount} %`}</Tag>}
   <StarRating readOnly size="sm" value={Math.round(p.rating)} label={`${rating(p.rating)} de 5 estrellas`} />
-  <span className="text-[12px] font-medium leading-5 text-[#c2ccdb]">{conteo}</span>
+  <span className="text-[12px] font-medium leading-5 text-[#c2ccdb]">
+    {rating(p.rating)}
+    {totalResenas && ' · '}
+    {totalResenas && (conResenas ? (
+      <button type="button" onClick={() => irA('resenas')} className="cursor-pointer underline underline-offset-4 outline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-accent">{totalResenas} reseñas</button>
+    ) : `${totalResenas} reseñas`)}
+    {d?.vendidos && ` · ${d.vendidos} vendidos`}
+  </span>
           </div>
           <h1 className="text-[24px] font-medium leading-8 tablet:text-[26px] tracking-[-0.01em] text-white">{p.name}</h1>
-          <div className="flex min-h-14 flex-wrap items-center justify-between gap-3">
+          <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 tablet:flex-nowrap">
   <div className="flex flex-col gap-1.5">
-    <div className="flex flex-wrap items-center gap-x-3">
+    <div className="flex flex-wrap items-center gap-x-2">
       <span className="text-[24px] font-bold leading-[32px] tablet:text-[32px] tablet:leading-[41px] text-white">{formatCOP(price)}</span>
-      {p.oldPrice && <span className="text-[14px] leading-5 text-[#8f99a8] line-through">Antes {formatCOP(p.oldPrice)}</span>}
+      {oldPrice && <span className="text-[14px] leading-5 text-[#8f99a8] line-through">Antes {formatCOP(oldPrice)}</span>}
+      {discount > 0 && <Tag type="success" size="sm" iconLeft={false}>{`-${discount} %`}</Tag>}
     </div>
     <span className="text-[12px] leading-5 text-[#a3adbd]">{d?.oferta ?? 'IVA incluido'}</span>
   </div>
-  <div className="w-40">
-    <NumberPicker aria-label="Cantidad" value={qty} min={1} max={maxQty} onValueChange={(v) => setQty(v ?? 1)} fullWidth />
+  <div className="w-40 shrink-0">
+    <NumberPicker aria-label="Cantidad" value={sel.qty} min={1} max={maxQty} onValueChange={(v) => sel.setQty(v ?? 1)} fullWidth />
   </div>
           </div>
 
-          {d?.datosClave && (
-  <div className="flex items-start gap-3 tablet:gap-5">
-    {d.datosClave.map((k, i) => (
-      <div key={k.valor} className="flex min-w-0 items-start gap-3 tablet:gap-5">
-        {i > 0 && <div className="h-[34px] w-px shrink-0 bg-white/[.14]" />}
-        <div className="flex flex-col gap-0.5">
-          <span className="text-[14px] font-semibold leading-5 text-white tablet:text-[16px]">{k.valor}</span>
-          <span className="text-[11px] leading-4 text-[#a3adbd] tablet:leading-5">{k.etiqueta}</span>
-        </div>
-      </div>
-    ))}
-  </div>
-          )}
-
           {(d?.kits || d?.colores) && line}
           {d?.kits && (
-  <div className="flex flex-col gap-2">
-    <span id="kit-label" className="text-[12px] font-medium leading-5 text-[#b8c2d1]">{d.kitLabel ?? 'Kit'}</span>
-    <ChipGroup aria-label={d.kitLabel ?? 'Kit'} selectionMode="single" value={kit ? [kit] : []} onValueChange={(v) => v[0] && setKit(v[0])}>
+  <div id="ficha-variante" className="flex flex-col gap-2">
+    <Etiqueta nombre={d.kitLabel ?? 'Kit'} valor={kitSel?.label} />
+    <ChipGroup aria-label={d.kitLabel ?? 'Kit'} selectionMode="single" value={kitSel ? [kitSel.id] : []} onValueChange={(v) => v[0] && sel.setKit(v[0])}>
       {d.kits.map((k) => (
         <Chip key={k.id} value={k.id} icon={false}>{k.price != null ? `${k.label} · ${formatCOP(k.price)}` : k.label}</Chip>
       ))}
     </ChipGroup>
+    {d.kitLabel === 'Talla' && (
+      <p role={sel.error ? 'alert' : undefined} className={`text-[12px] leading-5 ${sel.error ? 'font-medium text-ds-text-semantic-error-secondary' : 'text-[#a3adbd]'}`}>
+        {sel.error ? 'Elige tu talla para continuar.' : 'La horma es normal: pide tu talla de siempre.'}
+      </p>
+    )}
   </div>
           )}
           {d?.colores && (
   <div className="flex flex-col gap-2">
-    <span className="text-[12px] font-medium leading-5 text-[#b8c2d1]">{d.colorLabel ?? 'Color'}</span>
-    <ChipGroup aria-label={d.colorLabel ?? 'Color'} selectionMode="single" value={color ? [color] : []} onValueChange={(v) => v[0] && setColor(v[0])}>
+    <Etiqueta nombre={d.colorLabel ?? 'Color'} valor={colorSel?.label} />
+    <ChipGroup aria-label={d.colorLabel ?? 'Color'} selectionMode="single" value={colorSel ? [colorSel.id] : []} onValueChange={(v) => v[0] && sel.setColor(v[0])}>
       {d.colores.map((c) => (
         <Chip key={c.id} value={c.id} icon={false}>{c.label}</Chip>
       ))}
     </ChipGroup>
+    {avisoFotos && <p className="text-[12px] leading-5 text-[#a3adbd]">Las fotos muestran {colorDeFotos.label.toLowerCase()}.</p>}
   </div>
           )}
           {d?.stock != null && <p className="text-[12px] font-medium leading-5 text-[#73d9a6]">Stock inmediato · {d.stock} unidades disponibles</p>}
@@ -172,13 +181,14 @@ export function CompraHero({ product: p }: { product: Product }) {
   <Button
     className="min-w-0 tablet:flex-1"
     onClick={() => {
-      add(p, qty)
+      if (!sel.validar()) return
+      add(sel.producto, sel.qty)
       setOpen(true)
     }}
   >
     Comprar ahora
   </Button>
-  <Button id="ficha-agregar" variant="secondary" className="min-w-0 tablet:flex-1" onClick={() => add(p, qty)}>Agregar al carrito</Button>
+  <Button id="ficha-agregar" variant="secondary" className="min-w-0 tablet:flex-1" onClick={() => sel.validar() && add(sel.producto, sel.qty)}>Agregar al carrito</Button>
           </div>
 
           {line}
@@ -208,7 +218,6 @@ export function CompraHero({ product: p }: { product: Product }) {
     <span className="text-[13px] font-semibold leading-5 text-white">Políticas de la tienda</span>
     <span className="text-[12px] leading-5 text-[#adb8c7]">{d?.politicas ?? (d?.sobre ? politicas.camara : politicas.neutro)}</span>
   </div>
-  <Button variant="tertiary" size="xs" className="shrink-0" onClick={() => notify('Pronto podrás ver las políticas de la tienda')}>Ver políticas</Button>
           </div>
         </div>
         {!desktop && sobre}

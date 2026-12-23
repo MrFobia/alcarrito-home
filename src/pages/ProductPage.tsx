@@ -1,6 +1,9 @@
-import { findProduct } from '../data/catalog'
+import { useEffect } from 'react'
+import { findProduct, type Product } from '../data/catalog'
+import { shortName } from '../data/ficha/productos'
 import { CompraHero } from '../components/ficha/CompraHero'
-import { ConoceProducto } from '../components/ficha/ConoceProducto'
+import { DiaADia } from '../components/ficha/DiaADia'
+import { useSeleccion } from '../components/ficha/useSeleccion'
 import { FichaTecnica } from '../components/ficha/FichaTecnica'
 import { CompranJuntos } from '../components/ficha/CompranJuntos'
 import { Resenas } from '../components/ficha/Resenas'
@@ -12,7 +15,7 @@ import { Dock } from '../components/Dock'
 import { EmptyState } from 'antonia-bookcase'
 
 /**
- * Ficha de producto (Figma 3307:276). Orden de Figma: 01 compra · 02 conoce · 03 lente + ficha técnica · 04 combo ·
+ * Ficha de producto (Figma 3307:276). Orden de Figma: 01 compra · 02 día a día · 03 ficha técnica · 04 combo ·
  * 05 reseñas · 06 preguntas · 07 más de la tienda · 08 relacionados · dock. Las secciones 02, 03, 05 y 06 solo se
  * pintan si el producto tiene datos (devuelven null si no).
  */
@@ -26,17 +29,33 @@ export function ProductPage({ id }: { id: string }) {
       </main>
     )
 
+  // key: al cambiar de producto se reinician la variante, la cantidad y los filtros.
+  return <Ficha key={p.id} product={p} />
+}
+
+function Ficha({ product: p }: { product: Product }) {
+  const seleccion = useSeleccion(p)
+
+  // Con varias fichas abiertas, la pestaña dice cuál es cada una.
+  useEffect(() => {
+    const antes = document.title
+    document.title = `${shortName[p.id] ?? p.name} · AlCarrito`
+    return () => {
+      document.title = antes
+    }
+  }, [p])
+
   return (
-    <main key={p.id}>
-      <CompraHero product={p} />
-      <ConoceProducto product={p} />
+    <main>
+      <CompraHero product={p} seleccion={seleccion} />
+      <DiaADia product={p} />
       <FichaTecnica product={p} />
-      <CompranJuntos product={p} />
+      <CompranJuntos product={p} seleccion={seleccion} />
       <Resenas product={p} />
       <Preguntas product={p} />
       <MasDeTienda product={p} />
       <Relacionados product={p} />
-      <DockFicha product={p} />
+      <DockFicha product={p} seleccion={seleccion} />
     </main>
   )
 }

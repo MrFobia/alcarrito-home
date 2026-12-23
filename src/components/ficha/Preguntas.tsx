@@ -3,7 +3,14 @@ import { Button, SearchInput } from 'antonia-bookcase'
 import type { Product } from '../../data/catalog'
 import { preguntas, type Pregunta } from '../../data/ficha/preguntas'
 import { tiendaDe } from '../../data/ficha/productos'
+import { useCart } from '../../cart'
+import { TituloFicha } from '../ui'
 import { useReveal } from '../useReveal'
+
+const simple = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+/** Palabras que dicen de qué trata la pregunta: sin tildes, signos ni conectores. */
+const claves = (t: string) => (simple(t).match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 3 && !COMUNES.has(w))
+const COMUNES = new Set(['como', 'cual', 'cuanto', 'cuando', 'donde', 'para', 'pero', 'puede', 'puedo', 'pueden', 'tiene', 'este', 'esta', 'esto', 'viene', 'sirve', 'producto'])
 
 /** Sección 06 · Preguntas sobre este producto (Figma 3328:1206). Solo con datos del producto. */
 export function Preguntas({ product }: { product: Product }) {
@@ -13,50 +20,55 @@ export function Preguntas({ product }: { product: Product }) {
 
 function PreguntasInterno({ product }: { product: Product }) {
   const ref = useReveal<HTMLElement>()
+  const { notify } = useCart()
   const datos = preguntas[product.id]
   const [texto, setTexto] = useState('')
   const [nuevas, setNuevas] = useState<Pregunta[]>([])
   if (!datos) return null
 
   const tienda = tiendaDe(product).name
-  const q = texto.trim().toLowerCase()
+  const q = claves(texto)
   const todas = [...nuevas, ...datos.preguntas]
-  const lista = q ? todas.filter((p) => p.pregunta.toLowerCase().includes(q) || p.respuesta?.toLowerCase().includes(q)) : todas
+  const parecidas = q.length ? todas.filter((p) => q.some((w) => simple(`${p.pregunta} ${p.respuesta ?? ''}`).includes(w))) : todas
+  // Mientras se escribe, primero lo ya respondido; si no hay nada parecido, la lista completa sigue a la vista.
+  const sinParecidas = parecidas.length === 0
+  const lista = sinParecidas ? todas : parecidas
 
   const preguntar = () => {
     const t = texto.trim()
     if (!t) return
     setNuevas((n) => [{ id: `nueva-${Date.now()}`, pregunta: t }, ...n])
     setTexto('')
+    notify(`Enviamos tu pregunta a ${tienda}`)
   }
 
   return (
     <section ref={ref} className="reveal mx-auto max-w-[1440px] px-canva pb-10 pt-8 desktop:pb-[59px] desktop:pt-10" aria-labelledby="ficha-preguntas-titulo">
-      <div className="flex flex-col items-start gap-1 tablet:h-12 tablet:flex-row tablet:items-end tablet:justify-between">
-        <h2 id="ficha-preguntas-titulo" className="text-[24px] font-semibold leading-8 tablet:text-[28px] tablet:leading-9 text-[#fefefe]">Preguntas sobre este producto</h2>
-        <Button variant="tertiary" size="sm" href="#" onClick={(e) => e.preventDefault()}>Ver las {datos.total} preguntas</Button>
-      </div>
+      <TituloFicha id="ficha-preguntas-titulo">Preguntas sobre este producto</TituloFicha>
 
-      <div className="mt-5 flex flex-col gap-3 tablet:mt-6 tablet:h-12 tablet:flex-row tablet:items-center">
+      <div className="mt-5 flex flex-col gap-3 tablet:mt-7 tablet:h-12 tablet:flex-row tablet:items-center">
         <div className="min-w-0 tablet:flex-1" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); preguntar() } }}>
           <SearchInput
-            label="Escribe tu pregunta"
-            placeholder={`Escribe tu pregunta para ${tienda} (ej. ¿incluye memoria o micrófono?)`}
+            label="Busca o escribe tu pregunta"
+            placeholder={`Busca o escribe tu pregunta para ${tienda}`}
             value={texto}
             onValueChange={setTexto}
           />
         </div>
-        <Button onClick={preguntar}>Preguntar</Button>
+        <Button onClick={preguntar} disabled={!texto.trim()}>Preguntar</Button>
       </div>
+
+      <p role="status" className={q.length ? 'mt-3 text-[13px] leading-5 text-[#b4b8c1]' : 'sr-only'}>
+        {q.length > 0 && (sinParecidas ? `Nadie ha preguntado eso todavía. Envíala y ${tienda} te responde.` : 'Estas preguntas ya respondidas se parecen a la tuya.')}
+      </p>
 
       <ul className="mt-6 flex flex-col">
         {lista.map((p) => (
-          <li key={p.id} className="flex flex-col gap-1 border-b border-line py-[7px]">
+          <li key={p.id} className="flex flex-col gap-1 border-b border-line py-3">
             <span className="text-[14px] font-semibold leading-[22px] text-[#fefefe]">{p.pregunta}</span>
             <span className="text-[13px] leading-[18px] text-[#b4b8c1]">{p.respuesta ?? `Pendiente de respuesta de ${tienda}`}</span>
           </li>
         ))}
-        {lista.length === 0 && <li className="py-3 text-[13px] leading-[22px] text-[#b4b8c1]">No encontramos preguntas con ese texto.</li>}
       </ul>
     </section>
   )

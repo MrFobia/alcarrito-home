@@ -1,240 +1,8 @@
-import type { DatosConoce } from '../conoce'
 import type { DatosFichaTecnica } from '../ficha-tecnica'
-import { allProducts } from '../../catalog'
-
-/** Datos de relleno (por validar) de las secciones 02 y 03 para el grupo «hogar». Las fotos `-uso` y `-oscura` se generan a partir de `src/assets/ficha/relleno/prompts.json`; se referencian con `new URL` para no romper el build mientras faltan. */
-
-export const conocehogar: Record<string, DatosConoce> = {
-  libreta: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Tus ideas, sin límite',
-        demo: 'Ver en uso · 0:15',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/libreta-uso.jpg', import.meta.url).href,
-        alt: 'Mujer escribiendo en un café junto a una libreta verde olivo',
-        etiqueta: 'PAPEL · 120 G SIN SANGRADO',
-        texto: 'Escribe con tinta o lápiz · 00:15',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Cierra y llévala contigo',
-        demo: 'Ver en uso · 0:12',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/libreta-oscura.jpg', import.meta.url).href,
-        alt: 'Libreta verde con elástico sobre madera oscura',
-        etiqueta: 'ENCUADERNACIÓN · TAPA DURA EN TELA',
-        texto: 'Cierre con banda elástica · 00:12',
-      },
-      {
-        id: 'producto',
-        titulo: 'Formato A5 para todo',
-        demo: 'Ver en uso · 0:14',
-        imagen: allProducts.libreta!.image,
-        alt: 'Libreta verde olivo vista en diagonal',
-        etiqueta: 'TAMAÑO · A5 DE 192 PÁGINAS',
-        texto: 'Cabe en cualquier bolso · 00:14',
-      },
-    ],
-  },
-  termo: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Frío o caliente todo el día',
-        demo: 'Ver en uso · 0:18',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/termo-uso.jpg', import.meta.url).href,
-        alt: 'Hombre bebiendo del termo en un sendero',
-        etiqueta: 'TEMPERATURA · 24 H FRÍO, 12 H CALIENTE',
-        texto: 'Doble pared al vacío · 00:18',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Un acero que aguanta golpes',
-        demo: 'Ver en uso · 0:14',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/termo-oscura.jpg', import.meta.url).href,
-        alt: 'Termo verde azulado sobre piedra oscura',
-        etiqueta: 'MATERIAL · ACERO INOXIDABLE 304',
-        texto: 'Acabado mate antideslizante · 00:14',
-      },
-      {
-        id: 'producto',
-        titulo: 'Un litro para toda la jornada',
-        demo: 'Ver en uso · 0:16',
-        imagen: allProducts.termo!.image,
-        alt: 'Termo verde azulado de frente',
-        etiqueta: 'CAPACIDAD · 1 LITRO',
-        texto: 'Tapa con asa de agarre · 00:16',
-      },
-    ],
-  },
-  reloj: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Elegancia sin esfuerzo',
-        demo: 'Ver en uso · 0:16',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/reloj-uso.jpg', import.meta.url).href,
-        alt: 'Hombre mirando su reloj en la calle',
-        etiqueta: 'DISEÑO · ESFERA MINIMALISTA',
-        texto: 'Líneas limpias para todo look · 00:16',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Cristal que resiste rayones',
-        demo: 'Ver en uso · 0:13',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/reloj-oscura.jpg', import.meta.url).href,
-        alt: 'Reloj sobre una superficie oscura',
-        etiqueta: 'CRISTAL · ZAFIRO',
-        texto: 'Se mantiene como nuevo · 00:13',
-      },
-      {
-        id: 'producto',
-        titulo: 'Correa de cuero que se amolda',
-        demo: 'Ver en uso · 0:15',
-        imagen: allProducts.reloj!.image,
-        alt: 'Reloj con correa de cuero café',
-        etiqueta: 'CORREA · CUERO GRABADO',
-        texto: 'Cómoda desde el primer día · 00:15',
-      },
-    ],
-  },
-  tenis: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Comodidad para caminar la ciudad',
-        demo: 'Ver en uso · 0:17',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/tenis-uso.jpg', import.meta.url).href,
-        alt: 'Mujer caminando con tenis blancos en la ciudad',
-        etiqueta: 'COMODIDAD · PLANTILLA ACOLCHADA',
-        texto: 'Cómodos desde el primer paso · 00:17',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Cuero que mejora con el uso',
-        demo: 'Ver en uso · 0:14',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/tenis-oscura.jpg', import.meta.url).href,
-        alt: 'Tenis blancos sobre madera oscura',
-        etiqueta: 'MATERIAL · CUERO NATURAL',
-        texto: 'Se suaviza con los días · 00:14',
-      },
-      {
-        id: 'producto',
-        titulo: 'Suela que agarra bien',
-        demo: 'Ver en uso · 0:12',
-        imagen: allProducts.tenis!.image,
-        alt: 'Par de tenis blancos con suela de caucho',
-        etiqueta: 'SUELA · CAUCHO NATURAL',
-        texto: 'Agarre en piso mojado · 00:12',
-      },
-    ],
-  },
-  lampara: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Luz cálida para cada noche',
-        demo: 'Ver en uso · 0:19',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/lampara-uso.jpg', import.meta.url).href,
-        alt: 'Mujer leyendo junto a una lámpara de madera',
-        etiqueta: 'LUZ · 2700 K CÁLIDA',
-        texto: 'Ambiente suave para leer · 00:19',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Madera que hace sombra bonita',
-        demo: 'Ver en uso · 0:15',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/lampara-oscura.jpg', import.meta.url).href,
-        alt: 'Lámpara de listones encendida sobre madera oscura',
-        etiqueta: 'MATERIAL · LISTONES DE NOGAL',
-        texto: 'Proyecta líneas de luz · 00:15',
-      },
-      {
-        id: 'producto',
-        titulo: 'Regula la intensidad a tu gusto',
-        demo: 'Ver en uso · 0:17',
-        imagen: allProducts.lampara!.image,
-        alt: 'Lámpara de nogal de frente',
-        etiqueta: 'CONTROL · REGULADOR TÁCTIL',
-        texto: 'Tres niveles de brillo · 00:17',
-      },
-    ],
-  },
-  dialTermo: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Controla tu escritorio con un giro',
-        demo: 'Ver en uso · 0:20',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/dialTermo-uso.jpg', import.meta.url).href,
-        alt: 'Hombre girando el dial en su escritorio',
-        etiqueta: 'DIAL · CONTROL ROTATIVO',
-        texto: 'Volumen y brillo a un giro · 00:20',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Tu bebida a la temperatura justa',
-        demo: 'Ver en uso · 0:16',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/dialTermo-oscura.jpg', import.meta.url).href,
-        alt: 'Dial y termo negros sobre madera oscura',
-        etiqueta: 'TERMO · 500 ML AISLADO',
-        texto: 'Hasta 12 h de calor · 00:16',
-      },
-      {
-        id: 'producto',
-        titulo: 'Un set que combina',
-        demo: 'Ver en uso · 0:14',
-        imagen: allProducts.dialTermo!.image,
-        alt: 'Dial y termo negros juntos',
-        etiqueta: 'SET · ACABADO NEGRO MATE',
-        texto: 'Pensado para tu setup · 00:14',
-      },
-    ],
-  },
-  difusor: {
-    eyebrow: 'EXPERIENCIA EN USO · DETALLES DEL PRODUCTO',
-    capitulos: [
-      {
-        id: 'uso',
-        titulo: 'Un aroma que acompaña tu casa',
-        demo: 'Ver en uso · 0:17',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/difusor-uso.jpg', import.meta.url).href,
-        alt: 'Mujer en su habitación junto al difusor',
-        etiqueta: 'AROMA · ACEITES ESENCIALES',
-        texto: 'Fragancia suave todo el día · 00:17',
-      },
-      {
-        id: 'oscura',
-        titulo: 'Sin llama ni cables',
-        demo: 'Ver en uso · 0:13',
-        imagen: new URL('../../../assets/ficha/relleno/hogar/difusor-oscura.jpg', import.meta.url).href,
-        alt: 'Difusor de vidrio violeta sobre piedra oscura',
-        etiqueta: 'USO · VARILLAS DE RATÁN',
-        texto: 'Difunde por capilaridad · 00:13',
-      },
-      {
-        id: 'producto',
-        titulo: 'Vidrio que se ve bien en cualquier mesa',
-        demo: 'Ver en uso · 0:15',
-        imagen: allProducts.difusor!.image,
-        alt: 'Difusor de vidrio violeta con varillas negras',
-        etiqueta: 'DISEÑO · VIDRIO TRANSLÚCIDO',
-        texto: 'Collar de metal negro mate · 00:15',
-      },
-    ],
-  },
-}
 
 export const fichahogar: Record<string, DatosFichaTecnica> = {
   libreta: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/hogar/libreta-oscura.jpg', import.meta.url).href,
     alt: 'Libreta verde olivo con elástico sobre madera oscura con luz lateral cálida',
     etiquetas: [
@@ -262,8 +30,7 @@ export const fichahogar: Record<string, DatosFichaTecnica> = {
     ],
   },
   termo: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/hogar/termo-oscura.jpg', import.meta.url).href,
     alt: 'Termo verde azulado de acero inoxidable sobre piedra oscura con luz lateral',
     etiquetas: [
@@ -292,8 +59,7 @@ export const fichahogar: Record<string, DatosFichaTecnica> = {
     ],
   },
   reloj: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/hogar/reloj-oscura.jpg', import.meta.url).href,
     alt: 'Reloj de correa de cuero café sobre una superficie oscura con luz lateral',
     etiquetas: [
@@ -322,8 +88,7 @@ export const fichahogar: Record<string, DatosFichaTecnica> = {
     ],
   },
   tenis: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/hogar/tenis-oscura.jpg', import.meta.url).href,
     alt: 'Tenis blancos de suela café sobre madera oscura con luz lateral cálida',
     etiquetas: [
@@ -351,8 +116,7 @@ export const fichahogar: Record<string, DatosFichaTecnica> = {
     ],
   },
   lampara: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/hogar/lampara-oscura.jpg', import.meta.url).href,
     alt: 'Lámpara de listones de nogal encendida sobre una mesa de madera oscura',
     etiquetas: [
@@ -381,8 +145,7 @@ export const fichahogar: Record<string, DatosFichaTecnica> = {
     ],
   },
   dialTermo: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/hogar/dialTermo-oscura.jpg', import.meta.url).href,
     alt: 'Dial negro y termo negro sobre un escritorio de madera oscura con luz lateral',
     etiquetas: [
@@ -410,8 +173,7 @@ export const fichahogar: Record<string, DatosFichaTecnica> = {
     ],
   },
   difusor: {
-    eyebrow: 'CARACTERÍSTICAS DEL PRODUCTO',
-    titulo: 'Especificaciones sin rodeos',
+    titulo: 'Ficha técnica',
     imagen: new URL('../../../assets/ficha/relleno/hogar/difusor-oscura.jpg', import.meta.url).href,
     alt: 'Difusor de vidrio violeta con varillas negras sobre piedra oscura y luz lateral',
     etiquetas: [
