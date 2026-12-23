@@ -70,7 +70,7 @@ const slides: { img: string; video?: string; title: [string, string]; sub: strin
     title: ['Lo eliges hoy,', 'llega mañana.'],
     sub: 'Despacho 24 h con Inter Rapidísimo a Bogotá y Medellín.',
     cards: [
-      { label: 'EN LA CAJA', text: 'Audio, reloj y café de origen' },
+      { label: 'EN LA CAJA', text: 'Audífonos Studio ANC Pro' },
       { label: 'ENVÍO', text: 'Sin costo en tu pedido' },
     ],
   },
