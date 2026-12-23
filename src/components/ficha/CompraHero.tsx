@@ -118,7 +118,7 @@ export function CompraHero({ product: p }: { product: Product }) {
   <span className="text-[12px] font-medium leading-5 text-[#c2ccdb]">{conteo}</span>
           </div>
           <h1 className="text-[24px] font-medium leading-8 tablet:text-[26px] tracking-[-0.01em] text-white">{p.name}</h1>
-          <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 min-[90rem]:h-14">
+          <div className="flex min-h-14 flex-wrap items-center justify-between gap-3">
   <div className="flex flex-col gap-1.5">
     <div className="flex flex-wrap items-center gap-x-3">
       <span className="text-[24px] font-bold leading-[32px] tablet:text-[32px] tablet:leading-[41px] text-white">{formatCOP(price)}</span>

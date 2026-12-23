@@ -1,3 +1,4 @@
+import { llegaEn } from '../entrega'
 import type { DatosCompra } from '../compra'
 import { allProducts } from '../../catalog'
 
@@ -39,7 +40,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Apaga el ruido de la oficina o del bus y concéntrate en tu música, tus llamadas o tu trabajo. La batería te dura toda la semana y se pliegan en su estuche para llevarlos a cualquier parte.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(2) },
     politicas: g12,
   },
   parlante: {
@@ -63,7 +64,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Lleva tu música al parque, a la oficina o a la terraza con un parlante que cabe en la mochila. Conecta tu celular por Bluetooth y úsalo también para contestar llamadas con manos libres.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(2) },
     politicas: g12,
   },
   parlanteAtelier: {
@@ -86,7 +87,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Llena la sala con un sonido que se escucha igual desde cualquier rincón. Enlaza hasta 4 parlantes y lleva la música a toda la casa desde tu celular.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el miércoles 10 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(3) },
     politicas: g12,
   },
   camara: {
@@ -116,7 +117,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Toma la foto y mira cómo aparece en tus manos en un minuto y medio. Llévala a tus planes y regala el recuerdo impreso al momento.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(2) },
     politicas: g12,
   },
   mirrorless: {
@@ -145,7 +146,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Cambia de lente según lo que vayas a fotografiar, desde retratos hasta paisajes. La estabilización de 5 ejes mantiene tus videos firmes aunque grabes en movimiento.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el miércoles 10 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(3) },
     politicas: g12,
   },
   kitCreador: {
@@ -174,7 +175,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Empieza a grabar desde el primer día con todo lo que necesitas en una sola caja. Apoya la cámara en el trípode, conecta el micrófono y crea videos con buen audio.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(2) },
     politicas: g12,
   },
   libreta: {
@@ -205,7 +206,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Anota ideas, listas y bocetos en un papel que no traspasa la tinta. La banda elástica la mantiene cerrada en la mochila y la cinta marca la página donde quedaste.',
     },
-    envio: { titulo: PAGO, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
   },
   termo: {
@@ -235,7 +236,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Lleva tu café caliente a la oficina o tu agua fría a la caminata, sin que cambie la temperatura. La boca ancha facilita agregar hielo y limpiarlo por dentro.',
     },
-    envio: { titulo: PAGO, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
   },
   reloj: {
@@ -266,7 +267,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Un reloj sencillo que combina con tu ropa de oficina y con la de fin de semana. Su cristal de zafiro resiste los rayones del día a día.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el miércoles 10 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(3) },
     politicas: g12,
   },
   tenis: {
@@ -298,7 +299,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Un par limpio y cómodo para caminar la ciudad todos los días. El cuero se ajusta a tu pie con el uso y la plantilla acolchada cuida tus pasos.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el miércoles 10 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(3) },
     politicas: g12,
   },
   lampara: {
@@ -322,7 +323,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Crea una luz cálida para leer o trabajar de noche sin cansar la vista. Toca la base para cambiar la intensidad según el momento.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(2) },
     politicas: g12,
   },
   dialTermo: {
@@ -346,7 +347,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Controla el volumen, el brillo y el desplazamiento con un solo giro, sin soltar el teclado. El termo de acero mantiene tu bebida a la temperatura justa durante la jornada.',
     },
-    envio: { titulo: GRATIS, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: GRATIS, detalle: llegaEn(2) },
     politicas: g12,
   },
   difusor: {
@@ -373,7 +374,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Perfuma tu sala o tu estudio sin velas ni cables. Las varillas liberan el aroma poco a poco y el frasco se ve bien en cualquier repisa.',
     },
-    envio: { titulo: PAGO, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
   },
   sd64: {
@@ -399,7 +400,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Guarda cientos de fotos y horas de video Full HD en una tarjeta que resiste agua y golpes. Sirve en la mayoría de cámaras SD y SDXC.',
     },
-    envio: { titulo: PAGO, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
   },
   sdUhs: {
@@ -425,7 +426,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Graba video 4K sin saltos gracias a su velocidad de escritura sostenida. Descarga tus archivos rápido al computador y vuelve a disparar.',
     },
-    envio: { titulo: PAGO, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
   },
   bolsoDV: {
@@ -450,7 +451,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Protege tu cámara en el camino con divisores ajustables que se acomodan a tu equipo. Si llueve, cúbrelo con la funda incluida y sigue caminando.',
     },
-    envio: { titulo: PAGO, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
   },
   bolsoCompacto: {
@@ -474,7 +475,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Cabe tu cámara, un lente y dos accesorios en un bolso que no estorba al viajar. Llévalo en la mano, al hombro o en el cinturón con el pasador.',
     },
-    envio: { titulo: PAGO, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
   },
   kitBaterias: {
@@ -499,7 +500,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
       texto:
         'Duplica el tiempo de grabación con una batería de repuesto siempre lista. Cárgalas por USB-C mientras usas la otra.',
     },
-    envio: { titulo: PAGO, detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
   },
 }

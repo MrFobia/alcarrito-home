@@ -3,6 +3,7 @@
  * `camaraDV` lleva el contenido de Figma tal cual. Los productos sin entrada derivan precio, `oldPrice`, calificación y
  * `meta` del `Product`; los bloques que dependen de estos datos (galería, kit, color, datos clave, «Sobre…») no se pintan.
  */
+import { llegaEn } from './entrega'
 import { compraRelleno } from './relleno/compra'
 const asset = (name: string) => new URL(`../../assets/ficha/compra/${name}`, import.meta.url).href
 const foto = (id: string) => new URL(`../../assets/ficha/productos/${id}.jpg`, import.meta.url).href
@@ -71,7 +72,7 @@ export const compra: Record<string, DatosCompra> = {
       texto:
         'Graba y toma fotos con una cámara pensada para crear contenido. La pantalla abatible gira hacia ti, así ves el encuadre mientras grabas clases, reseñas o videos para tus redes.',
     },
-    envio: { titulo: 'Envío gratis con Inter Rapidísimo', detalle: 'Llega el martes 9 de dic. a Bogotá' },
+    envio: { titulo: 'Envío gratis con Inter Rapidísimo', detalle: llegaEn(2) },
   },
 }
 
