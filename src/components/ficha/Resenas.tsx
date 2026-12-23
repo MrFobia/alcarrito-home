@@ -42,14 +42,14 @@ function ResenasInterno({ product }: { product: Product }) {
   ]
 
   return (
-    <section ref={ref} className="reveal mx-auto max-w-[1440px] px-14 pb-[18px] pt-10" aria-labelledby="ficha-resenas-titulo">
-      <div className="flex h-12 items-end justify-between">
-        <h2 id="ficha-resenas-titulo" className="text-[28px] font-semibold leading-9 text-[#fefefe]">{datos.titulo}</h2>
+    <section ref={ref} className="reveal mx-auto max-w-[1440px] px-canva pb-[18px] pt-8 desktop:pt-10" aria-labelledby="ficha-resenas-titulo">
+      <div className="flex flex-col items-start gap-1 tablet:h-12 tablet:flex-row tablet:items-end tablet:justify-between">
+        <h2 id="ficha-resenas-titulo" className="text-[24px] font-semibold leading-8 tablet:text-[28px] tablet:leading-9 text-[#fefefe]">{datos.titulo}</h2>
         <Button variant="tertiary" size="sm" href="#" onClick={sinDestino}>Ver todas ({datos.total})</Button>
       </div>
 
-      <div className="mt-7 flex h-[72px] items-center justify-between">
-        <div className="flex items-center gap-4">
+      <div className="mt-5 flex flex-col items-start gap-5 desktop:mt-7 desktop:min-h-[72px] desktop:flex-row desktop:items-center desktop:justify-between">
+        <div className="flex flex-wrap items-center gap-4">
           <span className="w-14 text-[40px] font-bold leading-[52px] text-[#fefefe]">{String(datos.promedio).replace('.', ',')}</span>
           <div className="flex flex-col gap-1">
             <StarRating size="sm" readOnly value={Math.round(datos.promedio)} label={`${datos.promedio} de 5`} />
@@ -67,7 +67,7 @@ function ResenasInterno({ product }: { product: Product }) {
               setPagina(1)
             }
           }}
-          className="flex gap-2"
+          className="flex flex-wrap gap-2"
         >
           {filtros.map((f) => (
             <Chip key={f.id} value={f.id} icon={false}>{f.label}</Chip>
@@ -75,15 +75,15 @@ function ResenasInterno({ product }: { product: Product }) {
         </ChipGroup>
       </div>
 
-      <div className="mt-10 flex min-h-[196px] items-stretch gap-8">
+      <div className="mt-8 flex flex-col gap-6 desktop:mt-10 desktop:min-h-[196px] desktop:flex-row desktop:items-stretch desktop:gap-8">
         {visibles.length === 0 && <p className="text-[14px] leading-[22px] text-[#b4b8c1]">No hay reseñas con este filtro.</p>}
         {visibles.map((r, i) => {
           const v = r.variante
           const ficha = v.id && allProducts[v.id] ? v.id : null
           return (
             <div key={r.id} className="contents">
-              {i > 0 && <div className="w-px self-stretch bg-line" aria-hidden="true" />}
-              <article className="flex w-[396px] flex-col items-start gap-4">
+              {i > 0 && <div className="h-px self-stretch bg-line desktop:h-auto desktop:w-px" aria-hidden="true" />}
+              <article className="flex w-full flex-col desktop:min-w-0 desktop:max-w-[396px] desktop:flex-1 items-start gap-4">
                 <div className="flex w-full items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Avatar variant={r.avatar ? 'photo' : 'initials'} size="md" src={r.avatar} name={r.nombre} badge />
@@ -112,7 +112,7 @@ function ResenasInterno({ product }: { product: Product }) {
         })}
       </div>
 
-      <div className="mt-11 flex justify-center">
+      <div className="mt-8 flex desktop:mt-11 justify-center">
         <Pagination type="numeric" page={actual} totalPages={paginas} onPageChange={setPagina} />
       </div>
     </section>

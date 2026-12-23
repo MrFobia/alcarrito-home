@@ -14,7 +14,20 @@
   --font-sans: "Roboto Variable", "Roboto", ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * Breakpoints de CAOS: móvil es la base, `tablet:` desde 768 px y `desktop:` desde 1024 px. `wide:` (1280 px) es para las
+ * composiciones de Figma que no caben antes. El style.css de CAOS se importa después y trae utilidades con los mismos
+ * nombres (`.flex-col`, `.hidden`…): `:not(#\#)` sube la especificidad para que estas variantes no queden anuladas.
+ */
+@custom-variant tablet { @media (width >= 48rem) { &:not(#\#) { @slot; } } }
+@custom-variant desktop { @media (width >= 64rem) { &:not(#\#) { @slot; } } }
+@custom-variant wide { @media (width >= 80rem) { &:not(#\#) { @slot; } } }
+
 @theme inline {
+  /* Margen lateral del lienzo: 16 px en móvil, 24 en tablet y 56 en escritorio. */
+  --spacing-canva: var(--ds-responsive-space-canva-lateral);
+  /* Padding del Card de CAOS: 16 px en móvil y 24 desde tablet. */
+  --spacing-oncard: var(--ds-responsive-space-container-on-card);
   --font-sans: "Roboto Variable", "Roboto", ui-sans-serif, system-ui, sans-serif;
   --color-canvas: var(--color-ds-primitives-color-primary-n01);
   --color-card: var(--color-ds-primitives-color-primary-g14);
@@ -80,17 +93,18 @@ body {
 .pc-more > div { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .25s ease-out; }
 .pc-rating { opacity: 0; transition: opacity .25s ease-out; }
 .pcard-lg .pc-panel { transition: padding-block .3s ease-out; }
-/* el panel va dentro del padding de 24 px del Card de CAOS: 0 = margen 24, -12 = margen 12 */
-.pcard-sm .pc-panel { left: 0; right: 0; bottom: 0; transition: left .3s ease-out, right .3s ease-out, bottom .3s ease-out; }
+/* el panel va dentro del padding del Card de CAOS (16 o 24 px): se descuenta para dejar 24 px de margen en reposo y 12 al abrir */
+.pcard-sm { --pc-rest: calc(24px - var(--ds-responsive-space-container-on-card)); --pc-open: calc(12px - var(--ds-responsive-space-container-on-card)); }
+.pcard-sm .pc-panel { left: var(--pc-rest); right: var(--pc-rest); bottom: var(--pc-rest); transition: left .3s ease-out, right .3s ease-out, bottom .3s ease-out; }
 .pcard:hover .pc-more, .pcard:focus-within .pc-more { grid-template-rows: 1fr; }
 .pcard:hover .pc-more > div, .pcard:focus-within .pc-more > div, .pcard:hover .pc-rating, .pcard:focus-within .pc-rating { opacity: 1; }
 .pcard-lg:hover .pc-panel, .pcard-lg:focus-within .pc-panel { padding-block: 14px; }
-.pcard-sm:hover .pc-panel, .pcard-sm:focus-within .pc-panel { left: -12px; right: -12px; bottom: -12px; }
+.pcard-sm:hover .pc-panel, .pcard-sm:focus-within .pc-panel { left: var(--pc-open); right: var(--pc-open); bottom: var(--pc-open); }
 @media (hover: none) {
   .pcard .pc-more { grid-template-rows: 1fr; }
   .pcard .pc-more > div, .pcard .pc-rating { opacity: 1; }
   .pcard-lg .pc-panel { padding-block: 14px; }
-  .pcard-sm .pc-panel { left: -12px; right: -12px; bottom: -12px; }
+  .pcard-sm .pc-panel { left: var(--pc-open); right: var(--pc-open); bottom: var(--pc-open); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pc-more, .pc-more > div, .pc-rating, .pcard-lg .pc-panel, .pcard-sm .pc-panel { transition: none; }
@@ -100,10 +114,14 @@ body {
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
 .animate-fade-up { animation: fade-up .5s ease both; }
+/* Cambio de contenido del dock: aviso ↔ carrito. */
+.dock-swap { animation: dock-swap .3s .08s ease-out both; }
+@keyframes dock-swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
 .animate-pop { animation: pop .45s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .dock-swap { animation: none; }
 }

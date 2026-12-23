@@ -31,14 +31,14 @@ function PreguntasInterno({ product }: { product: Product }) {
   }
 
   return (
-    <section ref={ref} className="reveal mx-auto max-w-[1440px] px-14 pb-[59px] pt-10" aria-labelledby="ficha-preguntas-titulo">
-      <div className="flex h-12 items-end justify-between">
-        <h2 id="ficha-preguntas-titulo" className="text-[28px] font-semibold leading-9 text-[#fefefe]">Preguntas sobre este producto</h2>
+    <section ref={ref} className="reveal mx-auto max-w-[1440px] px-canva pb-10 pt-8 desktop:pb-[59px] desktop:pt-10" aria-labelledby="ficha-preguntas-titulo">
+      <div className="flex flex-col items-start gap-1 tablet:h-12 tablet:flex-row tablet:items-end tablet:justify-between">
+        <h2 id="ficha-preguntas-titulo" className="text-[24px] font-semibold leading-8 tablet:text-[28px] tablet:leading-9 text-[#fefefe]">Preguntas sobre este producto</h2>
         <Button variant="tertiary" size="sm" href="#" onClick={(e) => e.preventDefault()}>Ver las {datos.total} preguntas</Button>
       </div>
 
-      <div className="mt-6 flex h-12 items-center gap-3">
-        <div className="min-w-0 flex-1" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); preguntar() } }}>
+      <div className="mt-5 flex flex-col gap-3 tablet:mt-6 tablet:h-12 tablet:flex-row tablet:items-center">
+        <div className="min-w-0 tablet:flex-1" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); preguntar() } }}>
           <SearchInput
             label="Escribe tu pregunta"
             placeholder={`Escribe tu pregunta para ${tienda} (ej. ¿incluye memoria o micrófono?)`}

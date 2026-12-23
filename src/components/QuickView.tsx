@@ -22,8 +22,8 @@ export function QuickViewProvider({ children }: { children: ReactNode }) {
       {children}
       <Modal open={!!p} onOpenChange={(o) => !o && setP(null)} title={p?.name} closeLabel="Cerrar">
         {p && (
-          <div className="grid grid-cols-2 gap-8">
-            <img src={p.image} alt={p.name} className="aspect-[4/5] w-full rounded-[24px] object-cover" />
+          <div className="grid gap-5 tablet:grid-cols-2 tablet:gap-8">
+            <img src={p.image} alt={p.name} className="aspect-[4/3] w-full tablet:aspect-[4/5] rounded-[24px] object-cover" />
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3">
                 <Tag type="info" size="sm">{p.category}</Tag>

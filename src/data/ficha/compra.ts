@@ -3,6 +3,7 @@
  * `camaraDV` lleva el contenido de Figma tal cual. Los productos sin entrada derivan precio, `oldPrice`, calificación y
  * `meta` del `Product`; los bloques que dependen de estos datos (galería, kit, color, datos clave, «Sobre…») no se pintan.
  */
+import { compraRelleno } from './relleno/compra'
 const asset = (name: string) => new URL(`../../assets/ficha/compra/${name}`, import.meta.url).href
 const foto = (id: string) => new URL(`../../assets/ficha/productos/${id}.jpg`, import.meta.url).href
 
@@ -22,14 +23,21 @@ export type DatosCompra = {
   /** Nota bajo el precio (si no, solo «IVA incluido»). */
   oferta?: string
   datosClave?: { valor: string; etiqueta: string }[]
+  /** Primera fila de variantes (por defecto «Kit»). Sin `price`, el chip muestra solo el nombre y el precio no cambia. */
+  kitLabel?: string
   kits?: OpcionCompra[]
+  /** Segunda fila de variantes (por defecto «Color»). */
+  colorLabel?: string
   colores?: OpcionCompra[]
   stock?: number
   sobre?: { titulo: string; texto: string }
   envio?: { titulo: string; detalle: string }
+  /** Línea de políticas de la tienda (garantía y devoluciones). */
+  politicas?: string
 }
 
 export const compra: Record<string, DatosCompra> = {
+  ...compraRelleno,
   camaraDV: {
     crumb: 'Cámara digital DV HD',
     categoria: 'Tecnología',

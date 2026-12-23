@@ -1,51 +1,40 @@
+import type { CSSProperties } from 'react'
 import { Button, ButtonCorner, Card, NumberRating } from 'antonia-bookcase'
 import { formatCOP, type Product } from '../data/catalog'
 import { useCart } from '../cart'
 import { goToProduct } from '../router'
+import { WIDE, useMedia } from '../useMedia'
 
-/** `narrow`: card grande en columnas angostas (284 px en la ficha): «Agregar» y «Ver» compactos para que quepan. */
-type Props = { product: Product; height: number; small?: boolean; narrow?: boolean; className?: string }
+type Props = { product: Product; height: number; /** Alto entre 768 y 1279 px, si la fila cambia. */ tabletHeight?: number; small?: boolean; className?: string }
 
 /**
  * Card de producto de Figma (3137:2606 expandida, 3137:2684 en reposo). En reposo el Info Glass muestra solo nombre y
- * precio; con hover o foco dentro se extiende con la especificación, la calificación y las acciones (reglas `.pc-*`
+ * precio; con hover o foco dentro se extiende con la especificación, la calificación y la acción (reglas `.pc-*`
  * en index.css). Las cards pequeñas (205×240) no tienen variante Hover en Figma: en 155 px útiles no caben la
- * descripción ni los botones completos, así que el panel solo suma la calificación (en la fila del precio) y una fila
- * con «Agregar» y «Ver»; así crece 40 px y deja ver el producto. El margen baja de 24 a 12 px para ganar ancho.
+ * descripción, así que el panel solo suma la calificación (en la fila del precio) y el botón
+ * «Agregar al carrito»; así crece 40 px y deja ver el producto. El margen baja de 24 a 12 px para ganar ancho.
  */
-export function ProductCard({ product: p, height, small, narrow, className = '' }: Props) {
+export function ProductCard({ product: p, height, tabletHeight = height, small, className = '' }: Props) {
   const { add, favorites, toggleFav } = useCart()
   const fav = favorites.has(p.id)
-  // Clic en la card o en «Ver»: entra a la ficha del producto.
+  // Antes de 1280 px las cards pequeñas bajan a 164 px y el texto largo no cabe: se acorta en todas para que sea el mismo.
+  const wide = useMedia(WIDE)
+  // Clic en la card: entra a la ficha del producto.
   const open = (x: typeof p) => goToProduct(x.id)
 
-  /** Acciones del Info Glass. Compactas (cards pequeñas): «Agregar» y «Ver» en una fila que cabe en 155 px. */
-  const actions = (size: 'sm' | 'xs', compact: boolean) => (
-    <div className="flex gap-2">
-      <Button
-        size={size}
-        className={compact ? 'min-w-0 flex-1 px-3' : 'flex-1'}
-        aria-label={compact ? `Agregar ${p.name} al carrito` : undefined}
-        onClick={(e) => {
-          e.stopPropagation()
-          add(p)
-        }}
-      >
-        {compact ? 'Agregar' : 'Agregar al carrito'}
-      </Button>
-      <Button
-        size={size}
-        variant="secondary"
-        className={compact ? 'min-w-0 px-3' : undefined}
-        aria-label={compact ? `Ver ${p.name}` : undefined}
-        onClick={(e) => {
-          e.stopPropagation()
-          open(p)
-        }}
-      >
-        Ver
-      </Button>
-    </div>
+  /** Acción única del Info Glass; a la ficha se entra con clic en la card. */
+  const action = (size: 'sm' | 'xs') => (
+    <Button
+      size={size}
+      className="w-full min-w-0 whitespace-nowrap px-3"
+      aria-label={`Agregar al carrito: ${p.name}`}
+      onClick={(e) => {
+        e.stopPropagation()
+        add(p)
+      }}
+    >
+      {wide ? 'Agregar al carrito' : 'Agregar'}
+    </Button>
   )
 
   return (
@@ -59,8 +48,8 @@ export function ProductCard({ product: p, height, small, narrow, className = '' 
       }}
       tabIndex={0}
       aria-label={p.name}
-      style={{ height }}
-      className={`pcard ${small ? 'pcard-sm' : 'pcard-lg'} group/card relative cursor-pointer outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent ${className}`}
+      style={{ '--pc-h': `${height}px`, '--pc-t': `${tabletHeight}px`, '--pc-m': `${small ? height : Math.min(400, Math.max(280, height))}px` } as CSSProperties}
+      className={`pcard ${small ? 'pcard-sm' : 'pcard-lg'} group/card relative h-(--pc-m) min-w-0 cursor-pointer tablet:h-(--pc-t) wide:h-(--pc-h) outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent ${className}`}
     >
       <Card
         variant="photo"
@@ -90,7 +79,7 @@ export function ProductCard({ product: p, height, small, narrow, className = '' 
           </div>
           <div className="pc-more">
             <div>
-              <div className="pt-2">{actions('xs', true)}</div>
+              <div className="pt-2">{action('xs')}</div>
             </div>
           </div>
         </div>
@@ -106,7 +95,7 @@ export function ProductCard({ product: p, height, small, narrow, className = '' 
                 <span className="min-w-0 truncate text-[12px] leading-4 text-meta">{p.meta}</span>
                 <NumberRating value={p.rating} />
               </div>
-              <div className="mt-2">{actions('sm', !!narrow)}</div>
+              <div className="mt-2">{action('sm')}</div>
             </div>
           </div>
         </div>

@@ -8,6 +8,7 @@ import { Preguntas } from '../components/ficha/Preguntas'
 import { MasDeTienda } from '../components/ficha/MasDeTienda'
 import { Relacionados } from '../components/ficha/Relacionados'
 import { DockFicha } from '../components/ficha/DockFicha'
+import { Dock } from '../components/Dock'
 import { EmptyState } from 'antonia-bookcase'
 
 /**
@@ -19,8 +20,9 @@ export function ProductPage({ id }: { id: string }) {
   const p = findProduct(id)
   if (!p)
     return (
-      <main className="mx-auto max-w-[1440px] px-14 py-24">
+      <main className="mx-auto max-w-[1440px] px-canva py-10 desktop:py-24">
         <EmptyState title="No encontramos este producto" description="Puede que ya no esté disponible. Vuelve al inicio para seguir explorando." />
+        <Dock />
       </main>
     )
 

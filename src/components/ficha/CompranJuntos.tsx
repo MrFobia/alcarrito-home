@@ -14,7 +14,7 @@ export function CompranJuntos({ product }: { product: Product }) {
 
 function CompranJuntosInterno({ product }: { product: Product }) {
   const ref = useReveal<HTMLElement>()
-  const { add, notify } = useCart()
+  const { add, confirm } = useCart()
   const combo = comboDe(product)
   const items = combo.items.flatMap((it) => {
     const p = allProducts[it.id]
@@ -39,32 +39,32 @@ function CompranJuntosInterno({ product }: { product: Product }) {
   const agregar = () => {
     if (!n) return
     sel.forEach((i) => add({ ...i.product, price: i.price }, 1))
-    notify(n === 1 ? '1 producto quedó en tu carrito' : `${n} productos quedaron en tu carrito`)
+    confirm(sel.map((i) => i.product))
   }
 
   const cantidad = n === 1 ? '1 producto' : `${n} productos`
 
   return (
-    <section ref={ref} className="reveal mx-auto max-w-[1440px] px-14 pb-[52px] pt-6" aria-labelledby="ficha-juntos-titulo">
-      <div className="flex items-end justify-between">
+    <section ref={ref} className="reveal mx-auto max-w-[1440px] px-canva pb-10 pt-6 desktop:pb-[52px]" aria-labelledby="ficha-juntos-titulo">
+      <div className="flex flex-col items-start gap-1 tablet:flex-row tablet:items-end tablet:justify-between">
         <div className="flex flex-col gap-[6px]">
           <span className="text-[11px] font-semibold leading-5 tracking-[0.1em] text-[#9ca3af]">COMPLETA TU KIT</span>
-          <h2 id="ficha-juntos-titulo" className="text-[30px] font-medium leading-[39px] tracking-[-0.01em] text-white">Se compran juntos</h2>
+          <h2 id="ficha-juntos-titulo" className="text-[24px] font-medium leading-[32px] tablet:text-[30px] tablet:leading-[39px] tracking-[-0.01em] text-white">Se compran juntos</h2>
         </div>
         <p className="text-[12px] font-medium leading-5 text-[#adb8c7]" aria-live="polite">
           {n === 1 ? '1 producto seleccionado' : `${n} productos seleccionados`} · Envío unificado gratis
         </p>
       </div>
 
-      <div className="mt-8 flex items-center gap-7">
-        <div className="flex items-center gap-3">
+      <div className="mt-5 flex flex-col gap-5 tablet:mt-8 wide:grid wide:grid-cols-[921fr_379fr] wide:items-center wide:gap-7">
+        <div className="grid grid-cols-2 gap-3 tablet:flex tablet:items-center">
           {items.map((it, idx) => {
             const esEste = idx === 0
             const ir = () => goToProduct(it.id)
             return (
               <Fragment key={it.id}>
-                {idx > 0 && <span className="w-[11px] text-[18px] font-medium leading-6 text-[#949ead]" aria-hidden="true">+</span>}
-                <div className="relative h-[240px] w-[204px] shrink-0">
+                {idx > 0 && <span className="hidden w-[11px] text-[18px] font-medium leading-6 text-[#949ead] tablet:block" aria-hidden="true">+</span>}
+                <div className="relative h-[220px] min-w-0 tablet:h-[240px] tablet:flex-1">
                   <Card
                     variant="photo"
                     contrast="on-canva"
@@ -100,7 +100,7 @@ function CompranJuntosInterno({ product }: { product: Product }) {
           })}
         </div>
 
-        <div className="glass-sm flex w-[379px] shrink-0 flex-col gap-3 rounded-[20px] p-6">
+        <div className="glass-sm flex flex-col gap-3 rounded-[20px] p-oncard">
           <p className="text-[12px] font-medium leading-5 text-[#b8c2d1]">Precio total del combo ({cantidad})</p>
           <p className="text-[30px] font-bold leading-[39px] text-white" aria-live="polite">{formatCOP(total)}</p>
           {ahorro > 0 && <p className="text-[12px] font-medium leading-[18px] text-[#a8b2c2]">Ahorras {formatCOP(ahorro)} frente a comprarlos por separado.</p>}

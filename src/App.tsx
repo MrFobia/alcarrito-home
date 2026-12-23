@@ -8,7 +8,7 @@ import { Destacado } from './components/Destacado'
 import { Escena } from './components/Escena'
 import { Tiendas } from './components/Tiendas'
 import { Footer } from './components/Footer'
-import { CartDrawer, Toast } from './components/CartDrawer'
+import { CartDrawer } from './components/CartDrawer'
 import { QuickViewProvider } from './components/QuickView'
 import { ProductPage } from './pages/ProductPage'
 import { useRoute } from './router'
@@ -34,7 +34,6 @@ export default function App() {
         </main>
         )}
         <Footer />
-        <Toast />
         <CartDrawer />
       </QuickViewProvider>
     </CartProvider>

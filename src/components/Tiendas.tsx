@@ -9,12 +9,14 @@ import { useReveal } from './useReveal'
 export function Tiendas() {
   const ref = useReveal<HTMLElement>()
   return (
-    <section id="tiendas" ref={ref} className="reveal mx-auto flex max-w-[1440px] scroll-mt-32 flex-col gap-7 px-14 pb-16 pt-16">
+    <section id="tiendas" ref={ref} className="reveal mx-auto flex max-w-[1440px] scroll-mt-32 flex-col gap-5 px-canva pb-10 pt-10 tablet:gap-7 desktop:pb-16 desktop:pt-16">
       <SectionHeader title="Tiendas con estándar verificado" link="Ver todas las tiendas" compact />
-      <div className="flex gap-6">
-        <div className="group relative h-[440px] w-[640px] shrink-0 overflow-hidden rounded-[24px]">
+      <div className="grid gap-8 desktop:grid-cols-[640fr_664fr] desktop:gap-6">
+        <div className="group relative h-[400px] w-full overflow-hidden tablet:h-[440px] rounded-[24px]">
           <img src={homie} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
-          <div className="absolute inset-x-6 bottom-6 flex flex-col gap-3">
+          {/* En recortes angostos el texto sube sobre el letrero: el velo lo mantiene legible. */}
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,#00000000_30%,#000000d9_75%)] min-[90rem]:hidden" />
+          <div className="absolute inset-x-oncard bottom-oncard flex flex-col gap-3">
             <div className="flex items-center gap-3">
               <span className="relative">
                 <img src={mensajero} alt="" className="size-11 rounded-[10px] bg-black" />
@@ -31,11 +33,11 @@ export function Tiendas() {
             </div>
           </div>
         </div>
-        <div className="grid flex-1 grid-cols-[320px_320px] content-start gap-x-6 gap-y-[24px]">
+        <div className="grid content-start gap-6 tablet:grid-cols-2">
           {stores.map((s) => (
-            <div key={s.name} className="flex h-[186px] flex-col gap-4">
-              <img src={s.avatar} alt="" className="size-[58px] rounded-full border border-white" />
-              <div className="flex flex-col gap-2">
+            <div key={s.name} className="flex gap-4 tablet:min-h-[186px] tablet:flex-col wide:h-[186px]">
+              <img src={s.avatar} alt="" className="size-[58px] shrink-0 rounded-full border border-white" />
+              <div className="flex min-w-0 flex-col gap-2">
                 <p className="text-[16px] font-medium leading-5">{s.name}</p>
                 <p className="flex items-center gap-1 text-[12px] font-medium leading-4 text-link">
                   <Icon name="verify" size={12} /> Tienda oficial

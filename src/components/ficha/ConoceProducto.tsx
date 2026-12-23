@@ -37,10 +37,10 @@ export function ConoceProducto({ product }: { product: Product }) {
   const cap = datos.capitulos[activo]
 
   return (
-    <section ref={ref} id="conoce-producto" aria-label="Conoce el producto" className="reveal scroll-mt-24 relative mx-auto flex h-[584px] max-w-[1440px] items-start gap-14 overflow-hidden px-14 py-14">
+    <section ref={ref} id="conoce-producto" aria-label="Conoce el producto" className="reveal scroll-mt-24 relative mx-auto grid max-w-[1440px] items-start gap-6 overflow-hidden px-canva py-8 desktop:min-h-[584px] desktop:grid-cols-[544fr_728fr] desktop:gap-14 desktop:py-14">
       <img src={textura} alt="" aria-hidden="true" className="pointer-events-none absolute left-[-60px] top-0 h-[620px] w-[1560px] max-w-none opacity-[0.08]" />
 
-      <div className="relative flex w-[544px] shrink-0 flex-col gap-[18px] pt-4">
+      <div className="relative flex min-w-0 flex-col gap-[18px] desktop:pt-4">
         <p className="text-[11px] font-semibold leading-5 tracking-[0.1em] text-[#9ca3af]">{datos.eyebrow}</p>
         <ol className="flex flex-col gap-[18px]">
           {datos.capitulos.map((c, i) => {
@@ -55,7 +55,7 @@ export function ConoceProducto({ product }: { product: Product }) {
                     aria-pressed={on}
                     onClick={() => setActivo(i)}
                     className={`block cursor-pointer text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent ${
-                      on ? 'text-[30px] font-medium leading-[39px] text-white' : 'text-[20px] font-normal leading-[26px] text-[#737d8f] transition-colors hover:text-[#c7ccd6]'
+                      on ? 'text-[24px] font-medium leading-[32px] text-white tablet:text-[30px] tablet:leading-[39px]' : 'text-[18px] font-normal leading-[26px] tablet:text-[20px] text-[#737d8f] transition-colors hover:text-[#c7ccd6]'
                     }`}
                   >
                     {n} / {c.titulo}
@@ -72,7 +72,7 @@ export function ConoceProducto({ product }: { product: Product }) {
         </ol>
       </div>
 
-      <Card variant="photo" contrast="on-card" interactive veil={false} src={cap.imagen} alt={cap.alt} className="relative h-[472px] w-[728px] shrink-0 bg-[#0f1217]">
+      <Card variant="photo" contrast="on-card" interactive veil={false} src={cap.imagen} alt={cap.alt} className="relative !h-[300px] !w-full bg-[#0f1217] tablet:!h-[472px]">
         <div key={cap.id} className="glass-sm flex w-fit flex-col gap-[2px] rounded-2xl px-4 py-[10px]" aria-live="polite">
           <p className="text-[11px] font-medium leading-5 text-[#9ca3af]">{cap.etiqueta}</p>
           <p className="text-[14px] font-semibold leading-5 text-[#fefefe]">{cap.texto}</p>

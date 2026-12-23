@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <CaosFooter
       type="portals"
-      className="mt-8"
+      className="mb-24 mt-8 desktop:mb-0"
       logo={<Logo type="logo" size="lg" />}
       aboutTitle="Acerca de nosotros:"
       about="AlCarrito es el marketplace colombiano que conecta marcas verificadas de tecnología, hogar y diseño con despacho 24 h respaldado por Inter Rapidísimo."
@@ -24,6 +24,7 @@ export function Footer() {
         { name: 'Instagram', href: '#', icon: <Icon name="instagram" size={24} /> },
       ]}
       action={<Button variant="secondary" size="sm">PQRS</Button>}
+      mobileAction={<Button fullWidth>PQRS</Button>}
       copyright="Copyright © 2026 - Interrapidisimo.com"
       legal="Todos los derechos reservados"
     />
