@@ -27,8 +27,8 @@ type Cart = {
 
 const Ctx = createContext<Cart | null>(null)
 
-export function CartProvider({ initial, children }: { initial: Line[]; children: ReactNode }) {
-  const [lines, setLines] = useState<Line[]>(initial)
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [lines, setLines] = useState<Line[]>([])
   const [open, setOpen] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [noticeOn, setNoticeOn] = useState(false)

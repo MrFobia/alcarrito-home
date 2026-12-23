@@ -1,5 +1,4 @@
 import { CartProvider } from './cart'
-import { products } from './data/catalog'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Universos } from './components/Universos'
@@ -17,7 +16,7 @@ export default function App() {
   const route = useRoute()
   const pick = () => document.getElementById('feed')?.scrollIntoView()
   return (
-    <CartProvider initial={[{ product: products.studio, qty: 1 }, { product: products.parlante, qty: 1 }]}>
+    <CartProvider>
       <QuickViewProvider>
         <Header />
         {route.page === 'producto' ? (
