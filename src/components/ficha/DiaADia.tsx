@@ -8,8 +8,8 @@ import { useReveal } from '../useReveal'
 import textura from '../../assets/ficha/conoce/textura-line-2.svg'
 
 /**
- * Sección 02 · Así es en el día a día: tres respuestas para decidir la compra, siempre visibles. Al elegir una, la foto
- * cambia a la que la muestra. En móvil y tablet la foto va entre el título y la lista, para que el cambio se vea al tocar.
+ * Sección 02 · Así es en el día a día: tres respuestas para decidir la compra, siempre visibles. Al pasar el mouse
+ * por una (o tocarla), la foto cambia a la que la muestra. En móvil y tablet la foto va entre el título y la lista, para que el cambio se vea al tocar.
  */
 export function DiaADia({ product }: { product: Product }) {
   const momentos = diaADia[product.id]
@@ -38,10 +38,13 @@ export function DiaADia({ product }: { product: Product }) {
             <button
               type="button"
               aria-pressed={on}
+              // Con mouse basta pasar por encima; con teclado, llegar con Tab. El clic queda para pantallas táctiles, sin hover.
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setActivo(i)}
+              onFocus={() => setActivo(i)}
               onClick={() => setActivo(i)}
-              className="group flex w-full cursor-pointer flex-col gap-1.5 py-5 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent desktop:py-7"
+              className="flex w-full cursor-default flex-col gap-1.5 py-5 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent desktop:py-7"
             >
-              <span className={`text-[18px] font-medium leading-[26px] transition-colors tablet:text-[20px] ${on ? 'text-white' : 'text-[#9ca3af] group-hover:text-white'}`}>{m.titulo}</span>
+              <span className={`text-[18px] font-medium leading-[26px] transition-colors tablet:text-[20px] ${on ? 'text-white' : 'text-[#9ca3af]'}`}>{m.titulo}</span>
               <span className={`max-w-[60ch] text-[14px] leading-[21px] transition-colors ${on ? 'text-[#c7ccd6]' : 'text-[#8f99a8]'}`}>{m.texto}</span>
             </button>
           </li>
