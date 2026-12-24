@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Avatar, Badge, DropdownMenuItem, DropdownMenuNavList, Icon, IconMenu, NotificationBell, type IconName } from 'antonia-bookcase'
 import logo from '../assets/img/logo-alcarrito.svg'
-import { formatCOP, searchable, universes } from '../data/catalog'
+import { universes } from '../data/catalog'
+import { categorias } from '../data/buscar'
 import { useCart } from '../cart'
-import { productHref } from '../router'
+import { searchHref, type Route } from '../router'
+import { Buscador } from './Buscador'
 import { DESKTOP, TABLET, useMedia } from '../useMedia'
+import { useBuscadorHero } from './useBuscadorHero'
 
 function useClickOutside(onOut: () => void) {
   const ref = useRef<HTMLDivElement>(null)
@@ -16,54 +19,6 @@ function useClickOutside(onOut: () => void) {
     return () => document.removeEventListener('mousedown', h)
   }, [onOut])
   return ref
-}
-
-function SearchBox() {
-  const { add } = useCart()
-  const [q, setQ] = useState('')
-  const [focus, setFocus] = useState(false)
-  const ref = useClickOutside(() => setFocus(false))
-  const term = q.trim().toLowerCase()
-  const results = term ? searchable.filter((p) => p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)) : searchable.slice(0, 4)
-
-  return (
-    <div ref={ref} className="relative min-w-0 flex-1">
-      <label className={`flex h-12 items-center gap-2 rounded-xl border px-4 transition ${focus ? 'border-accent bg-card' : 'border-field hover:border-nav'}`}>
-        <Icon name="search" size={16} className="text-label" />
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          onFocus={() => setFocus(true)}
-          placeholder="Busca productos, marcas o tiendas"
-          className="h-full min-w-0 flex-1 bg-transparent text-[16px] tablet:text-[14px] font-light text-label placeholder:text-nav focus:outline-none"
-        />
-      </label>
-      {focus && (
-        <div className="animate-fade-up absolute inset-x-0 top-[56px] z-50 overflow-hidden rounded-2xl border border-line bg-card p-2 shadow-[0_24px_48px_#00000080]">
-          <p className="px-3 pb-2 pt-2 text-[12px] text-spec">{term ? `${results.length} resultados para “${q}”` : 'Sugerencias para ti'}</p>
-          {results.length === 0 && <p className="px-3 pb-3 text-[14px] font-light text-body">No encontramos productos con ese nombre.</p>}
-          {results.map((p) => (
-            <div key={p.id} className="group flex items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-white/5">
-              {/* El nombre lleva a la ficha; «Agregar» sigue agregando sin salir del buscador. */}
-              <a href={productHref(p.id)} onClick={() => setFocus(false)} className="flex min-w-0 flex-1 items-center gap-3">
-                <img src={p.image} alt="" className="size-11 shrink-0 rounded-lg object-cover" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14px] font-normal">{p.name}</p>
-                  <p className="text-[12px] text-sub">{formatCOP(p.price)} · {p.category}</p>
-                </div>
-              </a>
-              <button
-                onClick={() => add(p)}
-                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border border-nav px-3 text-[12px] font-semibold opacity-70 transition group-hover:opacity-100 hover:bg-ink hover:text-ink-btn"
-              >
-                <Icon name="add" size={14} /> Agregar
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
 }
 
 function Profile({ size }: { size: 'sm' | 'md' }) {
@@ -98,6 +53,9 @@ function Profile({ size }: { size: 'sm' | 'md' }) {
   )
 }
 
+/** Productos de la categoría; las que aún no tienen llevan a los universos del home. */
+const hrefCategoria = (u: (typeof universes)[number]) => (categorias.includes(u) ? searchHref('', u.category) : '#universos')
+
 function Categories() {
   const [open, setOpen] = useState(false)
   const ref = useClickOutside(() => setOpen(false))
@@ -109,7 +67,7 @@ function Categories() {
       {open && (
         <div className="animate-fade-up absolute left-0 top-9 z-50 grid w-[560px] grid-cols-5 gap-3 rounded-2xl border border-line bg-card p-4 shadow-[0_24px_48px_#00000080]">
           {universes.map((u) => (
-            <a key={u.name} href="#universos" onClick={() => setOpen(false)} className="group flex flex-col gap-2">
+            <a key={u.name} href={hrefCategoria(u)} onClick={() => setOpen(false)} className="group flex flex-col gap-2">
               <span className="overflow-hidden rounded-xl">
                 <img src={u.image} alt="" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-110" />
               </span>
@@ -138,7 +96,7 @@ function Menu({ id, onClose }: { id: string; onClose: () => void }) {
           <p id={`${id}-cat`} className={titulo}>Categorías</p>
           <DropdownMenuNavList aria-labelledby={`${id}-cat`}>
             {universes.map((u) => (
-              <DropdownMenuItem key={u.name} type="avatar" avatar={<Avatar variant="photo" size="xs" src={u.image} />} href="#universos" className="min-h-11" onClick={onClose}>
+              <DropdownMenuItem key={u.name} type="avatar" avatar={<Avatar variant="photo" size="xs" src={u.image} />} href={hrefCategoria(u)} className="min-h-11" onClick={onClose}>
                 {u.name}
               </DropdownMenuItem>
             ))}
@@ -167,7 +125,12 @@ function Menu({ id, onClose }: { id: string; onClose: () => void }) {
   )
 }
 
-export function Header() {
+/**
+ * En el home el buscador arranca en el hero y la navegación ocupa su lugar en la barra; con el scroll el buscador sube y
+ * la reemplaza. En las demás páginas el buscador está siempre en la barra y la navegación va en una segunda fila.
+ */
+export function Header({ route }: { route: Route }) {
+  const home = route.page === 'home'
   const { count, setOpen, bump } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -175,6 +138,7 @@ export function Header() {
   const tablet = useMedia(TABLET)
   const desktop = useMedia(DESKTOP)
   const abierto = menu && !desktop
+  const { hueco, caja, fondo, nav } = useBuscadorHero(home, tablet)
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24)
@@ -203,8 +167,46 @@ export function Header() {
     }
   }, [abierto])
 
+  const enlacesNav = (
+    <div className="flex items-center gap-4 wide:gap-6">
+      <Categories />
+      {enlaces.map((l) => (
+        // En la barra del home, antes de 1280 px, no cabe el último enlace.
+        <a key={l} href={hrefDe(l)} className={`whitespace-nowrap text-[14px] font-light text-nav transition hover:text-ink ${home && l === enlaces.at(-1) ? 'hidden wide:inline' : ''}`}>
+          {l}
+        </a>
+      ))}
+    </div>
+  )
+  const accesosNav = (
+    <div className="flex items-center gap-4 wide:gap-6">
+      <button className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-[14px] font-light text-nav hover:text-ink">
+        Enviar a Bogotá <Icon name="chevron-down" size={16} />
+      </button>
+      <a href="#" className="text-[14px] font-light text-nav hover:text-ink">Vender</a>
+      <button aria-label="Cambiar tema" className="grid size-8 cursor-pointer place-items-center rounded-full border border-nav text-nav hover:text-ink">
+        <Icon name="sun" size={16} />
+      </button>
+    </div>
+  )
+
+  const buscador = (
+    <div ref={hueco} className="relative h-16 min-w-0 flex-1">
+      {home && desktop && (
+        <nav ref={nav} aria-label="Navegación principal" className="absolute inset-0 flex items-center justify-between pl-4 pr-2 wide:pl-6">
+          {enlacesNav}
+          {accesosNav}
+        </nav>
+      )}
+      {/* Con el menú abierto, el buscador del home no queda encima del menú. */}
+      <div ref={caja} className={`w-full ${home && abierto ? 'invisible' : ''}`}>
+        <Buscador texto={route.page === 'buscar' ? route.q : undefined} categoria={route.page === 'buscar' ? route.cat : undefined} />
+      </div>
+    </div>
+  )
+
   return (
-    <header className={`sticky top-0 transition-colors duration-300 ${abierto ? 'z-50 bg-canvas' : scrolled ? 'z-40 bg-black/80 backdrop-blur-xl' : 'z-40 bg-black'}`}>
+    <header className={`sticky top-0 transition-colors duration-300 ${abierto ? 'z-50 bg-canvas' : scrolled ? 'z-40 bg-black/80 backdrop-blur-xl' : home ? 'z-40 bg-transparent' : 'z-40 bg-black'}`}>
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-3 px-canva tablet:h-20 tablet:gap-4 desktop:h-24">
         {!desktop && (
           <button
@@ -223,7 +225,7 @@ export function Header() {
         <a href="#" aria-label="AlCarrito" className="shrink-0">
           <img src={logo} alt="AlCarrito" width={86} height={42} className="h-auto w-[70px] tablet:w-[86px]" />
         </a>
-        {tablet && <SearchBox />}
+        {tablet && buscador}
         <div className="ml-auto flex items-center gap-2 desktop:gap-4">
           <Profile size={tablet ? 'md' : 'sm'} />
           <div className="flex items-center gap-2">
@@ -240,30 +242,17 @@ export function Header() {
         </div>
       </div>
       {!tablet && (
-        <div className="flex px-canva pb-3">
-          <SearchBox />
+        // En el home la franja no ocupa alto: solo aparece cuando el buscador sube, sin mover la página.
+        <div className={`flex px-canva pb-3 ${home ? 'pointer-events-none absolute inset-x-0 top-full *:pointer-events-auto' : ''}`}>
+          {home && <div ref={fondo} aria-hidden="true" className={`absolute inset-0 !pointer-events-none bg-black/90 opacity-0 ${abierto ? 'invisible' : ''}`} />}
+          {buscador}
         </div>
       )}
-      {desktop && (
-      <nav aria-label="Navegación principal" className={`mx-auto flex max-w-[1440px] items-center justify-between overflow-visible px-canva transition-all duration-300 ${scrolled ? 'h-0 opacity-0 pointer-events-none' : 'h-12 opacity-100'}`}>
-        <div className="flex items-center gap-6">
-          <Categories />
-          {enlaces.map((l) => (
-            <a key={l} href={hrefDe(l)} className="text-[14px] font-light text-nav transition hover:text-ink">
-              {l}
-            </a>
-          ))}
-        </div>
-        <div className="flex items-center gap-6">
-          <button className="flex cursor-pointer items-center gap-1 text-[14px] font-light text-nav hover:text-ink">
-            Enviar a Bogotá <Icon name="chevron-down" size={16} />
-          </button>
-          <a href="#" className="text-[14px] font-light text-nav hover:text-ink">Vender</a>
-          <button aria-label="Cambiar tema" className="grid size-8 cursor-pointer place-items-center rounded-full border border-nav text-nav hover:text-ink">
-            <Icon name="sun" size={16} />
-          </button>
-        </div>
-      </nav>
+      {desktop && !home && (
+        <nav aria-label="Navegación principal" className={`mx-auto flex max-w-[1440px] items-center justify-between overflow-visible px-canva transition-all duration-300 ${scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-12 opacity-100'}`}>
+          {enlacesNav}
+          {accesosNav}
+        </nav>
       )}
     </header>
   )

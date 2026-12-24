@@ -5,6 +5,7 @@ import { preguntas, type Pregunta } from '../../data/ficha/preguntas'
 import { tiendaDe } from '../../data/ficha/productos'
 import { useCart } from '../../cart'
 import { TituloFicha } from '../ui'
+import { DESKTOP, useMedia } from '../../useMedia'
 import { useReveal } from '../useReveal'
 
 const simple = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -12,7 +13,7 @@ const simple = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-
 const claves = (t: string) => (simple(t).match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 3 && !COMUNES.has(w))
 const COMUNES = new Set(['como', 'cual', 'cuanto', 'cuando', 'donde', 'para', 'pero', 'puede', 'puedo', 'pueden', 'tiene', 'este', 'esta', 'esto', 'viene', 'sirve', 'producto'])
 
-/** Sección 06 · Preguntas sobre este producto (Figma 3328:1206). Solo con datos del producto. */
+/** Sección 06 · Preguntas sobre este producto (Figma 3328:1206); en escritorio, en la columna derecha de la ficha. Solo con datos del producto. */
 export function Preguntas({ product }: { product: Product }) {
   // key: al cambiar de producto se reinicia el estado (selección, filtros, preguntas nuevas).
   return <PreguntasInterno key={product.id} product={product} />
@@ -21,6 +22,7 @@ export function Preguntas({ product }: { product: Product }) {
 function PreguntasInterno({ product }: { product: Product }) {
   const ref = useReveal<HTMLElement>()
   const { notify } = useCart()
+  const desktop = useMedia(DESKTOP)
   const datos = preguntas[product.id]
   const [texto, setTexto] = useState('')
   const [nuevas, setNuevas] = useState<Pregunta[]>([])
@@ -43,7 +45,7 @@ function PreguntasInterno({ product }: { product: Product }) {
   }
 
   return (
-    <section ref={ref} className="reveal mx-auto max-w-[1440px] px-canva pb-10 pt-8 desktop:pb-[59px] desktop:pt-10" aria-labelledby="ficha-preguntas-titulo">
+    <section ref={ref} className={`reveal ${desktop ? 'border-t border-white/[.14] pt-10' : 'mx-auto max-w-[1440px] px-canva pb-10 pt-8'}`} aria-labelledby="ficha-preguntas-titulo">
       <TituloFicha id="ficha-preguntas-titulo">Preguntas sobre este producto</TituloFicha>
 
       <div className="mt-5 flex flex-col gap-3 tablet:mt-7 tablet:h-12 tablet:flex-row tablet:items-center">

@@ -10,6 +10,7 @@ import { Footer } from './components/Footer'
 import { CartDrawer } from './components/CartDrawer'
 import { QuickViewProvider } from './components/QuickView'
 import { ProductPage } from './pages/ProductPage'
+import { SearchPage } from './pages/SearchPage'
 import { useRoute } from './router'
 
 export default function App() {
@@ -18,9 +19,11 @@ export default function App() {
   return (
     <CartProvider>
       <QuickViewProvider>
-        <Header />
+        <Header route={route} />
         {route.page === 'producto' ? (
           <ProductPage id={route.id} />
+        ) : route.page === 'buscar' ? (
+          <SearchPage q={route.q} cat={route.cat} />
         ) : (
         <main>
           <Hero />

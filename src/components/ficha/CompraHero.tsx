@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { Breadcrumb, BreadcrumbItem, Button, ButtonCorner, Card, Chip, ChipGroup, NumberPicker, StarRating, Tag } from 'antonia-bookcase'
 import { formatCOP, type Product } from '../../data/catalog'
 import { shortName, tiendaDe } from '../../data/ficha/productos'
@@ -7,6 +7,7 @@ import { resenas } from '../../data/ficha/resenas'
 import { useCart } from '../../cart'
 import { irA } from '../../scroll'
 import type { Seleccion } from './useSeleccion'
+import type { Galeria } from './useGaleria'
 import { DESKTOP, TABLET, useMedia } from '../../useMedia'
 
 const rating = (n: number) => n.toLocaleString('es-CO', { maximumFractionDigits: 1 })
@@ -23,14 +24,15 @@ function Etiqueta({ nombre, valor }: { nombre: string; valor?: string }) {
 
 /**
  * Sección 01 · Hero de producto y compra abierta (Figma 3307:280): breadcrumb y vendedor, riel de miniaturas, foto
- * principal, «Sobre…» y columna de compra. La foto cambia con las miniaturas; el chip de kit cambia el precio.
+ * principal, columna de compra y «Sobre…». La foto cambia con las miniaturas; el chip de kit cambia el precio.
+ * En escritorio la galería queda fija a la izquierda y la columna derecha pasa con el scroll; `children` son las
+ * secciones que siguen en esa columna.
  */
-export function CompraHero({ product: p, seleccion: sel }: { product: Product; seleccion: Seleccion }) {
+export function CompraHero({ product: p, seleccion: sel, galeria: g, children }: { product: Product; seleccion: Seleccion; galeria: Galeria; children?: ReactNode }) {
   const { add, setOpen, favorites, toggleFav, notify } = useCart()
   const d = compra[p.id]
   const tienda = tiendaDe(p)
-  const galeria = d?.galeria ?? [{ thumb: p.image, foto: p.image }]
-  const [active, setActive] = useState(0)
+  const { fotos, activa, verFoto } = g
   const { price, kitSel, colorSel } = sel
   // El precio anterior es el de la variante base: con otra variante no se compara.
   const oldPrice = price === p.price ? p.oldPrice : undefined
@@ -48,36 +50,31 @@ export function CompraHero({ product: p, seleccion: sel }: { product: Product; s
   const avisoFotos = colorDeFotos && colorSel && colorSel.id !== colorDeFotos.id
   const envio = d?.envio ?? envioNeutro
 
-  // En móvil las miniaturas van debajo de la foto; «Sobre…» baja después de la compra hasta que hay dos columnas.
-  const riel = galeria.length > 1 && (
+  // En móvil las miniaturas van debajo de la foto.
+  const riel = fotos.length > 1 && (
     <ul className="flex shrink-0 gap-2 overflow-x-auto [scrollbar-width:none] tablet:w-[68px] tablet:flex-col tablet:gap-3 tablet:overflow-visible" aria-label="Fotos del producto">
-      {galeria.map((g, i) => (
-        <li key={g.thumb}>
+      {fotos.map((f, i) => (
+        <li key={f.thumb}>
           <button
-            onClick={() => setActive(i)}
-            aria-label={`Ver foto ${i + 1} de ${galeria.length}`}
-            aria-current={i === active}
+            onClick={() => verFoto(i)}
+            aria-label={`Ver foto ${i + 1} de ${fotos.length}`}
+            aria-current={i === activa}
             className={`block size-14 cursor-pointer tablet:size-[68px] overflow-hidden rounded-xl -outline-offset-2 tablet:outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent ${
-              i === active ? 'border-2 border-white' : 'border border-[#ffffff29]'
+              i === activa ? 'border-2 border-white' : 'border border-[#ffffff29]'
             }`}
           >
-            <img src={g.thumb} alt="" className="size-full object-cover" />
+            <img src={f.thumb} alt="" className="size-full object-cover" />
           </button>
         </li>
       ))}
     </ul>
   )
   const sobre = d?.sobre && (
-  <div className={`flex flex-col items-start gap-2 desktop:mt-[26px] ${galeria.length > 1 ? 'desktop:ml-[84px]' : ''}`}>
+  <div className="flex flex-col items-start gap-2 desktop:border-t desktop:border-white/[.14] desktop:pt-10">
     <h2 className="text-[16px] font-semibold leading-5 text-white">{d.sobre.titulo}</h2>
     <p className="text-[14px] leading-[21px] text-[#adb8c7]">{d.sobre.texto}</p>
-    <Button
-      variant="tertiary"
-      size="xs"
-      onClick={() => irA('dia-a-dia')}
-    >
-      Ver cómo es en el día a día
-    </Button>
+    {/* En escritorio esa sección sigue justo debajo. */}
+    {!desktop && <Button variant="tertiary" size="xs" onClick={() => irA('dia-a-dia')}>Ver cómo es en el día a día</Button>}
   </div>
           )
 
@@ -95,17 +92,18 @@ export function CompraHero({ product: p, seleccion: sel }: { product: Product; s
       </div>
 
       <div className="mt-4 grid gap-6 tablet:mt-6 desktop:grid-cols-[756fr_532fr] desktop:gap-10">
-        <div className="flex min-w-0 flex-col">
-          <div className="flex flex-col gap-3 tablet:flex-row tablet:gap-4">
+        <div className="min-w-0">
+          {/* 120 = encabezado compacto (96) + 24. El alto deja libre abajo el espacio del dock. */}
+          <div className="flex flex-col gap-3 tablet:flex-row tablet:gap-4 desktop:sticky desktop:top-[120px] desktop:h-[calc(100dvh-224px)] desktop:max-h-[760px] desktop:min-h-[420px]">
   {tablet && riel}
   <Card
     variant="photo"
     contrast="on-canva"
     interactive
-    src={galeria[active].foto}
-    alt={p.name}
+    src={fotos[activa].foto}
+    alt={activa ? (fotos[activa].alt ?? p.name) : p.name}
     veil={false}
-    className="!h-[344px] !w-full min-w-0 tablet:!h-[540px] tablet:flex-1 wide:!h-[588px]"
+    className="!h-[344px] !w-full min-w-0 tablet:!h-[540px] tablet:flex-1 desktop:!h-full"
     action={
       <ButtonCorner
         variant="favorite"
@@ -118,9 +116,9 @@ export function CompraHero({ product: p, seleccion: sel }: { product: Product; s
   />
   {!tablet && riel}
           </div>
-          {desktop && sobre}
         </div>
 
+        <div className="flex min-w-0 flex-col gap-6 desktop:gap-10">
         <div className="flex min-w-0 flex-col gap-[14px]">
           <div className="flex flex-wrap items-center gap-2.5">
   <StarRating readOnly size="sm" value={Math.round(p.rating)} label={`${rating(p.rating)} de 5 estrellas`} />
@@ -220,7 +218,9 @@ export function CompraHero({ product: p, seleccion: sel }: { product: Product; s
   </div>
           </div>
         </div>
-        {!desktop && sobre}
+        {sobre}
+        {children}
+        </div>
       </div>
     </section>
   )

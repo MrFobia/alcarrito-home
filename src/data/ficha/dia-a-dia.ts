@@ -1,7 +1,7 @@
 import { allProducts } from '../catalog'
-import grabarse from '../../assets/ficha/conoce/capitulo-01.jpg'
-import lente from '../../assets/ficha/conoce/capitulo-02.jpg'
-import frente from '../../assets/ficha/conoce/capitulo-03.jpg'
+import grabarse from '../../assets/ficha/compra/thumb4.jpg'
+import lente from '../../assets/ficha/compra/thumb3.jpg'
+import frente from '../../assets/ficha/compra/thumb2.jpg'
 
 export type MomentoDiaADia = { titulo: string; texto: string; imagen: string; alt: string }
 type Texto = [titulo: string, texto: string, alt: string]

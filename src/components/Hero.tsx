@@ -4,8 +4,12 @@ import hero from '../assets/img/hero.jpg'
 import envio from '../assets/img/hero-envio.jpg'
 import heroVideo from '../assets/hero-audifonos.mp4'
 import envioVideo from '../assets/hero-envio.mp4'
-import { Button } from 'antonia-bookcase'
+import { Button, Chip, ChipGroup, Icon } from 'antonia-bookcase'
+import { POPULARES } from '../data/buscar'
+import { goToSearch } from '../router'
+import { irA } from '../scroll'
 import { Dock } from './Dock'
+import { BUSCADOR_HERO } from './useBuscadorHero'
 
 // Three.js va en su propio chunk: el titular, los botones y la barra salen primero con la foto como respaldo.
 const HeroTransition = lazy(() => import('./HeroTransition'))
@@ -51,28 +55,19 @@ function useEffectAllowed() {
 }
 
 // Cada escena: foto (respaldo y textura del efecto) y video opcional generado con Gemini/Veo.
-// Las cards flotantes cambian con la escena; el despacho de Inter Rapidísimo solo se nombra en la escena 2.
-type Flotante = { label: string; text: string; href?: string }
-const slides: { img: string; video?: string; title: [string, string]; sub: string; cards: [Flotante, Flotante] }[] = [
+// El despacho de Inter Rapidísimo solo se nombra en la escena 2.
+const slides: { img: string; video?: string; title: [string, string]; sub: string }[] = [
   {
     img: hero,
     video: heroVideo,
     title: ['Todo lo que eleva tu ritmo,', 'en un solo lugar.'],
     sub: 'Tecnología, diseño industrial y hogar moderno, elegidos para tu día a día.',
-    cards: [
-      { label: 'EN ESCENA · AUDIO', text: 'Studio ANC Pro · $\u00a0489.000', href: '#destacado' },
-      { label: 'ACÚSTICA', text: 'ANC 42 dB · 40 h de batería', href: '#destacado' },
-    ],
   },
   {
     img: envio,
     video: envioVideo,
     title: ['Lo eliges hoy,', 'llega mañana.'],
     sub: 'Despacho 24 h con Inter Rapidísimo a Bogotá y Medellín.',
-    cards: [
-      { label: 'EN LA CAJA', text: 'Audífonos Studio ANC Pro' },
-      { label: 'ENVÍO', text: 'Sin costo en tu pedido' },
-    ],
   },
 ]
 
@@ -108,25 +103,51 @@ export function Hero() {
     return () => window.removeEventListener('scroll', on)
   }, [])
 
+  const [pausado, setPausado] = useState(false)
+  // Mientras se usa el buscador el titular no cambia: distrae de lo que se está escribiendo.
+  const [buscando, setBuscando] = useState(false)
+  useEffect(() => {
+    const on = () => setBuscando(!!document.activeElement?.closest('[role=search]'))
+    const off = () => setTimeout(on) // al salir, el foco nuevo se conoce en el siguiente turno
+    document.addEventListener('focusin', on)
+    document.addEventListener('focusout', off)
+    return () => {
+      document.removeEventListener('focusin', on)
+      document.removeEventListener('focusout', off)
+    }
+  }, [])
+  const quieto = pausado || buscando
+
   const next = useCallback(() => setActive((a) => (a + 1) % slides.length), [])
 
   // Una escena con video avanza cuando el video termina; sin video, a los 6 s.
   useEffect(() => {
-    if (vid && slides[active].video) return
+    if (quieto || (vid && slides[active].video)) return
     const t = window.setTimeout(next, 6000)
     return () => window.clearTimeout(t)
-  }, [active, vid, next])
+  }, [active, vid, next, quieto])
 
   useEffect(() => {
     videoRefs.current.forEach((v, i) => {
       if (!v) return
-      if (i === active) {
-        v.currentTime = 0
-        // Solo un bloqueo real del navegador apaga los videos; un AbortError (pausa, recarga en caliente) no.
-        v.play().catch((e: DOMException) => e.name === 'NotAllowedError' && setVid(false))
-      } else v.pause()
+      if (i === active) v.currentTime = 0
+      else v.pause()
     })
   }, [active, vid])
+
+  useEffect(() => {
+    const v = videoRefs.current[active]
+    if (!v) return
+    if (pausado) {
+      v.pause()
+      if (v.currentTime === 0) v.currentTime = 4 // el primer cuadro es casi negro
+      return
+    }
+    // Terminó mientras se usaba el buscador: sigue con la otra escena.
+    if (v.ended && !buscando) next()
+    // Solo un bloqueo real del navegador apaga los videos; un AbortError (pausa, recarga en caliente) no.
+    else if (!v.ended) v.play().catch((e: DOMException) => e.name === 'NotAllowedError' && setVid(false))
+  }, [active, vid, pausado, buscando, next])
 
   const onMove = (e: React.MouseEvent) => {
     const r = ref.current!.getBoundingClientRect()
@@ -137,8 +158,9 @@ export function Hero() {
   const fade = Math.max(0, 1 - y / 520)
 
   return (
-    <section ref={ref} onMouseMove={onMove} className="relative h-[700px] overflow-hidden tablet:h-[740px]">
-      <div className="absolute inset-0 will-change-transform" style={{ transform: `translate3d(${m.x * -14}px, ${y * 0.38 + m.y * -10}px, 0) scale(1.08)` }}>
+    <section ref={ref} onMouseMove={onMove} className="relative -mt-16 h-[620px] overflow-hidden tablet:-mt-20 tablet:h-[680px] desktop:-mt-24 desktop:h-[clamp(560px,calc(100svh-230px),760px)]">
+      {/* En escritorio la escena va a la derecha, sin texto encima, y se funde con el negro hacia la izquierda. */}
+      <div className="absolute inset-0 will-change-transform desktop:-right-[8%] desktop:left-[28%] desktop:[mask-image:linear-gradient(to_right,transparent,#000_30%)]" style={{ transform: `translate3d(${m.x * -14}px, ${y * 0.38 + m.y * -10}px, 0) scale(1.08)` }}>
         <img src={images[active]} alt="" className="size-full object-cover" />
         {fx && (
           <GlGuard onFail={onFail}>
@@ -163,7 +185,7 @@ export function Hero() {
                   playsInline
                   preload="auto"
                   aria-hidden="true"
-                  onEnded={next}
+                  onEnded={() => !quieto && next()}
                   onError={() => setVid(false)}
                   className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${active === i ? 'opacity-100' : 'opacity-0'}`}
                 />
@@ -171,62 +193,52 @@ export function Hero() {
           )}
       </div>
       <div
-        className="pointer-events-none absolute left-1/2 -ml-[380px] h-[440px] w-[760px] rounded-full bg-[#4F6BFF] opacity-[.24] blur-[70px]"
+        className="pointer-events-none absolute left-1/2 -ml-[380px] h-[440px] w-[760px] rounded-full bg-[#4F6BFF] opacity-[.24] blur-[70px] desktop:hidden"
         style={{ top: 90, transform: `translate3d(${m.x * 40}px, ${m.y * 30 + y * 0.15}px, 0)` }}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,#00000052_0%,#0000008f_52%,#000000fa_100%)]" />
+      <div className="absolute inset-0 -bottom-1 bg-[linear-gradient(180deg,#00000052_0%,#0000008f_52%,#000000fa_100%)] desktop:bg-[linear-gradient(180deg,#000000b3_0%,#00000000_24%,#00000000_62%,#000_97%)]" />
 
       <div className="relative mx-auto h-full max-w-[1440px]">
-      <div className="relative mx-auto flex max-w-[860px] flex-col items-center px-canva pt-14 tablet:pt-[200px] text-center" style={{ opacity: fade, transform: `translateY(${y * 0.12}px)` }}>
-        <h1 key={active} className="animate-fade-up text-balance text-[40px] font-medium leading-[44px] tracking-[-0.8px] tablet:text-[48px] tablet:leading-[52px] desktop:text-[58px] desktop:leading-[64px] desktop:tracking-[-1.1px]">
+      <div className="relative mx-auto flex max-w-[860px] flex-col items-center px-canva pt-[104px] text-center tablet:pt-[150px] desktop:mx-0 desktop:h-full desktop:max-w-none desktop:items-start desktop:justify-center desktop:pb-16 desktop:pt-24 desktop:text-left" style={{ opacity: fade, transform: `translateY(${y * 0.12}px)` }}>
+        <h1 key={active} className="animate-fade-up text-balance text-[40px] font-medium leading-[44px] tracking-[-0.8px] tablet:text-[48px] tablet:leading-[52px] wide:text-[58px] wide:leading-[64px] wide:tracking-[-1.1px]">
           {s.title[0]}
           <br />
           {s.title[1]}
         </h1>
-        <p key={'s' + active} className="animate-fade-up mt-4 min-h-[48px] max-w-[640px] text-[16px] font-normal leading-[24px] tablet:mt-5 tablet:min-h-[52px] tablet:text-[18px] tablet:leading-[26px] text-sub">
+        <p key={'s' + active} className="animate-fade-up mt-4 min-h-[48px] max-w-[640px] text-[16px] font-normal leading-[24px] tablet:mt-5 tablet:min-h-[52px] desktop:min-h-0 desktop:max-w-[480px] wide:max-w-[640px] tablet:text-[18px] tablet:leading-[26px] text-sub">
           {s.sub}
         </p>
-        <div className="mt-5 flex w-full flex-col gap-3 tablet:w-auto tablet:flex-row tablet:gap-[14px]">
-          <Button onClick={() => document.getElementById('universos')?.scrollIntoView()}>Explorar tecnología</Button>
-          <Button variant="secondary" onClick={() => document.getElementById('destacado')?.scrollIntoView()}>Ver escena interactiva</Button>
+        {/* Reserva el lugar del buscador, que vive en el encabezado y se ubica aquí mientras la página está arriba. */}
+        <div id={BUSCADOR_HERO} className="mt-6 h-16 w-full max-w-[720px] tablet:mt-7 desktop:max-w-[560px] wide:max-w-[640px]" />
+        <div className="mt-5 flex flex-col items-center gap-3 tablet:flex-row">
+          <p id="hero-populares" className="text-[13px] leading-5 text-sub">Popular ahora</p>
+          <ChipGroup aria-labelledby="hero-populares" className="flex flex-wrap justify-center gap-2 desktop:justify-start">
+            {POPULARES.map((t) => <Chip key={t} icon={false} onClick={() => goToSearch(t)}>{t}</Chip>)}
+          </ChipGroup>
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-[196px] flex items-center justify-center tablet:inset-x-auto tablet:bottom-auto tablet:right-1 tablet:top-[300px] tablet:flex-col desktop:right-8 desktop:top-[320px]">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            aria-label={`Escena ${i + 1}`}
-            onClick={() => setActive(i)}
-            aria-current={i === active}
-            className="group grid size-11 cursor-pointer place-items-center tablet:h-9"
-          >
-            <span className={`rounded-full transition-all duration-300 ${i === active ? 'h-3 w-6 border-2 border-white tablet:h-6 tablet:w-3' : 'size-3 bg-ink group-hover:bg-white'}`} />
-          </button>
-        ))}
-      </div>
-
-      {/* Móvil: las dos cards en una fila sobre el dock. Desde tablet, `contents` y cada una flota a un lado. */}
-      <div className="absolute inset-x-canva bottom-[112px] grid grid-cols-2 gap-3 tablet:contents">
-      {s.cards.map((c, i) => {
-        const Tag = c.href ? 'a' : 'div'
-        return (
-          <div
-            key={i}
-            className={`tablet:absolute tablet:top-[532px] ${i === 0 ? 'tablet:left-canva tablet:w-[248px] wide:left-[76px]' : 'tablet:right-canva tablet:w-[268px] wide:right-[76px]'}`}
-            style={{ transform: `translate3d(${m.x * 18}px, ${m.y * 12 - y * 0.08}px, 0)` }}
-          >
-            <Tag
-              key={active}
-              href={c.href}
-              className={`animate-fade-up flex h-full flex-col gap-1 rounded-2xl border border-[#ffffff24] bg-[#12141a9e] px-3 py-2 tablet:px-[18px] tablet:py-[14px] backdrop-blur-md transition ${c.href ? 'hover:-translate-y-1 hover:border-white/40' : ''}`}
+      {/* Pie del hero: escenas y pausa a la izquierda, y al centro el botón que baja al contenido. */}
+      <div className="absolute inset-x-canva bottom-4 grid grid-cols-[1fr_auto_1fr] items-center desktop:bottom-5" style={{ opacity: fade }}>
+        <div className="flex items-center">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              aria-label={`Escena ${i + 1}`}
+              onClick={() => setActive(i)}
+              aria-current={i === active}
+              className="group flex h-11 min-w-6 cursor-pointer items-center rounded-full pr-2 focus-visible:outline-2 focus-visible:outline-accent"
             >
-              <p className="text-[11px] font-medium leading-5 text-sub">{c.label}</p>
-              <p className="text-[14px] font-semibold leading-5 tablet:text-[16px]">{c.text}</p>
-            </Tag>
-          </div>
-        )
-      })}
+              <span className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-white' : 'w-2 bg-white/50 group-hover:bg-white'}`} />
+            </button>
+          ))}
+          <Button variant="tertiary" size="xs" iconOnly aria-label={pausado ? 'Reanudar las escenas' : 'Pausar las escenas'} onClick={() => setPausado((v) => !v)}>
+            <Icon name={pausado ? 'play' : 'pause'} size={16} />
+          </Button>
+        </div>
+        <Button variant="secondary" size="sm" iconOnly aria-label="Ver más contenido" onClick={() => irA('universos')}>
+          <Icon name="chevron-down" size={20} className="aviso-scroll" />
+        </Button>
       </div>
       </div>
       <Dock />

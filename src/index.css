@@ -117,11 +117,14 @@ body {
 /* Cambio de contenido del dock: aviso ↔ carrito. */
 .dock-swap { animation: dock-swap .3s .08s ease-out both; }
 @keyframes dock-swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Flecha del pie del hero: baja y vuelve para invitar al scroll. */
+.aviso-scroll { animation: aviso-scroll 2s ease-in-out infinite; }
+@keyframes aviso-scroll { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } }
 @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
 .animate-pop { animation: pop .45s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .dock-swap { animation: none; }
+  .dock-swap, .aviso-scroll { animation: none; }
 }
