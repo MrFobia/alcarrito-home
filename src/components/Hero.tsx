@@ -159,8 +159,9 @@ export function Hero() {
 
   return (
     <section ref={ref} onMouseMove={onMove} className="relative -mt-16 h-[620px] overflow-hidden tablet:-mt-20 tablet:h-[680px] desktop:-mt-24 desktop:h-[clamp(560px,calc(100svh-230px),760px)]">
-      {/* En escritorio la escena va a la derecha, sin texto encima, y se funde con el negro hacia la izquierda. */}
-      <div className="absolute inset-0 will-change-transform desktop:-right-[8%] desktop:left-[28%] desktop:[mask-image:linear-gradient(to_right,transparent,#000_30%)]" style={{ transform: `translate3d(${m.x * -14}px, ${y * 0.38 + m.y * -10}px, 0) scale(1.08)` }}>
+      {/* Se recorta 2 px antes del borde: con zoom, el video dejaba una línea bajo el degradado. */}
+      <div className="absolute inset-x-0 bottom-0.5 top-0 overflow-hidden">
+      <div className="absolute inset-0 will-change-transform" style={{ transform: `translate3d(${m.x * -14}px, ${y * 0.38 + m.y * -10}px, 0) scale(1.08)` }}>
         <img src={images[active]} alt="" className="size-full object-cover" />
         {fx && (
           <GlGuard onFail={onFail}>
@@ -192,27 +193,28 @@ export function Hero() {
               ),
           )}
       </div>
+      </div>
       <div
-        className="pointer-events-none absolute left-1/2 -ml-[380px] h-[440px] w-[760px] rounded-full bg-[#4F6BFF] opacity-[.24] blur-[70px] desktop:hidden"
+        className="pointer-events-none absolute left-1/2 -ml-[380px] h-[440px] w-[760px] rounded-full bg-[#4F6BFF] opacity-[.24] blur-[70px]"
         style={{ top: 90, transform: `translate3d(${m.x * 40}px, ${m.y * 30 + y * 0.15}px, 0)` }}
       />
-      <div className="absolute inset-0 -bottom-1 bg-[linear-gradient(180deg,#00000052_0%,#0000008f_52%,#000000fa_100%)] desktop:bg-[linear-gradient(180deg,#000000b3_0%,#00000000_24%,#00000000_62%,#000_97%)]" />
+      <div className="absolute inset-0 -bottom-1 bg-[linear-gradient(180deg,#00000052_0%,#0000008f_52%,#000000fa_100%)] desktop:bg-[radial-gradient(ellipse_44%_52%_at_50%_50%,#0000008c_0%,#00000066_55%,#00000000_100%),linear-gradient(180deg,#000000b3_0%,#00000033_26%,#00000033_60%,#000_97%)]" />
 
       <div className="relative mx-auto h-full max-w-[1440px]">
-      <div className="relative mx-auto flex max-w-[860px] flex-col items-center px-canva pt-[104px] text-center tablet:pt-[150px] desktop:mx-0 desktop:h-full desktop:max-w-none desktop:items-start desktop:justify-center desktop:pb-16 desktop:pt-24 desktop:text-left" style={{ opacity: fade, transform: `translateY(${y * 0.12}px)` }}>
+      <div className="relative mx-auto flex max-w-[860px] flex-col items-center px-canva pt-[104px] text-center tablet:pt-[150px] desktop:h-full desktop:justify-center desktop:pb-16 desktop:pt-24" style={{ opacity: fade, transform: `translateY(${y * 0.12}px)` }}>
         <h1 key={active} className="animate-fade-up text-balance text-[40px] font-medium leading-[44px] tracking-[-0.8px] tablet:text-[48px] tablet:leading-[52px] wide:text-[58px] wide:leading-[64px] wide:tracking-[-1.1px]">
           {s.title[0]}
           <br />
           {s.title[1]}
         </h1>
-        <p key={'s' + active} className="animate-fade-up mt-4 min-h-[48px] max-w-[640px] text-[16px] font-normal leading-[24px] tablet:mt-5 tablet:min-h-[52px] desktop:min-h-0 desktop:max-w-[480px] wide:max-w-[640px] tablet:text-[18px] tablet:leading-[26px] text-sub">
+        <p key={'s' + active} className="animate-fade-up mt-4 min-h-[48px] max-w-[640px] text-[16px] font-normal leading-[24px] tablet:mt-5 tablet:min-h-[52px] desktop:min-h-0 tablet:text-[18px] tablet:leading-[26px] text-sub">
           {s.sub}
         </p>
         {/* Reserva el lugar del buscador, que vive en el encabezado y se ubica aquí mientras la página está arriba. */}
-        <div id={BUSCADOR_HERO} className="mt-6 h-16 w-full max-w-[720px] tablet:mt-7 desktop:max-w-[560px] wide:max-w-[640px]" />
+        <div id={BUSCADOR_HERO} className="mt-6 h-16 w-full max-w-[720px] tablet:mt-7" />
         <div className="mt-5 flex flex-col items-center gap-3 tablet:flex-row">
           <p id="hero-populares" className="text-[13px] leading-5 text-sub">Popular ahora</p>
-          <ChipGroup aria-labelledby="hero-populares" className="flex flex-wrap justify-center gap-2 desktop:justify-start">
+          <ChipGroup aria-labelledby="hero-populares" className="flex flex-wrap justify-center gap-2">
             {POPULARES.map((t) => <Chip key={t} icon={false} onClick={() => goToSearch(t)}>{t}</Chip>)}
           </ChipGroup>
         </div>
