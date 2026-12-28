@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { Icon } from 'antonia-bookcase'
+import { Avatar, AvatarGroup, Badge, Icon } from 'antonia-bookcase'
 import { useCart, type Notice } from '../cart'
 
 /**
@@ -51,7 +51,7 @@ export function DockPill({ visible, contentKey = 'base', children }: { visible: 
             {aviso ? (
               <div key={aviso.id} className="dock-swap"><Aviso {...aviso} /></div>
             ) : (
-              children && <div key={contentKey} className="dock-swap flex w-[calc(100vw-34px)] max-w-[480px] items-center gap-3 py-3 pl-4 pr-3 tablet:w-auto tablet:max-w-none tablet:gap-5 tablet:pl-[18px] tablet:pr-4">{children}</div>
+              children && <div key={contentKey} className="dock-swap flex w-[calc(100vw-34px)] max-w-[480px] items-center gap-2 py-3 pl-4 pr-3 tablet:w-auto tablet:max-w-none tablet:gap-5 tablet:pl-[18px] tablet:pr-4">{children}</div>
             )}
           </div>
         </div>
@@ -60,26 +60,22 @@ export function DockPill({ visible, contentKey = 'base', children }: { visible: 
   )
 }
 
-/** Mismo alto que el contenido del dock: miniatura de 46 px en móvil o botón de 48 desde tablet, más 12 px arriba y abajo. */
+/** Mismo alto que el contenido del dock: miniatura o botón de 48 px, más 12 px arriba y abajo. */
 function Aviso({ title, detail, images }: Notice) {
   return (
-    <div aria-hidden="true" className="flex h-[70px] max-w-[min(480px,calc(100vw-34px))] items-center gap-4 pl-[18px] pr-7 tablet:h-[72px]">
+    <div aria-hidden="true" className="flex h-[72px] max-w-[min(480px,calc(100vw-34px))] items-center gap-4 pl-[18px] pr-7">
       {images && (
         <div className="relative shrink-0">
-          <div className="flex -space-x-6">
-            {images.slice(0, 3).map((src, i) => (
-              <img key={i} src={src} alt="" className="size-[44px] max-w-none shrink-0 rounded-full border-[1.5px] border-[#14171f] object-cover" />
-            ))}
-          </div>
-          <span className="animate-pop absolute -bottom-0.5 -right-1 grid size-5 place-items-center rounded-full border-[1.5px] border-[#14171f] bg-ds-background-graphic-success-firts text-ink-btn">
-            <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.2" /></svg>
-          </span>
+          <AvatarGroup size="md" overflowMenu={false}>
+            {images.slice(0, 3).map((src, i) => <Avatar key={i} variant="photo" src={src} />)}
+          </AvatarGroup>
+          <Badge type="icon" state="success" icon="tick-circle" className="animate-pop absolute -bottom-0.5 -right-1" />
         </div>
       )}
       {!images && <Icon name="info-circle" size={24} />}
       <div className="min-w-0">
-        <p className="truncate text-[15px] font-medium leading-5 text-white">{title}</p>
-        {detail && <p className="text-[13px] leading-[18px] text-sub">{detail}</p>}
+        <p className="truncate text-[14px] font-semibold leading-5 text-ink">{title}</p>
+        {detail && <p className="text-[12px] font-light leading-[18px] text-sub">{detail}</p>}
       </div>
     </div>
   )

@@ -239,7 +239,7 @@ export function Buscador({ texto = '', categoria, abierto, onAbierto }: Props) {
                   setQ('')
                   campo.current?.focus()
                 }}
-                className="relative mr-1 grid size-4 cursor-pointer place-items-center rounded-sm text-ink before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="relative mr-1 grid size-4 cursor-pointer place-items-center rounded-sm text-ink before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 <Icon name="close" size={16} />
               </button>

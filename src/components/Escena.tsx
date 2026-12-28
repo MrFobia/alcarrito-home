@@ -57,9 +57,9 @@ export function Escena() {
   }, [abierta])
 
   return (
-    <section ref={ref} className="reveal mx-auto flex w-full max-w-[1440px] flex-col gap-5 overflow-x-clip px-canva pb-10 pt-8 tablet:gap-7 wide:pb-[84px]">
+    <section ref={ref} className="reveal mx-auto flex w-full max-w-[1440px] flex-col gap-5 overflow-x-clip px-canva py-8 tablet:gap-7 desktop:py-14">
       <div className="flex flex-col items-start gap-4 tablet:flex-row tablet:items-end tablet:justify-between">
-        <h2 className="text-balance pb-[2px] text-[24px] font-medium leading-[32px] tablet:text-[32px] tablet:leading-[44px] tracking-[-0.32px]">Un espacio curado. Cada objeto, a un clic.</h2>
+        <h2 className="titulo-seccion text-balance">Un espacio curado. Cada objeto, a un clic.</h2>
         <Button variant="secondary" size="sm" href="#">Ver las 3 piezas</Button>
       </div>
 
@@ -71,13 +71,13 @@ export function Escena() {
         </ChipGroup>
       </div>
 
-      <div ref={scroller} className="overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[24px] [scrollbar-width:none]">
+      <div ref={scroller} className="overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[var(--ds-responsive-radius-container-on-canva)] [scrollbar-width:none]">
         <div className="relative aspect-[1328/486] h-[320px] overflow-hidden tablet:h-[440px] desktop:h-auto desktop:w-full">
           <img src={escena} alt="Escritorio con parlante, lámpara y termo" className="size-full max-w-none object-cover" />
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${abierta ? 'opacity-100' : 'opacity-0'}`}
-            style={{ background: `radial-gradient(circle at ${foco.x}% ${foco.y}%, transparent 12%, #00000080 42%)` }}
+            style={{ background: `radial-gradient(circle at ${foco.x}% ${foco.y}%, transparent 12%, color-mix(in srgb, var(--color-ds-primitives-color-primary-n01) 50%, transparent) 42%)` }}
           />
           {piezas.map(({ product, x, y }, i) => (
             <PuntoProducto

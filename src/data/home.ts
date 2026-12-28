@@ -19,23 +19,26 @@ import bolsos from '../assets/ficha/relleno/accesorios/bolsoDV-oscura.jpg'
 export type Subcategoria = { nombre: string; /** Lo que se busca al entrar; siempre tiene resultados. */ q: string; imagen: string; categorias: Category[] }
 
 export const subcategorias: Subcategoria[] = [
-  { nombre: 'Audífonos', q: 'audífonos', imagen: audifonos, categorias: ['Audio'] },
-  { nombre: 'Parlantes', q: 'parlante', imagen: parlantes, categorias: ['Audio'] },
-  { nombre: 'Cámaras', q: 'cámara', imagen: camaras, categorias: ['Viaje'] },
-  { nombre: 'Lámparas', q: 'lámpara', imagen: lamparas, categorias: ['Setup'] },
-  { nombre: 'Difusores', q: 'difusor', imagen: difusores, categorias: ['Setup'] },
-  { nombre: 'Libretas', q: 'libreta', imagen: libretas, categorias: ['Setup'] },
-  { nombre: 'Termos', q: 'termo', imagen: termos, categorias: ['Café', 'Viaje'] },
-  { nombre: 'Relojes', q: 'reloj', imagen: relojes, categorias: ['Urbano'] },
-  { nombre: 'Tenis', q: 'tenis', imagen: tenis, categorias: ['Urbano'] },
-  { nombre: 'Bolsos', q: 'bolso', imagen: bolsos, categorias: ['Viaje'] },
+  { nombre: 'Audífonos', q: 'audífonos', imagen: audifonos, categorias: ['Ofertas del Mes', 'Tecnología'] },
+  { nombre: 'Parlantes', q: 'parlante', imagen: parlantes, categorias: ['Tecnología', 'Entretenimiento'] },
+  { nombre: 'Cámaras', q: 'cámara', imagen: camaras, categorias: ['Tecnología', 'Entretenimiento'] },
+  { nombre: 'Lámparas', q: 'lámpara', imagen: lamparas, categorias: ['Hogar y Muebles'] },
+  { nombre: 'Difusores', q: 'difusor', imagen: difusores, categorias: ['Salud y Belleza', 'Hogar y Muebles'] },
+  { nombre: 'Libretas', q: 'libreta', imagen: libretas, categorias: ['Otras Categorías'] },
+  { nombre: 'Termos', q: 'termo', imagen: termos, categorias: ['Electrodomésticos', 'Deportes y Fitness'] },
+  { nombre: 'Relojes', q: 'reloj', imagen: relojes, categorias: ['Mujer', 'Ofertas del Mes'] },
+  { nombre: 'Tenis', q: 'tenis', imagen: tenis, categorias: ['Hombre', 'Deportes y Fitness'] },
+  { nombre: 'Bolsos', q: 'bolso', imagen: bolsos, categorias: ['Mujer', 'Tecnología'] },
 ]
 
 export const subcategoriasDe = (c: Category) => subcategorias.filter((s) => s.categorias.includes(c))
 export const hrefSubcategoria = (s: Subcategoria) => searchHref(s.q)
-/** Una categoría sin productos propios lleva a su primera subcategoría: nunca a una página vacía. */
-export const hrefCategoria = (u: (typeof universes)[number]) =>
-  categorias.includes(u) ? searchHref('', u.category) : hrefSubcategoria(subcategoriasDe(u.category)[0])
+/** Lleva al listado de la categoría (o a su primera subcategoría si existe); nunca falla con categorías nuevas. */
+export const hrefCategoria = (u: (typeof universes)[number]) => {
+  if (categorias.includes(u)) return searchHref('', u.category)
+  const primera = subcategoriasDe(u.category)[0]
+  return primera ? hrefSubcategoria(primera) : searchHref('', u.category)
+}
 
 /** Ids de `allProducts`, sin repetir, en el orden en que se muestran. */
 export const sugeridos = [

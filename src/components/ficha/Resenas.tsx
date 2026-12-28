@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Avatar, Button, Chip, ChipGroup, NumberRating, Pagination, StarRating } from 'antonia-bookcase'
+import { Avatar, Button, ButtonLink, Chip, ChipGroup, NumberRating, Pagination, StarRating } from 'antonia-bookcase'
 import { allProducts, formatCOP, type Product } from '../../data/catalog'
 import { resenas, type Resena } from '../../data/ficha/resenas'
 import { goToProduct } from '../../router'
@@ -43,15 +43,15 @@ function ResenasInterno({ product }: { product: Product }) {
   ]
 
   return (
-    <section ref={ref} id="resenas" className="reveal scroll-mt-24 px-canva pb-[18px] pt-8 desktop:pt-10" aria-labelledby="ficha-resenas-titulo">
+    <section ref={ref} id="resenas" className="reveal scroll-mt-24 px-canva pb-4 pt-8 desktop:pt-10" aria-labelledby="ficha-resenas-titulo">
       <TituloFicha id="ficha-resenas-titulo">{datos.titulo}</TituloFicha>
 
-      <div className="mt-5 flex flex-col items-start gap-5 tablet:mt-7 desktop:min-h-[72px] desktop:flex-row desktop:items-center desktop:justify-between">
+      <div className="mt-5 flex flex-col items-start gap-5 tablet:mt-6 desktop:min-h-[72px] desktop:flex-row desktop:items-center desktop:justify-between">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="w-14 text-[40px] font-bold leading-[52px] text-[#fefefe]">{String(datos.promedio).replace('.', ',')}</span>
+          <span className="w-14 text-[32px] font-semibold leading-10 text-ink">{String(datos.promedio).replace('.', ',')}</span>
           <div className="flex flex-col gap-1">
             <StarRating size="sm" readOnly value={Math.round(datos.promedio)} label={`${datos.promedio} de 5`} />
-            <span className="text-[13px] leading-[18px] text-[#b4b8c1]">de 5 · {datos.total} opiniones verificadas</span>
+            <span className="text-[14px] font-light leading-5 text-apoyo">de 5 · {datos.total} opiniones verificadas</span>
           </div>
           <Button variant="secondary" size="sm" onClick={() => notify('Podrás escribir tu reseña cuando recibas el producto')}>Escribir una reseña</Button>
         </div>
@@ -74,33 +74,33 @@ function ResenasInterno({ product }: { product: Product }) {
       </div>
 
       <div className="mt-8 flex flex-col gap-6 desktop:mt-10 desktop:min-h-[196px] desktop:flex-row desktop:items-stretch desktop:gap-8">
-        {visibles.length === 0 && <p className="text-[14px] leading-[22px] text-[#b4b8c1]">No hay reseñas con este filtro.</p>}
+        {visibles.length === 0 && <p className="text-[14px] font-light leading-6 text-apoyo">No hay reseñas con este filtro.</p>}
         {visibles.map((r, i) => {
           const v = r.variante
           const ficha = v.id && allProducts[v.id] ? v.id : null
           return (
             <div key={r.id} className="contents">
-              {i > 0 && <div className="h-px self-stretch bg-line desktop:h-auto desktop:w-px" aria-hidden="true" />}
+              {i > 0 && <div className="h-px self-stretch bg-divisor desktop:h-auto desktop:w-px" aria-hidden="true" />}
               <article className="flex w-full flex-col desktop:min-w-0 desktop:max-w-[396px] desktop:flex-1 items-start gap-4">
                 <div className="flex w-full items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Avatar variant={r.avatar ? 'photo' : 'initials'} size="md" src={r.avatar} name={r.nombre} badge />
-                    <div className="flex flex-col gap-[2px]">
-                      <span className="text-[16px] font-semibold leading-5 text-white">{r.nombre}</span>
-                      <span className="text-[12px] leading-5 text-[#8f94a1]">{r.ciudad}</span>
+                    <Avatar variant={r.avatar ? 'photo' : 'initials'} size="md" src={r.avatar} name={r.nombre} />
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-[16px] font-semibold leading-5 text-ink">{r.nombre}</span>
+                      <span className="text-[12px] font-light leading-5 text-apoyo">{r.ciudad}</span>
                     </div>
                   </div>
                   <NumberRating value={r.rating} />
                 </div>
-                <p className="text-[14px] leading-[22px] text-[#c7ccd6]">{r.texto}</p>
-                <div className="flex items-center gap-3 pt-[10px]">
-                  <img src={v.image} alt="" className="size-11 shrink-0 rounded-[10px] object-cover" />
-                  <div className="flex flex-col gap-[2px]">
-                    <span className="text-[13px] font-medium leading-[22px] text-white">{v.nombre} · {formatCOP(v.precio)}</span>
+                <p className="text-[14px] font-light leading-6 text-body">{r.texto}</p>
+                <div className="flex items-center gap-3 pt-2">
+                  <img src={v.image} alt="" className="size-11 shrink-0 rounded-lg object-cover" />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[14px] font-semibold leading-5 text-ink">{v.nombre} · {formatCOP(v.precio)}</span>
                     {ficha && (
-                      <Button variant="tertiary" size="xs" className="!min-w-0 !justify-start !px-0" href={`#/producto/${ficha}`} onClick={(e) => { e.preventDefault(); goToProduct(ficha) }}>
+                      <ButtonLink iconRight={false} href={`#/producto/${ficha}`} onClick={(e) => { e.preventDefault(); goToProduct(ficha) }}>
                         Ver variante
-                      </Button>
+                      </ButtonLink>
                     )}
                   </div>
                 </div>
@@ -111,7 +111,7 @@ function ResenasInterno({ product }: { product: Product }) {
       </div>
 
       {paginas > 1 && (
-        <div className="mt-8 flex justify-center desktop:mt-11">
+        <div className="mt-8 flex justify-center desktop:mt-10">
           <Pagination type="numeric" page={actual} totalPages={paginas} onPageChange={setPagina} />
         </div>
       )}

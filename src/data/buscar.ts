@@ -28,8 +28,8 @@ const FRASES = [
   'libreta de papel', 'cuaderno', 'termo de acero inoxidable', 'botella', 'tenis de cuero', 'zapatos de cuero', 'reloj con cristal zafiro',
 ]
 
-/** Categorías que hoy tienen productos: filtrar por una vacía sería un callejón sin salida. */
-export const categorias = universes.filter((u) => searchable.some((p) => p.category === u.category))
+/** Todas las categorías oficiales disponibles en el catálogo y buscador. */
+export const categorias = universes
 export const nombreCategoria = (c?: Category) => universes.find((u) => u.category === c)?.name
 
 const simple = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')

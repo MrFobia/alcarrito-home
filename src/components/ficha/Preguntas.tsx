@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, SearchInput } from 'antonia-bookcase'
+import { Accordion, AccordionItem, Button, SearchInput } from 'antonia-bookcase'
 import type { Product } from '../../data/catalog'
 import { preguntas, type Pregunta } from '../../data/ficha/preguntas'
 import { tiendaDe } from '../../data/ficha/productos'
@@ -45,10 +45,10 @@ function PreguntasInterno({ product }: { product: Product }) {
   }
 
   return (
-    <section ref={ref} className={`reveal ${desktop ? 'border-t border-white/[.14] pt-10' : 'px-canva pb-10 pt-8'}`} aria-labelledby="ficha-preguntas-titulo">
+    <section ref={ref} className={`reveal ${desktop ? 'border-t border-divisor pt-10' : 'px-canva pb-10 pt-8'}`} aria-labelledby="ficha-preguntas-titulo">
       <TituloFicha id="ficha-preguntas-titulo">Preguntas sobre este producto</TituloFicha>
 
-      <div className="mt-5 flex flex-col gap-3 tablet:mt-7 tablet:h-12 tablet:flex-row tablet:items-center">
+      <div className="mt-5 flex flex-col gap-3 tablet:mt-6 tablet:flex-row tablet:items-center">
         <div className="min-w-0 tablet:flex-1" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); preguntar() } }}>
           <SearchInput
             label="Busca o escribe tu pregunta"
@@ -57,21 +57,20 @@ function PreguntasInterno({ product }: { product: Product }) {
             onValueChange={setTexto}
           />
         </div>
-        <Button onClick={preguntar} disabled={!texto.trim()}>Preguntar</Button>
+        <Button variant="secondary" size="sm" onClick={preguntar} disabled={!texto.trim()}>Preguntar</Button>
       </div>
 
-      <p role="status" className={q.length ? 'mt-3 text-[13px] leading-5 text-[#b4b8c1]' : 'sr-only'}>
+      <p role="status" className={q.length ? 'mt-3 text-[14px] font-light leading-5 text-apoyo' : 'sr-only'}>
         {q.length > 0 && (sinParecidas ? `Nadie ha preguntado eso todavía. Envíala y ${tienda} te responde.` : 'Estas preguntas ya respondidas se parecen a la tuya.')}
       </p>
 
-      <ul className="mt-6 flex flex-col">
+      <Accordion contrast="on-canva" className="mt-6">
         {lista.map((p) => (
-          <li key={p.id} className="flex flex-col gap-1 border-b border-line py-3">
-            <span className="text-[14px] font-semibold leading-[22px] text-[#fefefe]">{p.pregunta}</span>
-            <span className="max-w-[70ch] text-[13px] leading-[18px] text-[#b4b8c1]">{p.respuesta ?? `Pendiente de respuesta de ${tienda}`}</span>
-          </li>
+          <AccordionItem key={p.id} value={p.id} title={p.pregunta} icon={false}>
+            <p className="max-w-[70ch] self-stretch text-[14px] font-light leading-5 text-apoyo">{p.respuesta ?? `Pendiente de respuesta de ${tienda}`}</p>
+          </AccordionItem>
         ))}
-      </ul>
+      </Accordion>
     </section>
   )
 }

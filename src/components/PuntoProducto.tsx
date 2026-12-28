@@ -87,11 +87,11 @@ export function PuntoProducto({ product: p, x, y, orden, abierto, onAbrir, onCer
         <span className="flex min-w-0 flex-1 flex-col gap-2">
           <span className="punto-linea flex flex-col">
             <span className="text-[16px] font-semibold leading-5 text-ink">{p.name}</span>{' '}
-            <span className="text-[14px] leading-[18px] text-body">{universes.find((u) => u.category === p.category)?.name}</span>
+            <span className="text-[14px] font-light leading-[18px] text-body">{universes.find((u) => u.category === p.category)?.name}</span>
           </span>{' '}
-          <span className="punto-linea text-[20px] leading-6 text-ink">{formatCOP(p.price)}</span>
+          <span className="punto-linea text-[20px] font-light leading-6 text-ink">{formatCOP(p.price)}</span>
         </span>
-        <span className="h-[84px] w-px shrink-0 bg-white/20" aria-hidden="true" />
+        <span className="h-[84px] w-px shrink-0 bg-[var(--color-ds-border-general-default-on-card)]" aria-hidden="true" />
         <span className="punto-flecha grid size-7 shrink-0 place-items-center text-ink" aria-hidden="true">
           <Icon name="chevron-right" size={20} />
         </span>

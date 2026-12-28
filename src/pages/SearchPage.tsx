@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Breadcrumb, BreadcrumbItem, Button, Chip, ChipGroup, EmptyState } from 'antonia-bookcase'
+import { Breadcrumb, BreadcrumbItem, Chip, ChipGroup, EmptyState } from 'antonia-bookcase'
 import type { Category } from '../data/catalog'
 import { POPULARES, buscar, categorias, nombreCategoria } from '../data/buscar'
 import { ProductCard } from '../components/ProductCard'
@@ -27,8 +27,8 @@ export function SearchPage({ q, cat }: { q: string; cat?: Category }) {
         <BreadcrumbItem href="#">Inicio</BreadcrumbItem>
         <BreadcrumbItem current>{q ? 'Búsqueda' : titulo}</BreadcrumbItem>
       </Breadcrumb>
-      <h1 className="mt-6 text-[24px] font-medium leading-8 tracking-[-0.01em] text-white [overflow-wrap:anywhere] tablet:text-[30px] tablet:leading-[39px]">{titulo}</h1>
-      <p role="status" className="mt-1 text-[14px] leading-5 text-sub">
+      <h1 className="mt-6 titulo-seccion text-ink [overflow-wrap:anywhere]">{titulo}</h1>
+      <p role="status" className="mt-1 text-[14px] font-light leading-5 text-sub">
         {lista.length} {lista.length === 1 ? 'producto' : 'productos'}{q && cat ? ` en ${nombreCategoria(cat)}` : ''}
       </p>
 
@@ -54,12 +54,13 @@ export function SearchPage({ q, cat }: { q: string; cat?: Category }) {
       ) : (
         <div className="mt-10 flex flex-col items-center gap-6">
           <EmptyState
+            type="no-results"
+            headingLevel={2}
+            primaryAction={enTodas.length ? { label: 'Ver en todas las categorías', onClick: () => goToSearch(q) } : undefined}
             title={enTodas.length ? `No hay resultados en ${nombreCategoria(cat)}` : 'No encontramos productos con esa búsqueda'}
             description={enTodas.length ? 'Sí hay en otras categorías.' : 'Revisa cómo está escrito o prueba con una de estas búsquedas.'}
           />
-          {enTodas.length ? (
-            <Button onClick={() => goToSearch(q)}>Ver en todas las categorías</Button>
-          ) : (
+          {!enTodas.length && (
             <ChipGroup aria-label="Búsquedas populares" className="flex flex-wrap justify-center gap-2">
               {POPULARES.map((t) => <Chip key={t} icon={false} onClick={() => goToSearch(t)}>{t}</Chip>)}
             </ChipGroup>

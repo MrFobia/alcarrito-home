@@ -34,23 +34,23 @@ function TarjetaTienda({ tienda: t, productos, activo }: { tienda: Tienda; produ
         <div className="tienda-pila">
           {productos.map((p, i) => (
             <a key={p.id} href={productHref(p.id)} inert={i !== activo} data-lugar={i === activo ? 'activo' : i < activo ? 'visto' : 'espera'} className="tienda-producto">
-              <img src={p.image} alt="" loading="lazy" className="size-12 shrink-0 rounded-[10px] object-cover" />
+              <img src={p.image} alt="" loading="lazy" className="size-12 shrink-0 rounded-[12px] object-cover" />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-[14px] font-medium leading-5">{shortName[p.id] ?? p.name}</span>{' '}
-                <span className="text-[14px] leading-5 text-sub">{formatCOP(p.price)}</span>
+                <span className="truncate text-[14px] font-semibold leading-5">{shortName[p.id] ?? p.name}</span>{' '}
+                <span className="text-[14px] font-light leading-5 text-sub">{formatCOP(p.price)}</span>
               </span>
               <Icon name="chevron-right" size={20} className="shrink-0" />
             </a>
           ))}
         </div>
       </div>
-      <a href={searchHref(t.name)} className="group flex flex-col gap-1 rounded-lg outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent">
+      <a href={searchHref(t.name)} className="group flex flex-col gap-1 rounded-lg text-ink no-underline outline-offset-4">
         <span className="flex items-center gap-2">
-          <span className="text-[20px] font-medium leading-7 text-ink">{t.name}</span>
+          <span className="titulo-item text-ink">{t.name}</span>
           {t.oficial && <Icon name="verify" size={16} className="shrink-0 text-link" role="img" aria-label="Tienda oficial" />}
           <span className="ml-auto"><NumberRating value={t.rating} /></span>
         </span>
-        <span className="text-[14px] leading-5 text-body">{t.tagline} · {t.detail.split(' · ')[0]}</span>
+        <span className="text-[14px] font-light leading-5 text-body">{t.tagline} · {t.detail.split(' · ')[0]}</span>
         <span className="mt-1 flex min-h-7 items-center gap-1 text-[14px] font-semibold leading-5 text-ink">
           Ver tienda
           <Icon name="chevron-right" size={16} className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
@@ -125,10 +125,10 @@ export function Tiendas() {
     <section id="tiendas" ref={seccion} aria-labelledby="tiendas-titulo" onFocus={alEnfocar} className={fija ? 'tiendas tiendas-fija' : 'tiendas scroll-mt-32'}>
       <div className="tiendas-marco">
         <div className="mx-auto flex max-w-[640px] flex-col items-center gap-2 px-canva text-center">
-          <h2 id="tiendas-titulo" className="text-balance text-[24px] font-medium leading-[32px] tracking-[-0.3px] tablet:text-[32px] tablet:leading-[36px] tablet:tracking-[-0.5px] desktop:text-[44px] desktop:leading-[50px] desktop:tracking-[-0.8px]">
+          <h2 id="tiendas-titulo" className="titulo-seccion text-balance">
             Tiendas verificadas
           </h2>
-          <p className="text-balance text-[16px] leading-[22px] text-body">Conoce lo mejor de cada una y compra directo a quien lo vende.</p>
+          <p className="text-balance text-[16px] font-light leading-[22px] text-body">Conoce lo mejor de cada una y compra directo a quien lo vende.</p>
         </div>
         <div className="tiendas-ventana">
           <ul ref={fila} className="tiendas-fila">

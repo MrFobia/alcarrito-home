@@ -1,4 +1,4 @@
-import { Button } from 'antonia-bookcase'
+import { ButtonLink } from 'antonia-bookcase'
 import type { Product } from '../../data/catalog'
 import { compra } from '../../data/ficha/compra'
 import { diaADia } from '../../data/ficha/dia-a-dia'
@@ -32,13 +32,13 @@ export function Claves({ product: p }: { product: Product }) {
   return (
     <ul className="flex flex-col" aria-label="Lo principal del producto">
       {claves.map((c) => (
-        <li key={c.titulo} className="flex flex-col items-start gap-0.5 border-t border-white/[.14] py-3">
-          <h2 className="text-[13px] font-semibold leading-5 text-white">{c.titulo}</h2>
-          <p className="max-w-[70ch] text-[13px] leading-5 text-[#adb8c7]">{c.texto}</p>
+        <li key={c.titulo} className="flex flex-col items-start gap-0.5 border-t border-line py-3 desktop:border-divisor">
+          <h2 className="text-[14px] font-semibold leading-5 text-ink">{c.titulo}</h2>
+          <p className="max-w-[70ch] text-[14px] font-light leading-5 text-apoyo">{c.texto}</p>
           {c.enlace && (
-            <Button variant="tertiary" size="xs" className="!min-h-11 !min-w-0 !px-0 focus-visible:!outline-2 focus-visible:!outline-offset-2 focus-visible:!outline-solid focus-visible:!outline-accent" onClick={() => irA('ficha-tecnica')}>
+            <ButtonLink iconRight={false} onClick={() => irA('ficha-tecnica')}>
               Ver ficha completa
-            </Button>
+            </ButtonLink>
           )}
         </li>
       ))}

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Avatar, Button, Card, NumberRating } from 'antonia-bookcase'
 import { allProducts, type Product } from '../../data/catalog'
 import { datosMasDeTienda } from '../../data/ficha/tienda'
@@ -17,21 +18,19 @@ export function MasDeTienda({ product }: { product: Product }) {
   const visitar = () => notify(`La página de ${tienda.name} estará disponible pronto`)
 
   return (
-    <section ref={ref} className="reveal flex flex-col gap-5 px-canva py-8 tablet:gap-7 desktop:py-10">
+    <section ref={ref} className="reveal flex flex-col gap-5 px-canva py-8 tablet:gap-6 desktop:py-10">
       <TituloFicha>Más de {tienda.name}</TituloFicha>
       <div className="flex flex-col gap-4 tablet:flex-row tablet:flex-wrap wide:flex-nowrap">
-        <Card variant="photo" contrast="on-canva" interactive src={foto} className="!h-[360px] !w-full shrink-0 wide:!h-[404px] wide:!w-auto wide:flex-[0_0_calc(100%*428/1328)]">
+        {/* La foto va arriba y el texto sobre la superficie de la card: encima de una foto clara no se leía. */}
+        <Card variant="image" contrast="on-canva" src={foto} style={{ '--card-photo-h': '148px' } as CSSProperties} className="shrink-0 wide:min-h-[404px] wide:!w-auto wide:flex-[0_0_calc(100%*428/1328)]">
           <div className="flex flex-col items-start gap-3">
             <div className="flex items-center gap-3">
-              <span className="relative">
-                {logo ? <Avatar variant="photo" size="md" src={logo} /> : <Avatar variant="initials" size="md" name={tienda.name} />}
-                <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-brand" />
-              </span>
+              {logo ? <Avatar variant="photo" size="md" src={logo} /> : <Avatar variant="initials" size="md" name={tienda.name} />}
               <NumberRating value={tienda.rating} />
             </div>
-            <p className="text-[22px] font-medium leading-[30px] tracking-[-0.3px] text-white">{tienda.name} · {tienda.tagline}</p>
-            <p className="text-[16px] font-light leading-[22px] text-sub">{tienda.detail}</p>
-            <Button size="sm" onClick={visitar}>Visitar tienda</Button>
+            <p className="titulo-item text-ink">{tienda.name} · {tienda.tagline}</p>
+            <p className="text-[16px] font-light leading-6 text-body">{tienda.detail}</p>
+            <Button variant="secondary" contrast="high" size="sm" onClick={visitar}>Visitar tienda</Button>
           </div>
         </Card>
         {productos.map((id) => (

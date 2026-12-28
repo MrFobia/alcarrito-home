@@ -24,7 +24,7 @@ export function GaleriaMovil({ galeria: { fotos, activa, verFoto }, nombre, chil
         aria-label="Fotos del producto"
         tabIndex={0}
         onScroll={(e) => verFoto(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-        className="flex size-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain -outline-offset-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-accent"
+        className="flex size-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain -outline-offset-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-focus"
       >
         {fotos.map((f) => (
           <li key={f.foto} className="size-full shrink-0 snap-center">
@@ -45,7 +45,7 @@ export function GaleriaMovil({ galeria: { fotos, activa, verFoto }, nombre, chil
                 aria-current={i === activa}
                 className="group grid size-11 cursor-pointer place-items-center outline-none"
               >
-                <span className={`h-2 rounded-full shadow-[0_0_4px_#000000b3] transition-[width] group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent motion-reduce:transition-none ${i === activa ? 'w-5 bg-white' : 'w-2 bg-white/60'}`} />
+                <span className={`h-2 rounded-full shadow-[var(--shadow-ds-on-card)] transition-[width] group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-focus motion-reduce:transition-none ${i === activa ? 'w-5 bg-[var(--color-ds-background-general-white)]' : 'w-2 bg-[var(--color-ds-background-general-gray-fourth)]'}`} />
               </button>
             ))}
           </div>

@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type CSSProperties } from 'react'
 import { Button, Card } from 'antonia-bookcase'
 import { allProducts, formatCOP, type Product } from '../../data/catalog'
 import { comboDe } from '../../data/ficha/combo'
@@ -48,28 +48,29 @@ export function CompranJuntos({ product, seleccion }: { product: Product; selecc
   const cantidad = n === 1 ? '1 producto' : `${n} productos`
 
   return (
-    <section ref={ref} className="reveal px-canva pb-10 pt-6 desktop:pb-[52px]" aria-labelledby="ficha-juntos-titulo">
+    <section ref={ref} className="reveal px-canva pb-10 pt-6 desktop:pb-14" aria-labelledby="ficha-juntos-titulo">
       <TituloFicha id="ficha-juntos-titulo">Se compran juntos</TituloFicha>
 
-      <div className="mt-5 flex flex-col gap-5 tablet:mt-7 wide:grid wide:grid-cols-[921fr_379fr] wide:items-center wide:gap-7">
+      <div className="mt-5 flex flex-col gap-5 tablet:mt-6 wide:grid wide:grid-cols-[921fr_379fr] wide:items-center wide:gap-8">
         <div className="grid min-w-0 grid-cols-2 gap-3 tablet:flex tablet:items-center">
           {items.map((it, idx) => {
             const esEste = idx === 0
             const ir = () => goToProduct(it.id)
             return (
               <Fragment key={it.id}>
-                {idx > 0 && <span className="hidden w-[11px] text-[18px] font-medium leading-6 text-[#949ead] tablet:block" aria-hidden="true">+</span>}
-                <div className="relative h-[220px] min-w-0 tablet:h-[240px] tablet:flex-1">
+                {idx > 0 && <span className="hidden w-3 text-[18px] font-light leading-6 text-apoyo tablet:block" aria-hidden="true">+</span>}
+                {/* El input del Button corner mide 1×1: el anillo de foco se dibuja en el contenedor. */}
+                <div className="relative min-w-0 rounded-[var(--ds-responsive-radius-container-on-canva)] outline-offset-2 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-focus tablet:flex-1 tablet:self-stretch">
                   <Card
-                    variant="photo"
+                    variant="image"
                     contrast="on-canva"
                     src={it.product.image}
-                    veil={false}
+                    style={{ '--card-photo-h': '136px' } as CSSProperties}
                     selection="checkbox"
                     checked={marcados.has(it.id)}
                     onCheckedChange={(v) => toggle(it.id, v)}
                     selectionLabel={`Incluir ${it.label} en el combo`}
-                    className={`!h-full !w-full ${esEste ? '' : 'cursor-pointer'}`}
+                    className={`h-full ${esEste ? '' : 'cursor-pointer'}`}
                     onClick={
                       esEste
                         ? undefined
@@ -78,15 +79,15 @@ export function CompranJuntos({ product, seleccion }: { product: Product; selecc
                           }
                     }
                   >
-                    <div className="glass-sm flex w-full flex-col gap-[2px] rounded-2xl px-3 py-2">
+                    <div className="flex w-full flex-col gap-0.5">
                       {esEste ? (
-                        <span className="truncate text-[13px] font-medium leading-5 text-[#fefefe]">{it.label}</span>
+                        <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-ink">{it.label}</span>
                       ) : (
-                        <a href={productHref(it.id)} onClick={(e) => { e.preventDefault(); ir() }} className="truncate text-[13px] font-medium leading-5 text-[#fefefe] no-underline hover:underline">
+                        <a href={productHref(it.id)} onClick={(e) => { e.preventDefault(); ir() }} className="line-clamp-2 text-[14px] font-semibold leading-5 text-ink no-underline hover:underline">
                           {it.label}
                         </a>
                       )}
-                      <span className="text-[13px] font-semibold leading-5 text-[#fefefe]">{formatCOP(it.price)}</span>
+                      <span className="text-[14px] font-light leading-5 text-body">{formatCOP(it.price)}</span>
                     </div>
                   </Card>
                 </div>
@@ -95,15 +96,17 @@ export function CompranJuntos({ product, seleccion }: { product: Product; selecc
           })}
         </div>
 
-        <div className="glass-sm flex flex-col gap-3 rounded-[20px] p-oncard">
-          <p className="text-[12px] font-medium leading-5 text-[#b8c2d1]">Total por {cantidad}</p>
-          <p className="text-[30px] font-bold leading-[39px] text-white" aria-live="polite">{formatCOP(total)}</p>
-          {ahorro > 0 && <p className="text-[12px] font-medium leading-[18px] text-[#a8b2c2]">Ahorras {formatCOP(ahorro)} frente a comprarlos por separado.</p>}
-          {n > 1 && mismaTienda && <p className="text-[12px] font-normal leading-[18px] text-[#a8b2c2]">Los vende {tiendaDe(product).name}: llegan en un solo paquete con Inter Rapidísimo.</p>}
-          <Button fullWidth disabled={!n} onClick={agregar}>
+        <Card variant="simple" contrast="on-canva">
+        <div className="flex flex-col gap-3">
+          <p className="text-[12px] font-semibold leading-5 text-sub">Total por {cantidad}</p>
+          <p className="titulo-seccion text-ink" aria-live="polite">{formatCOP(total)}</p>
+          {ahorro > 0 && <p className="text-[12px] font-semibold leading-4 text-apoyo">Ahorras {formatCOP(ahorro)} frente a comprarlos por separado.</p>}
+          {n > 1 && mismaTienda && <p className="text-[12px] font-light leading-4 text-apoyo">Los vende {tiendaDe(product).name}: llegan en un solo paquete con Inter Rapidísimo.</p>}
+          <Button variant="secondary" fullWidth disabled={!n} onClick={agregar}>
             {n === 0 ? 'Elige un producto' : n === 1 ? 'Agregar al carrito' : `Agregar los ${n} al carrito`}
           </Button>
         </div>
+        </Card>
       </div>
     </section>
   )

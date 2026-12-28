@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Avatar, Badge, DropdownMenuItem, DropdownMenuNavList, Icon, IconMenu, NotificationBell, type IconName } from 'antonia-bookcase'
+import { Avatar, AvatarMenu, Badge, Button, ButtonMenu, DropdownMenu, DropdownMenuItem, DropdownMenuNavList, Icon, IconMenu, NotificationBell, type IconName } from 'antonia-bookcase'
 import logo from '../assets/img/logo-alcarrito.svg'
 import { universes } from '../data/catalog'
 import { hrefCategoria } from '../data/home'
@@ -10,71 +10,59 @@ import { Buscador } from './Buscador'
 import { DESKTOP, TABLET, useMedia } from '../useMedia'
 import { useBuscadorHero } from './useBuscadorHero'
 
-function useClickOutside(onOut: () => void) {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const h = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) onOut()
-    }
-    document.addEventListener('mousedown', h)
-    return () => document.removeEventListener('mousedown', h)
-  }, [onOut])
-  return ref
-}
+// En celular los botones del encabezado miden 32 px: el área de toque crece a 40 sin cambiar lo que se ve (Button recorta por defecto).
+const TOQUE = '[&>button]:relative [&>button]:overflow-visible [&>button]:after:absolute [&>button]:after:-inset-1 tablet:[&>button]:after:hidden'
 
 function Profile({ size }: { size: 'sm' | 'md' }) {
-  const [open, setOpen] = useState(false)
-  const ref = useClickOutside(() => setOpen(false))
   return (
-    <div ref={ref} className="relative">
-      <button onClick={() => setOpen((o) => !o)} aria-label="Mi cuenta" aria-haspopup="menu" aria-expanded={open} className="cursor-pointer rounded-full transition hover:ring-4 hover:ring-accent/30">
-        <Avatar variant="initials" size={size} name="Harold García" />
-      </button>
-      {open && (
-        <div className="animate-fade-up absolute right-0 top-[calc(100%+12px)] z-50 w-[280px] rounded-2xl border border-line bg-card p-2 shadow-[0_24px_48px_#00000080]">
-          <div className="border-b border-line px-3 pb-3 pt-2">
-            <p className="text-[16px] font-medium">Harold García</p>
-            <p className="text-[12px] text-sub">harold.garcia@email.com</p>
-          </div>
-          {([
-            ['user', 'Mi perfil'],
-            ['box', 'Mis pedidos'],
-            ['setting', 'Configuración'],
-          ] as [IconName, string][]).map(([icon, label]) => (
-            <a key={label} href="#" className="flex items-center gap-3 rounded-xl px-3 py-3 text-[14px] font-light text-body hover:bg-white/5">
-              <Icon name={icon} size={16} /> {label}
-            </a>
-          ))}
-          <a href="#" className="mt-1 flex items-center gap-3 rounded-xl border-t border-line px-3 py-3 text-[14px] font-light text-body hover:bg-white/5">
-            <Icon name="logout2" size={16} /> Cerrar sesión
-          </a>
-        </div>
-      )}
-    </div>
+    // Prototipo sin sesión real: cerrar sesión solo cierra el menú.
+    <AvatarMenu name="Harold García" email="harold.garcia@email.com" size={size} onLogout={() => {}} className={TOQUE}>
+      {([
+        ['user', 'Mi perfil'],
+        ['box', 'Mis pedidos'],
+        ['setting', 'Configuración'],
+      ] as [IconName, string][]).map(([icon, label]) => (
+        <DropdownMenuItem key={label} type="icon" icon={icon} href="#">
+          {label}
+        </DropdownMenuItem>
+      ))}
+    </AvatarMenu>
   )
 }
 
 function Categories() {
   const [open, setOpen] = useState(false)
-  const ref = useClickOutside(() => setOpen(false))
+
+  // El panel vive en la capa superior: si la página se desplaza y la navegación se oculta, hay que cerrarlo.
+  useEffect(() => {
+    if (!open) return
+    const desde = window.scrollY
+    const on = () => {
+      if (Math.abs(window.scrollY - desde) > 24) setOpen(false)
+    }
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [open])
+
   return (
-    <div ref={ref} className="relative">
-      <button onClick={() => setOpen((o) => !o)} className="flex cursor-pointer items-center gap-1 text-[14px] font-light text-nav transition hover:text-ink">
-        Categorías {open ? <Icon name="chevron-up" size={16} /> : <Icon name="chevron-down" size={16} />}
-      </button>
-      {open && (
-        <div className="animate-fade-up absolute left-0 top-9 z-50 grid w-[560px] grid-cols-5 gap-3 rounded-2xl border border-line bg-card p-4 shadow-[0_24px_48px_#00000080]">
-          {universes.map((u) => (
-            <a key={u.name} href={hrefCategoria(u)} onClick={() => setOpen(false)} className="group flex flex-col gap-2">
-              <span className="overflow-hidden rounded-xl">
-                <img src={u.image} alt="" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-110" />
-              </span>
-              <span className="text-[12px] text-body group-hover:text-ink">{u.name}</span>
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
+    <DropdownMenu
+      open={open}
+      onOpenChange={setOpen}
+      align="start"
+      offset={8}
+      aria-label="Categorías"
+      scrollbar={false}
+      maxHeight="70vh"
+      // DropdownMenu no expone el área de ítems: la cuadrícula se pone desde el panel.
+      className="w-[680px] [&_[role=menu]]:grid [&_[role=menu]]:grid-cols-3"
+      trigger={<ButtonMenu iconRight>Categorías</ButtonMenu>}
+    >
+      {universes.map((u) => (
+        <DropdownMenuItem key={u.name} type="avatar" avatar={<Avatar variant="photo" size="sm" src={u.image} />} href={hrefCategoria(u)}>
+          {u.name}
+        </DropdownMenuItem>
+      ))}
+    </DropdownMenu>
   )
 }
 
@@ -86,7 +74,7 @@ const hrefDe = (l: string) => (l === 'Tiendas' ? '#tiendas' : '#')
  * en la segunda fila: categorías, accesos, ciudad de envío, vender y tema.
  */
 function Menu({ id, onClose }: { id: string; onClose: () => void }) {
-  const titulo = 'px-2 pb-1 text-[12px] font-medium leading-5 text-spec'
+  const titulo = 'px-2 pb-1 text-[12px] font-semibold leading-5 text-sub'
   return (
     <div id={id} className="absolute inset-x-0 top-full flex h-[calc(100dvh-100%)] flex-col gap-5 overflow-y-auto overscroll-contain bg-canvas px-canva pb-10 pt-4">
       <nav aria-label="Navegación principal" className="grid gap-5 tablet:grid-cols-2">
@@ -111,13 +99,15 @@ function Menu({ id, onClose }: { id: string; onClose: () => void }) {
           </DropdownMenuNavList>
         </div>
       </nav>
-      <div className="flex flex-col border-t border-line pt-3">
-        <button type="button" className="flex min-h-11 cursor-pointer items-center justify-between px-2 text-[14px] text-body">
-          Enviar a Bogotá <Icon name="chevron-right" size={16} />
-        </button>
-        <button type="button" className="flex min-h-11 cursor-pointer items-center justify-between px-2 text-[14px] text-body">
-          Cambiar tema <Icon name="sun" size={16} />
-        </button>
+      <div className="border-t border-divisor pt-3">
+        <DropdownMenuNavList aria-label="Envío y tema">
+          <DropdownMenuItem type="dropdown" className="min-h-11">
+            Enviar a Bogotá
+          </DropdownMenuItem>
+          <DropdownMenuItem type="icon" icon="sun" className="min-h-11">
+            Cambiar tema
+          </DropdownMenuItem>
+        </DropdownMenuNavList>
       </div>
     </div>
   )
@@ -185,25 +175,23 @@ export function Header({ route }: { route: Route }) {
   }, [])
 
   const enlacesNav = (
-    <div className="flex items-center gap-4 wide:gap-6">
+    <div className="flex items-center gap-3 wide:gap-5">
       <Categories />
       {enlaces.map((l) => (
         // En la barra del home, antes de 1280 px, no cabe el último enlace.
-        <a key={l} href={hrefDe(l)} className={`whitespace-nowrap text-[14px] font-light text-nav transition hover:text-ink ${home && l === enlaces.at(-1) ? 'hidden wide:inline' : ''}`}>
+        <ButtonMenu key={l} href={hrefDe(l)} className={home && l === enlaces.at(-1) ? 'hidden wide:inline-flex' : ''}>
           {l}
-        </a>
+        </ButtonMenu>
       ))}
     </div>
   )
   const accesosNav = (
-    <div className="flex items-center gap-4 wide:gap-6">
-      <button className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-[14px] font-light text-nav hover:text-ink">
-        Enviar a Bogotá <Icon name="chevron-down" size={16} />
-      </button>
-      <a href="#" className="text-[14px] font-light text-nav hover:text-ink">Vender</a>
-      <button aria-label="Cambiar tema" className="grid size-8 cursor-pointer place-items-center rounded-full border border-nav text-nav hover:text-ink">
+    <div className="flex items-center gap-3 wide:gap-5">
+      <ButtonMenu iconRight>Enviar a Bogotá</ButtonMenu>
+      <ButtonMenu href="#">Vender</ButtonMenu>
+      <Button variant="secondary" contrast="low" size="xs" iconOnly aria-label="Cambiar tema">
         <Icon name="sun" size={16} />
-      </button>
+      </Button>
     </div>
   )
 
@@ -226,7 +214,7 @@ export function Header({ route }: { route: Route }) {
     <>
     {/* Fuera del encabezado: su desenfoque limitaría el fondo a la barra. Queda sobre el dock y bajo el encabezado. */}
     {buscando && tablet && createPortal(<div aria-hidden="true" className="fondo-busqueda" />, document.body)}
-    <header className={`sticky top-0 transition-colors duration-300 ${pantalla ? 'z-[60] bg-canvas' : buscando ? `z-[60] ${home && !scrolled ? 'bg-transparent' : 'bg-black'}` : abierto ? 'z-50 bg-canvas' : scrolled ? 'z-40 bg-black/80 backdrop-blur-xl' : home ? 'z-40 bg-transparent' : 'z-40 bg-black'}`}>
+    <header className={`sticky top-0 transition-colors duration-300 ${pantalla ? 'z-[60] bg-canvas' : buscando ? `z-[60] ${home && !scrolled ? 'bg-transparent' : 'bg-canvas'}` : abierto ? 'z-50 bg-canvas' : scrolled ? 'z-40 bg-canvas/80 backdrop-blur-xl' : home ? 'z-40 bg-transparent' : 'z-40 bg-canvas'}`}>
       <div className={`mx-auto flex h-16 ${ancho} items-center gap-3 px-canva tablet:h-20 tablet:gap-4 desktop:h-24`}>
         {!desktop && (
           <button
@@ -236,7 +224,7 @@ export function Header({ route }: { route: Route }) {
             aria-expanded={menu}
             aria-controls="menu-principal"
             onClick={() => setMenu((m) => !m)}
-            className={`-ml-1.5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-ink focus-visible:outline-2 focus-visible:outline-accent ${enCarrito ? 'invisible' : ''}`}
+            className={`-ml-1.5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-ink focus-visible:outline-2 focus-visible:outline-focus ${enCarrito ? 'invisible' : ''}`}
           >
             <IconMenu variant={menu ? 'close' : 'menu'} />
           </button>
@@ -248,21 +236,24 @@ export function Header({ route }: { route: Route }) {
         {tablet && buscador}
         <div className="ml-auto flex items-center gap-2">
           <Profile size={tablet ? 'md' : 'sm'} />
-          <NotificationBell size="sm" />
-          <button onClick={() => setOpen(true)} aria-label="Carrito" className="relative grid size-10 cursor-pointer place-items-center rounded-full border border-nav text-ink transition hover:border-nav hover:bg-card tablet:size-12">
-            <Icon name="shopping-cart" size={20} />
+          <NotificationBell size={tablet ? 'sm' : 'xs'} className={TOQUE} />
+          {/* El contador va fuera del botón, como en NotificationBell. */}
+          <span className={`relative inline-flex ${TOQUE}`}>
+            <Button variant="secondary" contrast="low" size={tablet ? 'sm' : 'xs'} iconOnly aria-label="Carrito" onClick={() => setOpen(true)}>
+              <Icon name="shopping-cart" size={tablet ? 20 : 16} />
+            </Button>
             {count > 0 && (
-              <Badge key={bump} type="number" className="animate-pop absolute -right-1 -top-1">
+              <Badge key={bump} type="number" className="animate-pop pointer-events-none absolute -right-1 -top-1">
                 {count}
               </Badge>
             )}
-          </button>
+          </span>
         </div>
       </div>
       {!tablet && (
         // En el home la franja no ocupa alto: solo aparece cuando el buscador sube, sin mover la página.
         <div className={`flex px-canva pb-3 ${home ? 'pointer-events-none absolute inset-x-0 top-full *:pointer-events-auto' : ''}`}>
-          {home && <div ref={fondo} aria-hidden="true" className={`absolute inset-0 !pointer-events-none bg-black/90 opacity-0 ${abierto ? 'invisible' : ''}`} />}
+          {home && <div ref={fondo} aria-hidden="true" className={`absolute inset-0 !pointer-events-none bg-canvas/90 opacity-0 ${abierto ? 'invisible' : ''}`} />}
           {buscador}
         </div>
       )}

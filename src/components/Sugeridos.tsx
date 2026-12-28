@@ -81,7 +81,7 @@ export function Sugeridos() {
 
   const verMas = () => {
     flushSync(() => setTodos(true))
-    resto.current?.querySelector<HTMLElement>('article')?.focus()
+    resto.current?.querySelector<HTMLElement>('article a')?.focus()
   }
 
   return (
@@ -92,7 +92,7 @@ export function Sugeridos() {
       aria-labelledby="sugeridos-titulo"
       className="reveal mx-auto flex max-w-[1440px] scroll-mt-32 flex-col gap-5 px-canva py-8 outline-none tablet:gap-7 desktop:py-14"
     >
-      <h2 id="sugeridos-titulo" className="text-[24px] font-medium leading-[32px] tracking-[-0.3px] tablet:text-[32px] tablet:leading-[36px] tablet:tracking-[-0.5px] desktop:text-[36px] desktop:leading-[44px]">
+      <h2 id="sugeridos-titulo" className="titulo-seccion">
         Sugeridos de la semana
       </h2>
       <div className={`grid items-start gap-4 tablet:grid-cols-2 tablet:gap-5 ${wide ? 'grid-cols-[429fr_430fr_429fr]!' : ''}`}>

@@ -16,14 +16,14 @@ export const productosFicha: Record<string, Product> = {
     image: img('camaraDV'),
     meta: '24 MP · Video HD 1080p · Envío 24 h',
     rating: 4.7,
-    category: 'Viaje',
+    category: 'Tecnología',
   },
-  sd64: { id: 'sd64', name: 'Tarjeta SD 64 GB', price: 49900, image: img('sd64'), meta: 'Clase 10 · Envío 24 h', rating: 4.9, category: 'Viaje' },
-  bolsoDV: { id: 'bolsoDV', name: 'Bolso DV HD', price: 119900, image: img('bolsoDV'), meta: 'Acolchado · Envío 24 h', rating: 4.8, category: 'Viaje' },
-  kitBaterias: { id: 'kitBaterias', name: 'Kit baterías x2', price: 89900, image: img('kitBaterias'), meta: 'Recargables USB-C · Envío 24 h', rating: 4.7, category: 'Viaje' },
-  mirrorless: { id: 'mirrorless', name: 'Cámara Mirrorless SL24 Pro', price: 1499000, image: img('mirrorless'), meta: 'Lente intercambiable · Envío 24 h', rating: 4.8, category: 'Viaje' },
-  bolsoCompacto: { id: 'bolsoCompacto', name: 'Bolso compacto viajero', price: 119900, image: img('bolsoCompacto'), meta: 'Resistente al agua · Envío 24 h', rating: 4.6, category: 'Viaje' },
-  sdUhs: { id: 'sdUhs', name: 'Tarjeta SD UHS-I 64 GB', price: 49900, image: img('sdUhs'), meta: 'UHS-I · Envío 24 h', rating: 4.8, category: 'Viaje' },
+  sd64: { id: 'sd64', name: 'Tarjeta SD 64 GB', price: 49900, image: img('sd64'), meta: 'Clase 10 · Envío 24 h', rating: 4.9, category: 'Tecnología' },
+  bolsoDV: { id: 'bolsoDV', name: 'Bolso DV HD', price: 119900, image: img('bolsoDV'), meta: 'Acolchado · Envío 24 h', rating: 4.8, category: 'Tecnología' },
+  kitBaterias: { id: 'kitBaterias', name: 'Kit baterías x2', price: 89900, image: img('kitBaterias'), meta: 'Recargables USB-C · Envío 24 h', rating: 4.7, category: 'Tecnología' },
+  mirrorless: { id: 'mirrorless', name: 'Cámara Mirrorless SL24 Pro', price: 1499000, image: img('mirrorless'), meta: 'Lente intercambiable · Envío 24 h', rating: 4.8, category: 'Tecnología' },
+  bolsoCompacto: { id: 'bolsoCompacto', name: 'Bolso compacto viajero', price: 119900, image: img('bolsoCompacto'), meta: 'Resistente al agua · Envío 24 h', rating: 4.6, category: 'Mujer' },
+  sdUhs: { id: 'sdUhs', name: 'Tarjeta SD UHS-I 64 GB', price: 49900, image: img('sdUhs'), meta: 'UHS-I · Envío 24 h', rating: 4.8, category: 'Tecnología' },
   kitCreador: {
     id: 'kitCreador',
     name: 'Kit Creador Completo DV HD + Trípode + Micrófono',
@@ -31,7 +31,7 @@ export const productosFicha: Record<string, Product> = {
     image: img('kitCreador'),
     meta: 'Cámara, trípode y micrófono · Envío 24 h',
     rating: 4.9,
-    category: 'Viaje',
+    category: 'Entretenimiento',
   },
 }
 
@@ -42,13 +42,13 @@ export type Tienda = { name: string; rating: number; tagline: string; detail: st
 
 /** Tiendas de la ficha. Tecno Foto viene de Figma; las demás reusan las tiendas del home. */
 export const tiendas: Record<string, Tienda> = {
-  tecnoFoto: { name: 'Tecno Foto', rating: 4.8, tagline: 'Fotografía & Video', detail: 'Despacho hoy desde Bogotá · Garantía local 12 meses · 99 % a tiempo', oficial: true },
+  tecnoFoto: { name: 'Tecno Foto', rating: 4.8, tagline: 'Tecnología', detail: 'Despacho hoy desde Bogotá · Garantía local 12 meses · 99 % a tiempo', oficial: true },
   sonidoAndino: { name: 'Sonido Andino', rating: 4.8, tagline: 'Tecnología', detail: 'Despacho desde Medellín · Garantía local 12 meses', oficial: true },
-  homieStudio: { name: 'Homie Studio', rating: 4.9, tagline: 'Setup & Luz', detail: 'Despacho desde Bogotá · Curaduría de escritorio', oficial: true },
-  altosDelHuila: { name: 'Altos del Huila', rating: 4.9, tagline: 'Café de origen', detail: 'Tostión semanal desde Pitalito', oficial: false },
-  kanasWayuu: { name: 'Kanas Wayuu', rating: 4.8, tagline: 'Artesanías', detail: 'Piezas hechas a mano en Riohacha', oficial: false },
+  homieStudio: { name: 'Homie Studio', rating: 4.9, tagline: 'Hogar y Muebles', detail: 'Despacho desde Bogotá · Curaduría de escritorio', oficial: true },
+  altosDelHuila: { name: 'Altos del Huila', rating: 4.9, tagline: 'Electrodomésticos', detail: 'Tostión semanal desde Pitalito', oficial: false },
+  kanasWayuu: { name: 'Kanas Wayuu', rating: 4.8, tagline: 'Mujer', detail: 'Piezas hechas a mano en Riohacha', oficial: false },
   // El Mensajero de Papel solo vende libros: ningún producto del home es suyo. Libreta, termo, reloj y tenis son de Casa Nómada.
-  casaNomada: { name: 'Casa Nómada', rating: 4.8, tagline: 'Objetos & Viaje', detail: 'Despacho desde Bogotá · Empaque de regalo', oficial: true },
+  casaNomada: { name: 'Casa Nómada', rating: 4.8, tagline: 'Hombre', detail: 'Despacho desde Bogotá · Empaque de regalo', oficial: true },
 }
 
 /**

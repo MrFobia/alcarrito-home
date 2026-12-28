@@ -1,4 +1,5 @@
 import { Button, Footer as CaosFooter, Icon, Logo } from 'antonia-bookcase'
+import { useRoute } from '../router'
 
 const contacto = [
   { label: 'Línea de Atención al Cliente:', value: '323 255 4455', href: 'tel:3232554455' },
@@ -10,10 +11,15 @@ const contacto = [
 const legal = ['Política de seguridad y salud en el trabajo', 'Políticas de Privacidad', 'Política de Navegación', 'Política de seguridad']
 
 export function Footer() {
+  // La ficha usa todo el ancho de la pantalla (como el encabezado); el resto va en una caja de 1440 px.
+  const ficha = useRoute().page === 'producto'
+  // En pantallas más anchas el fondo sigue de lado a lado y el contenido se alinea con la caja.
+  const caja = ficha ? '' : 'min-[90.0625rem]:[&>div]:px-[calc((100%-1440px)/2+var(--ds-responsive-space-canva-lateral))]'
+
   return (
     <CaosFooter
       type="portals"
-      className="mb-24 mt-8 desktop:mb-0"
+      className={`mb-24 mt-8 desktop:mb-0 ${caja}`}
       logo={<Logo type="logo" size="lg" />}
       aboutTitle="Acerca de nosotros:"
       about="AlCarrito es el marketplace colombiano que conecta marcas verificadas de tecnología, hogar y diseño con despacho 24 h respaldado por Inter Rapidísimo."

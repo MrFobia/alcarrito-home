@@ -52,25 +52,31 @@ export function DockFicha({ product: p, seleccion: sel }: { product: Product; se
     return true
   }
   const share = () => compartir({ title: p.name, text: `${p.name} en AlCarrito` }, notify)
-  // En móvil los botones van más ajustados para que el precio quepa entero.
-  const boton = tablet ? '!min-h-11 !min-w-0' : '!min-h-11 !min-w-0 !px-3'
   const detalle = [sel.qty > 1 && `${sel.qty} unidades`, tablet && sel.variant].filter(Boolean).join(' · ')
 
   return (
     // La píldora no conoce el área segura: se le suma aquí.
     <div className="[&>div]:pb-[env(safe-area-inset-bottom)]">
       <DockPill visible={visible}>
+        {/* Todo en una fila; por debajo de 360 px los botones bajan. En móvil «Agregar» es solo el ícono para que quepa el precio. */}
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 max-[359px]:flex-wrap tablet:flex-none tablet:gap-5">
         {tablet && <img src={compra[p.id]?.avatar ?? p.image} alt="" className="size-[44px] shrink-0 rounded-full object-cover" />}
         {/* El precio va en su propia línea: con nombres largos se cortaba. */}
-        <p className="min-w-0 flex-1 text-[13px] font-medium leading-5 text-white tablet:text-[14px] tablet:w-[220px] tablet:flex-none">
+        <p className="min-w-0 px-2 text-[14px] font-light leading-5 text-ink tablet:px-0 tablet:w-[220px] tablet:flex-none">
           {tablet && <span className="block truncate">{shortName[p.id] ?? p.name}</span>}
-          <span className="block truncate font-semibold">{formatCOP(sel.price * sel.qty)}{detalle && <span className="text-[12px] font-normal text-sub"> · {detalle}</span>}</span>
-          {!tablet && sel.falta && <span className="block truncate text-[12px] font-normal text-sub">Falta la talla</span>}
+          <span className="block truncate font-semibold">{formatCOP(sel.price * sel.qty)}</span>
+          {detalle && <span className="block truncate text-[12px] font-light leading-4 text-sub">{detalle}</span>}
+          {!tablet && sel.falta && <span className="block truncate text-[12px] font-light text-sub">Falta la talla</span>}
         </p>
-        <div className="flex shrink-0 gap-2">
-          <Button size="sm" className={boton} onClick={() => agregar() && setOpen(true)}>Comprar ahora</Button>
-          <Button size="sm" variant="secondary" className={boton} onClick={agregar} aria-label={`Agregar al carrito: ${p.name}`}>{tablet ? 'Agregar al carrito' : 'Agregar'}</Button>
+        <div className="flex shrink-0 items-center gap-2">
+          <Button size="sm" onClick={() => agregar() && setOpen(true)}>Comprar ahora</Button>
+          {tablet ? (
+            <Button size="sm" variant="secondary" onClick={agregar} aria-label={`Agregar al carrito: ${p.name}`}>Agregar al carrito</Button>
+          ) : (
+            <Button size="sm" variant="secondary" iconOnly touchTarget onClick={agregar} aria-label={`Agregar al carrito: ${p.name}`}><Icon name="shopping-cart" /></Button>
+          )}
           {tablet && <Button size="sm" variant="secondary" iconOnly aria-label="Compartir" onClick={share}><Icon name="share" /></Button>}
+        </div>
         </div>
       </DockPill>
     </div>

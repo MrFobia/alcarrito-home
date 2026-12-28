@@ -1,4 +1,4 @@
-import { Button } from 'antonia-bookcase'
+import { ButtonLink } from 'antonia-bookcase'
 import { allProducts, type Product } from '../../data/catalog'
 import { enGrilla, idsRelacionados } from '../../data/ficha/relacionados'
 import { ProductCard } from '../ProductCard'
@@ -14,11 +14,11 @@ export function Relacionados({ product }: { product: Product }) {
   const [grande, arriba, abajo, alta] = enGrilla(idsRelacionados(product)).map((id) => allProducts[id])
 
   return (
-    <section ref={ref} className="reveal flex flex-col gap-5 px-canva pb-10 pt-6 tablet:gap-7 desktop:pb-16 desktop:pt-[26px]">
+    <section ref={ref} className="reveal flex flex-col gap-5 px-canva pb-10 pt-6 tablet:gap-6 desktop:pb-16">
       <div className="flex flex-col items-start gap-1 tablet:flex-row tablet:items-end tablet:justify-between">
         <TituloFicha>Productos relacionados</TituloFicha>
         <div className="flex items-center">
-          <Button variant="tertiary" size="sm" href="#feed">Ver más productos</Button>
+          <ButtonLink iconRight={false} href="#feed">Ver más productos</ButtonLink>
         </div>
       </div>
       <div className="grid gap-4 tablet:grid-cols-2 wide:grid-cols-[1.3fr_1fr_1fr]">
