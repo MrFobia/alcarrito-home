@@ -48,11 +48,11 @@ export function CompranJuntos({ product, seleccion }: { product: Product; selecc
   const cantidad = n === 1 ? '1 producto' : `${n} productos`
 
   return (
-    <section ref={ref} className="reveal mx-auto max-w-[1440px] px-canva pb-10 pt-6 desktop:pb-[52px]" aria-labelledby="ficha-juntos-titulo">
+    <section ref={ref} className="reveal px-canva pb-10 pt-6 desktop:pb-[52px]" aria-labelledby="ficha-juntos-titulo">
       <TituloFicha id="ficha-juntos-titulo">Se compran juntos</TituloFicha>
 
       <div className="mt-5 flex flex-col gap-5 tablet:mt-7 wide:grid wide:grid-cols-[921fr_379fr] wide:items-center wide:gap-7">
-        <div className="grid grid-cols-2 gap-3 tablet:flex tablet:items-center">
+        <div className="grid min-w-0 grid-cols-2 gap-3 tablet:flex tablet:items-center">
           {items.map((it, idx) => {
             const esEste = idx === 0
             const ir = () => goToProduct(it.id)

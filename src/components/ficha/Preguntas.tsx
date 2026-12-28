@@ -45,7 +45,7 @@ function PreguntasInterno({ product }: { product: Product }) {
   }
 
   return (
-    <section ref={ref} className={`reveal ${desktop ? 'border-t border-white/[.14] pt-10' : 'mx-auto max-w-[1440px] px-canva pb-10 pt-8'}`} aria-labelledby="ficha-preguntas-titulo">
+    <section ref={ref} className={`reveal ${desktop ? 'border-t border-white/[.14] pt-10' : 'px-canva pb-10 pt-8'}`} aria-labelledby="ficha-preguntas-titulo">
       <TituloFicha id="ficha-preguntas-titulo">Preguntas sobre este producto</TituloFicha>
 
       <div className="mt-5 flex flex-col gap-3 tablet:mt-7 tablet:h-12 tablet:flex-row tablet:items-center">
@@ -68,7 +68,7 @@ function PreguntasInterno({ product }: { product: Product }) {
         {lista.map((p) => (
           <li key={p.id} className="flex flex-col gap-1 border-b border-line py-3">
             <span className="text-[14px] font-semibold leading-[22px] text-[#fefefe]">{p.pregunta}</span>
-            <span className="text-[13px] leading-[18px] text-[#b4b8c1]">{p.respuesta ?? `Pendiente de respuesta de ${tienda}`}</span>
+            <span className="max-w-[70ch] text-[13px] leading-[18px] text-[#b4b8c1]">{p.respuesta ?? `Pendiente de respuesta de ${tienda}`}</span>
           </li>
         ))}
       </ul>

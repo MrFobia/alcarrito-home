@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { findProduct, type Product } from '../data/catalog'
 import { shortName } from '../data/ficha/productos'
 import { CompraHero } from '../components/ficha/CompraHero'
-import { DiaADia } from '../components/ficha/DiaADia'
 import { useGaleria } from '../components/ficha/useGaleria'
 import { useSeleccion } from '../components/ficha/useSeleccion'
 import { FichaTecnica } from '../components/ficha/FichaTecnica'
@@ -17,11 +16,10 @@ import { EmptyState } from 'antonia-bookcase'
 import { DESKTOP, useMedia } from '../useMedia'
 
 /**
- * Ficha de producto (Figma 3307:276). Orden de Figma: 01 compra · 02 día a día · 03 ficha técnica · 04 combo ·
- * 05 reseñas · 06 preguntas · 07 más de la tienda · 08 relacionados · dock. Las secciones 02, 03, 05 y 06 solo se
- * pintan si el producto tiene datos (devuelven null si no).
- * En escritorio la galería queda fija a la izquierda y a la derecha pasan 01, 02, 03 y 06; después siguen 04, 05, 07 y 08 a
- * todo el ancho.
+ * Ficha de producto (Figma 3307:276): compra · ficha técnica · combo · reseñas · preguntas · más de la tienda ·
+ * relacionados · dock. Ficha técnica, reseñas y preguntas solo se pintan si el producto tiene datos (devuelven null si no).
+ * La galería queda fija mientras pasa la información (a un lado en escritorio, arriba en móvil y tablet) y se libera en el
+ * combo. En escritorio las preguntas van en la columna de información.
  */
 export function ProductPage({ id }: { id: string }) {
   const p = findProduct(id)
@@ -54,20 +52,9 @@ function Ficha({ product: p }: { product: Product }) {
   return (
     <main>
       <CompraHero product={p} seleccion={seleccion} galeria={galeria}>
-        {desktop && (
-          <>
-            <DiaADia product={p} galeria={galeria} />
-            <FichaTecnica product={p} />
-            <Preguntas product={p} />
-          </>
-        )}
+        <FichaTecnica product={p} />
+        {desktop && <Preguntas product={p} />}
       </CompraHero>
-      {!desktop && (
-        <>
-          <DiaADia product={p} galeria={galeria} />
-          <FichaTecnica product={p} />
-        </>
-      )}
       <CompranJuntos product={p} seleccion={seleccion} />
       <Resenas product={p} />
       {!desktop && <Preguntas product={p} />}

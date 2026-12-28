@@ -6,9 +6,12 @@ import { compra, envioNeutro, pagos, politicas } from '../../data/ficha/compra'
 import { resenas } from '../../data/ficha/resenas'
 import { useCart } from '../../cart'
 import { irA } from '../../scroll'
+import { Claves } from './Claves'
+import { GaleriaMovil } from './GaleriaMovil'
+import { BAJO_LA_FOTO } from './medidas'
 import type { Seleccion } from './useSeleccion'
 import type { Galeria } from './useGaleria'
-import { DESKTOP, TABLET, useMedia } from '../../useMedia'
+import { DESKTOP, useMedia } from '../../useMedia'
 
 const rating = (n: number) => n.toLocaleString('es-CO', { maximumFractionDigits: 1 })
 const line = <div role="separator" className="h-px w-full shrink-0 bg-white/[.14]" />
@@ -23,10 +26,10 @@ function Etiqueta({ nombre, valor }: { nombre: string; valor?: string }) {
 }
 
 /**
- * Sección 01 · Hero de producto y compra abierta (Figma 3307:280): breadcrumb y vendedor, riel de miniaturas, foto
- * principal, columna de compra y «Sobre…». La foto cambia con las miniaturas; el chip de kit cambia el precio.
- * En escritorio la galería queda fija a la izquierda y la columna derecha pasa con el scroll; `children` son las
- * secciones que siguen en esa columna.
+ * Sección 01 · Hero de producto y compra abierta (Figma 3307:280): breadcrumb y vendedor, galería, columna de compra con lo
+ * principal del producto y «Sobre…». La foto cambia con las miniaturas (o deslizando); el chip de kit cambia el precio.
+ * La galería queda fija: a la izquierda en escritorio y arriba en móvil y tablet, mientras pasa la información.
+ * `children` son las secciones que siguen en la columna de información.
  */
 export function CompraHero({ product: p, seleccion: sel, galeria: g, children }: { product: Product; seleccion: Seleccion; galeria: Galeria; children?: ReactNode }) {
   const { add, setOpen, favorites, toggleFav, notify } = useCart()
@@ -39,7 +42,6 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
   const discount = oldPrice && oldPrice > price ? Math.round((1 - price / oldPrice) * 100) : 0
   const fav = favorites.has(p.id)
   const maxQty = d?.stock ?? 99
-  const tablet = useMedia(TABLET)
   const desktop = useMedia(DESKTOP)
 
   // Si la ficha tiene la sección de reseñas, el conteo es el de esa sección y lleva a ella.
@@ -50,16 +52,15 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
   const avisoFotos = colorDeFotos && colorSel && colorSel.id !== colorDeFotos.id
   const envio = d?.envio ?? envioNeutro
 
-  // En móvil las miniaturas van debajo de la foto.
   const riel = fotos.length > 1 && (
-    <ul className="flex shrink-0 gap-2 overflow-x-auto [scrollbar-width:none] tablet:w-[68px] tablet:flex-col tablet:gap-3 tablet:overflow-visible" aria-label="Fotos del producto">
+    <ul className="flex w-[68px] shrink-0 flex-col gap-3 overflow-y-auto [scrollbar-width:none]" aria-label="Fotos del producto">
       {fotos.map((f, i) => (
         <li key={f.thumb}>
           <button
             onClick={() => verFoto(i)}
             aria-label={`Ver foto ${i + 1} de ${fotos.length}`}
             aria-current={i === activa}
-            className={`block size-14 cursor-pointer tablet:size-[68px] overflow-hidden rounded-xl -outline-offset-2 tablet:outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent ${
+            className={`block size-[68px] cursor-pointer overflow-hidden rounded-xl -outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent ${
               i === activa ? 'border-2 border-white' : 'border border-[#ffffff29]'
             }`}
           >
@@ -70,16 +71,23 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
     </ul>
   )
   const sobre = d?.sobre && (
-  <div className="flex flex-col items-start gap-2 desktop:border-t desktop:border-white/[.14] desktop:pt-10">
-    <h2 className="text-[16px] font-semibold leading-5 text-white">{d.sobre.titulo}</h2>
-    <p className="text-[14px] leading-[21px] text-[#adb8c7]">{d.sobre.texto}</p>
-    {/* En escritorio esa sección sigue justo debajo. */}
-    {!desktop && <Button variant="tertiary" size="xs" onClick={() => irA('dia-a-dia')}>Ver cómo es en el día a día</Button>}
-  </div>
-          )
+    <div className="flex flex-col items-start gap-2 border-t border-white/[.14] pt-10">
+      <h2 className="text-[16px] font-semibold leading-5 text-white">{d.sobre.titulo}</h2>
+      <p className="max-w-[70ch] text-[14px] leading-[21px] text-[#adb8c7]">{d.sobre.texto}</p>
+    </div>
+  )
+  const favorito = (
+    <ButtonCorner
+      variant="favorite"
+      contrast="on-canva"
+      pressed={fav}
+      aria-label={fav ? `Quitar ${p.name} de favoritos` : `Guardar ${p.name} en favoritos`}
+      onClick={() => toggleFav(p.id)}
+    />
+  )
 
   return (
-    <section aria-label="Producto y compra" className="mx-auto max-w-[1440px] px-canva pb-10 pt-4 desktop:pb-24 desktop:pt-6">
+    <section aria-label="Producto y compra" className="px-canva pt-4 desktop:pb-24 desktop:pt-6">
       <div className="flex flex-col items-start gap-2 tablet:h-[26px] tablet:flex-row tablet:items-center tablet:justify-between">
         <Breadcrumb>
           <BreadcrumbItem href="#">Inicio</BreadcrumbItem>
@@ -91,34 +99,32 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
         </span>
       </div>
 
-      <div className="mt-4 grid gap-6 tablet:mt-6 desktop:grid-cols-[756fr_532fr] desktop:gap-10">
-        <div className="min-w-0">
-          {/* 120 = encabezado compacto (96) + 24. El alto deja libre abajo el espacio del dock. */}
-          <div className="flex flex-col gap-3 tablet:flex-row tablet:gap-4 desktop:sticky desktop:top-[120px] desktop:h-[calc(100dvh-224px)] desktop:max-h-[760px] desktop:min-h-[420px]">
-  {tablet && riel}
-  <Card
-    variant="photo"
-    contrast="on-canva"
-    interactive
-    src={fotos[activa].foto}
-    alt={activa ? (fotos[activa].alt ?? p.name) : p.name}
-    veil={false}
-    className="!h-[344px] !w-full min-w-0 tablet:!h-[540px] tablet:flex-1 desktop:!h-full"
-    action={
-      <ButtonCorner
-        variant="favorite"
-        contrast="on-canva"
-        pressed={fav}
-        aria-label={fav ? `Quitar ${p.name} de favoritos` : `Guardar ${p.name} en favoritos`}
-        onClick={() => toggleFav(p.id)}
-      />
-    }
-  />
-  {!tablet && riel}
+      {/* En móvil es flex y no grid: así la foto queda fija a lo largo de toda la información. */}
+      <div className="mt-4 flex flex-col tablet:mt-6 desktop:grid desktop:grid-cols-[minmax(0,1fr)_clamp(420px,34vw,560px)] desktop:gap-10">
+        {desktop ? (
+          <div className="min-w-0">
+            {/* 120 = encabezado compacto (96) + 24. El alto deja libre abajo el espacio del dock. */}
+            <div className="sticky top-[120px] flex h-[calc(100dvh-224px)] min-h-[420px] gap-4">
+              {riel}
+              <Card
+                variant="photo"
+                contrast="on-canva"
+                interactive
+                src={fotos[activa].foto}
+                alt={fotos[activa].alt ?? p.name}
+                veil={false}
+                className="!h-full !w-full min-w-0 flex-1"
+                action={favorito}
+              />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="z-20 -mx-canva h-[clamp(200px,28dvh,360px)] bg-canvas shadow-[0_12px_24px_#00000066] tablet:h-[38dvh] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:top-[124px] [@media(min-height:600px)]:tablet:top-20">
+            <GaleriaMovil galeria={g} nombre={p.name}>{favorito}</GaleriaMovil>
+          </div>
+        )}
 
-        <div className="flex min-w-0 flex-col gap-6 desktop:gap-10">
+        <div className={`flex min-w-0 flex-col ${desktop ? 'gap-10' : '-mx-canva gap-6 bg-card px-canva pb-10 pt-5'}`}>
         <div className="flex min-w-0 flex-col gap-[14px]">
           <div className="flex flex-wrap items-center gap-2.5">
   <StarRating readOnly size="sm" value={Math.round(p.rating)} label={`${rating(p.rating)} de 5 estrellas`} />
@@ -148,7 +154,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
 
           {(d?.kits || d?.colores) && line}
           {d?.kits && (
-  <div id="ficha-variante" className="flex flex-col gap-2">
+  <div id="ficha-variante" className={`flex flex-col gap-2 ${BAJO_LA_FOTO}`}>
     <Etiqueta nombre={d.kitLabel ?? 'Kit'} valor={kitSel?.label} />
     <ChipGroup aria-label={d.kitLabel ?? 'Kit'} selectionMode="single" value={kitSel ? [kitSel.id] : []} onValueChange={(v) => v[0] && sel.setKit(v[0])}>
       {d.kits.map((k) => (
@@ -156,7 +162,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
       ))}
     </ChipGroup>
     {d.kitLabel === 'Talla' && (
-      <p role={sel.error ? 'alert' : undefined} className={`text-[12px] leading-5 ${sel.error ? 'font-medium text-ds-text-semantic-error-secondary' : 'text-[#a3adbd]'}`}>
+      <p role="alert" className={`text-[12px] leading-5 ${sel.error ? 'font-medium text-ds-text-semantic-error-secondary' : 'text-[#a3adbd]'}`}>
         {sel.error ? 'Elige tu talla para continuar.' : 'La horma es normal: pide tu talla de siempre.'}
       </p>
     )}
@@ -175,7 +181,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
           )}
           {d?.stock != null && <p className="text-[12px] font-medium leading-5 text-[#73d9a6]">Stock inmediato · {d.stock} unidades disponibles</p>}
 
-          <div className="flex flex-col gap-2.5 tablet:flex-row">
+          <div id="ficha-botones" className="flex flex-col gap-2.5 tablet:flex-row">
   <Button
     className="min-w-0 tablet:flex-1"
     onClick={() => {
@@ -186,9 +192,10 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
   >
     Comprar ahora
   </Button>
-  <Button id="ficha-agregar" variant="secondary" className="min-w-0 tablet:flex-1" onClick={() => sel.validar() && add(sel.producto, sel.qty)}>Agregar al carrito</Button>
+  <Button variant="secondary" className="min-w-0 tablet:flex-1" onClick={() => sel.validar() && add(sel.producto, sel.qty)}>Agregar al carrito</Button>
           </div>
 
+          <Claves product={p} />
           {line}
           <div className="flex items-center justify-between gap-4">
   <div className="flex min-w-0 flex-col gap-0.5">

@@ -43,7 +43,7 @@ function ResenasInterno({ product }: { product: Product }) {
   ]
 
   return (
-    <section ref={ref} id="resenas" className="reveal scroll-mt-24 mx-auto max-w-[1440px] px-canva pb-[18px] pt-8 desktop:pt-10" aria-labelledby="ficha-resenas-titulo">
+    <section ref={ref} id="resenas" className="reveal scroll-mt-24 px-canva pb-[18px] pt-8 desktop:pt-10" aria-labelledby="ficha-resenas-titulo">
       <TituloFicha id="ficha-resenas-titulo">{datos.titulo}</TituloFicha>
 
       <div className="mt-5 flex flex-col items-start gap-5 tablet:mt-7 desktop:min-h-[72px] desktop:flex-row desktop:items-center desktop:justify-between">

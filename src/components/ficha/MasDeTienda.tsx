@@ -17,7 +17,7 @@ export function MasDeTienda({ product }: { product: Product }) {
   const visitar = () => notify(`La página de ${tienda.name} estará disponible pronto`)
 
   return (
-    <section ref={ref} className="reveal mx-auto flex max-w-[1440px] flex-col gap-5 px-canva py-8 tablet:gap-7 desktop:py-10">
+    <section ref={ref} className="reveal flex flex-col gap-5 px-canva py-8 tablet:gap-7 desktop:py-10">
       <TituloFicha>Más de {tienda.name}</TituloFicha>
       <div className="flex flex-col gap-4 tablet:flex-row tablet:flex-wrap wide:flex-nowrap">
         <Card variant="photo" contrast="on-canva" interactive src={foto} className="!h-[360px] !w-full shrink-0 wide:!h-[404px] wide:!w-auto wide:flex-[0_0_calc(100%*428/1328)]">
