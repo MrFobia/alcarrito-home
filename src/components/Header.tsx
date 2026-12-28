@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Avatar, Badge, DropdownMenuItem, DropdownMenuNavList, Icon, IconMenu, NotificationBell, type IconName } from 'antonia-bookcase'
 import logo from '../assets/img/logo-alcarrito.svg'
 import { universes } from '../data/catalog'
@@ -133,10 +134,13 @@ export function Header({ route }: { route: Route }) {
   const { count, open: enCarrito, setOpen, bump } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menu, setMenu] = useState(false)
+  const [buscando, setBuscando] = useState(false)
   const boton = useRef<HTMLButtonElement>(null)
   const tablet = useMedia(TABLET)
   const desktop = useMedia(DESKTOP)
   const abierto = menu && !desktop
+  // En celular el buscador abierto ocupa toda la pantalla.
+  const pantalla = buscando && !tablet
   const { hueco, caja, fondo, nav } = useBuscadorHero(home, `${tablet}-${desktop}`)
 
   useEffect(() => {
@@ -165,6 +169,20 @@ export function Header({ route }: { route: Route }) {
       window.removeEventListener('keydown', esc)
     }
   }, [abierto])
+
+  useEffect(() => {
+    if (!pantalla) return
+    const html = document.documentElement
+    html.style.overflow = 'hidden'
+    return () => { html.style.overflow = '' }
+  }, [pantalla])
+
+  // Atrás del navegador con el buscador abierto: se cierra al cambiar de página.
+  useEffect(() => {
+    const on = () => setBuscando(false)
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
 
   const enlacesNav = (
     <div className="flex items-center gap-4 wide:gap-6">
@@ -198,14 +216,17 @@ export function Header({ route }: { route: Route }) {
         </nav>
       )}
       {/* Con el menú abierto, el buscador del home no queda encima del menú. */}
-      <div ref={caja} className={`mx-auto w-full tablet:max-w-[720px] ${home && abierto ? 'invisible' : ''}`}>
-        <Buscador texto={route.page === 'buscar' ? route.q : undefined} categoria={route.page === 'buscar' ? route.cat : undefined} />
+      <div ref={caja} className={pantalla ? 'buscador-pantalla' : `mx-auto w-full tablet:max-w-[720px] ${home && abierto ? 'invisible' : ''}`}>
+        <Buscador texto={route.page === 'buscar' ? route.q : undefined} categoria={route.page === 'buscar' ? route.cat : undefined} abierto={buscando} onAbierto={setBuscando} />
       </div>
     </div>
   )
 
   return (
-    <header className={`sticky top-0 transition-colors duration-300 ${abierto ? 'z-50 bg-canvas' : scrolled ? 'z-40 bg-black/80 backdrop-blur-xl' : home ? 'z-40 bg-transparent' : 'z-40 bg-black'}`}>
+    <>
+    {/* Fuera del encabezado: su desenfoque limitaría el fondo a la barra. Queda sobre el dock y bajo el encabezado. */}
+    {buscando && tablet && createPortal(<div aria-hidden="true" className="fondo-busqueda" />, document.body)}
+    <header className={`sticky top-0 transition-colors duration-300 ${pantalla ? 'z-[60] bg-canvas' : buscando ? `z-[60] ${home && !scrolled ? 'bg-transparent' : 'bg-black'}` : abierto ? 'z-50 bg-canvas' : scrolled ? 'z-40 bg-black/80 backdrop-blur-xl' : home ? 'z-40 bg-transparent' : 'z-40 bg-black'}`}>
       <div className={`mx-auto flex h-16 ${ancho} items-center gap-3 px-canva tablet:h-20 tablet:gap-4 desktop:h-24`}>
         {!desktop && (
           <button
@@ -252,5 +273,6 @@ export function Header({ route }: { route: Route }) {
         </nav>
       )}
     </header>
+    </>
   )
 }

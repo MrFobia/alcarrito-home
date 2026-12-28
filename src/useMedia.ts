@@ -5,8 +5,6 @@ export const TABLET = '(width >= 48rem)'
 export const DESKTOP = '(width >= 64rem)'
 /** Desde 1280 px las cards usan las filas de Figma; misma medida que la variante `wide:`. */
 export const WIDE = '(width >= 80rem)'
-/** El lienzo de Figma: la escena con puntos en px fijos (1328 de ancho) solo cabe desde aquí. */
-export const LIENZO = '(width >= 90rem)'
 
 /**
  * Para lo que cambia de estructura entre tamaños. CAOS pide no reordenar con CSS (`order`): si el orden de lectura

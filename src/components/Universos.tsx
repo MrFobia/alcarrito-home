@@ -174,7 +174,7 @@ export function Universos() {
   // Sin `reveal`: su transform rompe el sticky y ocultaría lo que debe asomarse bajo el hero.
   return (
     <section id="universos" className="mx-auto flex max-w-[1440px] scroll-mt-32 flex-col gap-4 px-canva pb-8 pt-6 tablet:gap-6 desktop:scroll-mt-24 desktop:pb-14">
-      {/* Mismo diseño que SectionHeader, con un destino real en el enlace. */}
+      {/* Título a la izquierda y enlace a la derecha. */}
       <div className="flex flex-col items-start gap-1 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-6">
         <h2 className="text-[24px] font-medium leading-[32px] tracking-[-0.3px] tablet:text-[32px] tablet:leading-[36px] tablet:tracking-[-0.5px] desktop:text-[36px] desktop:leading-[44px]">Explora por categoría</h2>
         <div className="flex shrink-0 items-center tablet:h-12">

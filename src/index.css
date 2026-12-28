@@ -91,6 +91,186 @@ body {
 }
 .buscador input[type="search"]::placeholder { color: var(--color-ds-text-field-label-secondary); }
 
+/*
+ * Buscador abierto (Figma AlCarrito 2248:185936). El label sube a 12 px y el texto baja a la segunda línea. El `/ ""` evita
+ * que el lector de pantalla repita el label, que el campo ya tiene.
+ */
+.buscador .barra { display: flex; align-items: center; gap: 8px; }
+.buscador [data-figma-part="Field"] { position: relative; }
+.buscador [data-figma-part="Field"]::after {
+  content: var(--etiqueta);
+  content: var(--etiqueta) / "";
+  position: absolute;
+  top: 1px;
+  left: 24px;
+  right: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-ds-text-field-label-secondary);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .15s, transform .2s cubic-bezier(.2, 0, 0, 1);
+}
+.buscador input[type="search"] { transition: padding-top .2s cubic-bezier(.2, 0, 0, 1); }
+.buscador[data-abierto] [data-figma-part="Field"]::after { opacity: 1; transform: none; }
+.buscador[data-abierto] input[type="search"] { padding-top: 16px; }
+
+.panel-busqueda {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 8px);
+  max-height: var(--libre);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+  padding: 24px;
+  border: 1px solid var(--color-ds-border-general-gray-fourth);
+  border-radius: 16px;
+  background: var(--color-ds-background-container-surface);
+  animation: panel-busqueda .2s cubic-bezier(.2, 0, 0, 1);
+}
+@keyframes panel-busqueda { from { opacity: 0; transform: translateY(-8px); } }
+.panel-busqueda .columna { display: flex; min-width: 0; flex-direction: column; }
+.panel-busqueda .grupo { display: flex; flex-direction: column; gap: 8px; }
+.panel-busqueda .grupo + .grupo { margin-top: 16px; padding-top: 16px; border-top: .5px solid var(--color-ds-border-general-gray-fourth); }
+.panel-busqueda .grupo-reciente + .grupo { margin-top: 24px; padding-top: 24px; }
+.panel-busqueda p + .grupo { margin-top: 24px; }
+.panel-busqueda .lista { display: flex; width: 100%; min-width: 0; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.panel-busqueda .opcion {
+  position: relative;
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--color-ds-text-neutral-heading);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+/* El área de toque cubre también el espacio entre filas. */
+.panel-busqueda :is(.opcion, .opcion-chip, .quitar)::before { content: ""; position: absolute; inset: -4px 0; }
+.panel-busqueda :is(.opcion, .opcion-chip):is(:hover, [data-activa]), .panel-busqueda .quitar:hover { background: var(--color-ds-background-field-hover); }
+.panel-busqueda [data-activa] { outline: 1px solid var(--color-ds-border-field-active); outline-offset: -1px; }
+.panel-busqueda .quitar { position: relative; display: grid; width: 40px; height: 34px; place-items: center; border-radius: 48px; color: var(--color-ds-text-neutral-heading); cursor: pointer; transition: background-color .15s; }
+.panel-busqueda .quitar:focus-visible, .buscador .volver:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.panel-busqueda .grupo-popular { gap: 12px; }
+.panel-busqueda .grupo-popular .lista { flex-flow: row wrap; }
+.panel-busqueda .opcion-chip {
+  position: relative;
+  padding: 7.5px 12px;
+  border: .5px solid var(--color-ds-border-general-gray-fourth);
+  border-radius: 48px;
+  color: var(--color-ds-text-neutral-heading);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 16px;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.panel-busqueda .grupo-producto { gap: 8px; }
+.panel-busqueda .grupo-producto .lista { gap: 0; }
+/* 8 px de relleno para el fondo activo, compensados para que la foto quede alineada con el título. */
+.panel-busqueda .opcion-producto { gap: 16px; margin-inline: -8px; border-radius: 16px; }
+.panel-busqueda .foto { width: 56px; height: 56px; flex: none; border-radius: 12px; object-fit: cover; }
+.panel-busqueda .nombre { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--color-ds-text-neutral-body); font-size: 14px; line-height: 20px; }
+.panel-busqueda .columna-productos { gap: 8px; margin-top: 16px; padding-top: 16px; border-top: .5px solid var(--color-ds-border-general-gray-fourth); }
+@container (width >= 560px) {
+  .panel-busqueda .columnas:not(.sola) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; }
+  .panel-busqueda .columna-productos { margin-top: 0; padding-top: 0; padding-left: 24px; border-top: 0; border-left: 1px solid var(--color-ds-border-general-gray-fourth); }
+  .panel-busqueda .foto { width: 72px; height: 72px; }
+  .panel-busqueda .nombre { font-size: 16px; line-height: 22px; }
+}
+
+/* Celular: pantalla completa. Los `!important` ganan a la posición que useBuscadorHero escribe en `style`. */
+.buscador-pantalla {
+  position: fixed !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: 100dvh;
+  transform: none !important;
+  --alto: 48px !important;
+  z-index: 60;
+  background: var(--color-ds-background-container-surface);
+}
+.buscador-pantalla .buscador { display: flex; height: 100%; flex-direction: column; }
+.buscador-pantalla .barra { flex: none; padding: max(12px, env(safe-area-inset-top)) 16px 12px 8px; }
+.buscador-pantalla .volver { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 48px; color: var(--color-ds-text-neutral-heading); cursor: pointer; }
+.buscador-pantalla .panel-busqueda { position: static; min-height: 0; max-height: none; flex: 1; padding: 8px 16px max(24px, env(safe-area-inset-bottom)); border: 0; border-radius: 0; }
+
+.fondo-busqueda {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: var(--color-ds-background-effect-backdrop);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: fondo-busqueda .2s ease-out;
+}
+@keyframes fondo-busqueda { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .panel-busqueda, .fondo-busqueda { animation: none; }
+  .buscador [data-figma-part="Field"]::after, .buscador input[type="search"] { transition: none; }
+}
+
+/*
+ * Tiendas (Tiendas.tsx). Fija: la sección es alta, el marco queda quieto y la fila avanza con el scroll. Si no, la fila se
+ * desliza a mano y se detiene en cada tarjeta.
+ */
+.tiendas { padding-block: 40px; }
+.tiendas-marco { display: flex; flex-direction: column; gap: 24px; }
+.tiendas-ventana { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ds-responsive-space-canva-lateral); scrollbar-width: none; }
+.tiendas-fila { display: flex; width: max-content; min-width: 100%; justify-content: center; gap: 16px; margin: 0; padding: 4px var(--ds-responsive-space-canva-lateral); list-style: none; }
+.tienda { display: flex; width: min(82vw, 340px); flex: none; flex-direction: column; gap: 16px; scroll-snap-align: start; }
+.tienda-foto { position: relative; height: 420px; overflow: hidden; border-radius: 24px; background: var(--color-card); }
+.tienda-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity .5s ease, scale .9s cubic-bezier(.2, 0, 0, 1); }
+.tienda-foto > img[data-activo] { opacity: 1; scale: 1; }
+/* Con mouse no hay gesto para deslizar: se muestra la barra, sin imán para que la rueda y la barra se muevan libres. */
+@media (pointer: fine) {
+  .tiendas-ventana { padding-bottom: 16px; scroll-snap-type: none; scrollbar-width: thin; scrollbar-color: #ffffff66 transparent; }
+}
+.tiendas-fija { padding-block: 0; }
+.tiendas-fija .tiendas-marco { position: sticky; top: 0; height: 100svh; justify-content: center; gap: clamp(20px, 4svh, 40px); padding: 96px 0 24px; overflow: clip; }
+.tiendas-fija .tiendas-ventana { overflow: visible; padding-bottom: 0; }
+.tiendas-fija .tiendas-fila { gap: 20px; will-change: transform; }
+.tiendas-fija .tienda { width: clamp(380px, 32vw, 600px); }
+.tiendas-fija .tienda-foto { height: clamp(260px, 100svh - 372px, 560px); }
+
+.tienda-pila { position: absolute; inset: auto 16px 16px; height: 72px; }
+.tienda-producto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #ffffff3d;
+  border-radius: 18px;
+  background: #14171c;
+  color: var(--color-ink);
+  transform-origin: 50% 0;
+  transition: transform .45s cubic-bezier(.2, 0, 0, 1), opacity .3s ease, background-color .2s;
+}
+.tienda-producto:hover { background: #303134; }
+.tienda-producto:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.tienda-producto[data-lugar="activo"] { z-index: 2; }
+.tienda-producto[data-lugar="siguiente"] { z-index: 1; opacity: .8; transform: translateY(-12px) scale(.92); }
+/* De las que no están al frente solo asoma el borde: su contenido se cortaría. */
+.tienda-producto > * { transition: opacity .25s ease; }
+.tienda-producto:is([data-lugar="siguiente"], [data-lugar="espera"]) > * { opacity: 0; }
+.tienda-producto[data-lugar="espera"] { opacity: 0; transform: translateY(-20px) scale(.86); }
+.tienda-producto[data-lugar="visto"] { z-index: 3; opacity: 0; transform: translateY(40px); }
+@media (prefers-reduced-motion: reduce) {
+  .tienda-foto > img, .tienda-producto, .tienda-producto > * { transition: none; }
+}
+
 /* Info Glass de las cards de producto (Figma 3137:2606 y 3137:2684). */
 .glass {
   backdrop-filter: blur(12px);
@@ -138,6 +318,61 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .pc-more, .pc-more > div, .pc-rating, .pcard-lg .pc-panel, .pcard-sm .pc-panel { transition: none; }
+}
+
+/*
+ * Punto de producto sobre una foto (PuntoProducto.tsx): 40 px cerrado y 297×100 abierto. Crece desde el centro del punto;
+ * abre en 0,32 s con el contenido escalonado y cierra más rápido.
+ */
+.punto {
+  position: absolute;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  transform: translate(-20px, -20px);
+  border: 2px solid var(--color-ds-primitives-color-primary-b01);
+  border-radius: 24px;
+  background: #1b1c1e33;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  outline: none;
+  transition-property: width, height, transform, background-color, border-color, scale;
+  transition-duration: .2s;
+  transition-timing-function: cubic-bezier(.2, 0, 0, 1);
+}
+.punto[data-abierto] {
+  z-index: 2;
+  width: var(--w);
+  height: var(--h);
+  transform: translate(var(--dx), var(--dy));
+  border-color: transparent;
+  background: #303134;
+  background-clip: border-box;
+  transition-duration: .32s;
+}
+.punto:active { scale: .97; }
+.punto:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+/* Con 40 px de punto, el área que se toca llega a 48. */
+.punto::before { content: ""; position: absolute; inset: -6px; border-radius: inherit; }
+/* Onda que invita a explorar: tres veces al entrar en pantalla, un punto tras otro. */
+.punto::after { content: ""; position: absolute; inset: -2px; border: 2px solid #fff; border-radius: inherit; opacity: 0; pointer-events: none; }
+.is-in .punto:not([data-abierto])::after { animation: punto-onda 1.8s calc(.7s + var(--orden) * .25s) ease-out 3; }
+@keyframes punto-onda { 0% { opacity: .7; scale: 1; } 70%, 100% { opacity: 0; scale: 1.9; } }
+.punto-centro { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: var(--color-ds-primitives-color-primary-b01); transition: scale .2s, opacity .2s; }
+.punto[data-abierto] .punto-centro { scale: 0; opacity: 0; }
+.punto-tarjeta { position: absolute; inset: -2px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; overflow: hidden; border-radius: inherit; opacity: 0; transition: opacity .1s; }
+.punto[data-abierto] .punto-tarjeta { opacity: 1; transition: opacity .2s .1s; }
+.punto-linea { white-space: nowrap; }
+.punto-linea, .punto-flecha { transition: transform .1s, opacity .1s; }
+.punto:not([data-abierto]) :is(.punto-linea, .punto-flecha) { opacity: 0; transform: translateY(8px); }
+.punto:not([data-abierto]) .punto-flecha { transform: translateX(-8px); }
+.punto[data-abierto] :is(.punto-linea, .punto-flecha) { transition: transform .28s .1s cubic-bezier(.2, 0, 0, 1), opacity .2s .1s; }
+.punto[data-abierto] .punto-linea + .punto-linea { transition-delay: .15s; }
+.punto[data-abierto] .punto-flecha { transition-delay: .2s; }
+@media (prefers-reduced-motion: reduce) {
+  .punto, .punto * { transition: none !important; }
+  .is-in .punto:not([data-abierto])::after { animation: none; }
+  .punto:active { scale: 1; }
 }
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }

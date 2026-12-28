@@ -11,10 +11,6 @@ import uniSetup from '../assets/img/uni-setup.jpg'
 import uniCafe from '../assets/img/uni-cafe.jpg'
 import uniUrbano from '../assets/img/uni-urbano.jpg'
 import uniViaje from '../assets/img/uni-viaje.jpg'
-import mensajero from '../assets/img/store-mensajero.png'
-import huila from '../assets/img/store-huila.png'
-import kanas from '../assets/img/store-kanas.png'
-import sonido from '../assets/img/store-sonido.png'
 import lampara from '../assets/escena/lampara.jpg'
 import parlanteAtelier from '../assets/escena/parlante-atelier.jpg'
 import dialTermo from '../assets/escena/dial-termo.jpg'
@@ -65,13 +61,6 @@ export const universes = [
   { name: 'Ritual Café', count: 48, image: uniCafe, category: 'Café' as Category },
   { name: 'Estilo Urbano', count: 110, image: uniUrbano, category: 'Urbano' as Category },
   { name: 'Objetos & Viaje', count: 75, image: uniViaje, category: 'Viaje' as Category },
-]
-
-export const stores = [
-  { name: 'El Mensajero de Papel', sub: 'Libros y regalos · Bogotá', avatar: mensajero },
-  { name: 'Altos del Huila', sub: 'Café de origen · Pitalito', avatar: huila },
-  { name: 'Kanas Wayuu', sub: 'Artesanías · Riohacha', avatar: kanas },
-  { name: 'Sonido Andino', sub: 'Tecnología · Medellín', avatar: sonido },
 ]
 
 export const formatCOP = (n: number) => '$ ' + n.toLocaleString('es-CO').replace(/,/g, '.')

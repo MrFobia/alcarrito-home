@@ -3,13 +3,13 @@ import { tiendaDe } from './ficha/productos'
 
 /** Palabras con las que la gente busca cada producto y que no están en su nombre. */
 const alias: Record<string, string> = {
-  studio: 'audífonos auriculares diadema bluetooth',
+  studio: 'audífonos auriculares diadema bluetooth inalámbricos cancelación ruido',
   parlante: 'bocina altavoz bluetooth',
   parlanteAtelier: 'bocina altavoz bluetooth',
   libreta: 'cuaderno agenda papelería',
   termo: 'botella vaso',
   tenis: 'zapatos zapatillas calzado',
-  lampara: 'luz iluminación hogar',
+  lampara: 'luz iluminación hogar escritorio',
   difusor: 'aroma ambientador hogar',
   sd64: 'memoria cámara',
   sdUhs: 'memoria cámara',
@@ -19,6 +19,14 @@ const alias: Record<string, string> = {
 }
 
 export const POPULARES = ['Audífonos', 'Cámaras', 'Termos', 'Lámparas', 'Relojes']
+
+/** Frases que completan lo que se escribe. Las que no tienen resultados no se muestran. */
+const FRASES = [
+  'audífonos', 'audífonos inalámbricos', 'audífonos bluetooth', 'audífonos con cancelación de ruido', 'audífonos de diadema',
+  'parlante bluetooth', 'altavoz bluetooth', 'cámara instantánea', 'cámara mirrorless', 'cámara para video', 'bolso para cámara',
+  'baterías para cámara', 'tarjeta de memoria', 'kit para creadores', 'lámpara de nogal', 'luz para el escritorio', 'difusor de aromas',
+  'libreta de papel', 'cuaderno', 'termo de acero inoxidable', 'botella', 'tenis de cuero', 'zapatos de cuero', 'reloj con cristal zafiro',
+]
 
 /** Categorías que hoy tienen productos: filtrar por una vacía sería un callejón sin salida. */
 export const categorias = universes.filter((u) => searchable.some((p) => p.category === u.category))
@@ -57,6 +65,23 @@ export function buscar(texto: string, categoria?: Category): Product[] {
   const lista = exactos.length ? exactos : base.filter((x) => qs.every((q) => parecido(x.todo, q)))
   const enNombre = (x: (typeof base)[number]) => (qs.every((q) => cumple(x.nombre, q)) ? 0 : 1)
   return [...lista].sort((a, b) => enNombre(a) - enNombre(b)).map((x) => x.p)
+}
+
+const letras = (t: string) => [...t.normalize('NFC')].map((c) => simple(c)[0] ?? c).join('')
+
+/** Divide la frase en lo que va antes de lo escrito, lo escrito y lo que sigue. */
+export function partir(texto: string, q: string): [string, string, string] {
+  const b = letras(q.trim())
+  const i = b ? ` ${letras(texto)}`.indexOf(` ${b}`) : -1
+  return i < 0 ? [texto, '', ''] : [texto.slice(0, i), texto.slice(i, i + b.length), texto.slice(i + b.length)]
+}
+
+/** Hasta cinco frases con resultados en las que una palabra empieza por lo escrito; primero las que empiezan así. */
+export function completar(q: string, categoria?: Category): string[] {
+  const b = letras(q.trim())
+  return FRASES.filter((f) => f !== q.trim().toLowerCase() && partir(f, q)[1] && buscar(f, categoria).length)
+    .sort((x, y) => Number(letras(y).startsWith(b)) - Number(letras(x).startsWith(b)))
+    .slice(0, 5)
 }
 
 /** Categorías cuyo nombre empieza por lo escrito. */

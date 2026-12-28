@@ -51,3 +51,11 @@ export const temporada = {
   /** Productos que acompañan el banner (ids de `allProducts`). */
   productos: ['reloj', 'difusor', 'termo'],
 }
+
+/** Tiendas del home y los tres productos con los que se presenta cada una. `tienda` es su clave en data/ficha/productos.ts. */
+export const tiendasHome: { tienda: string; productos: string[] }[] = [
+  { tienda: 'tecnoFoto', productos: ['mirrorless', 'kitCreador', 'bolsoDV'] },
+  { tienda: 'homieStudio', productos: ['lampara', 'dialTermo', 'difusor'] },
+  { tienda: 'sonidoAndino', productos: ['camara', 'studio', 'parlante'] },
+  { tienda: 'casaNomada', productos: ['libreta', 'tenis', 'termo'] },
+]
