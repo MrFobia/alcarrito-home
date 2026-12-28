@@ -35,8 +35,8 @@ export const productosFicha: Record<string, Product> = {
   },
 }
 
-/** Nombre corto para el dock, las reseñas y los combos (Figma: «Cámara DV HD»). */
-export const shortName: Record<string, string> = { camaraDV: 'Cámara DV HD' }
+/** Nombre corto para el dock, las reseñas y los combos y las cards pequeñas (Figma: «Cámara DV HD»). */
+export const shortName: Record<string, string> = { camaraDV: 'Cámara DV HD', kitCreador: 'Kit Creador DV HD' }
 
 export type Tienda = { name: string; rating: number; tagline: string; detail: string; oficial: boolean }
 

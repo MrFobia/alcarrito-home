@@ -18,4 +18,5 @@ Abre la dirección que muestra la terminal (normalmente http://localhost:5173).
 - `src/index.css`: tokens CAOS (colores, tipografía Roboto) en `@theme`.
 - `src/data/catalog.ts`: productos, universos y tiendas de ejemplo.
 - `src/cart.tsx`: estado del carrito y favoritos.
-- `src/components/`: Header, Hero, Universos, Feed (masonry y feed con categorías), Destacado, Tiendas, Resenas, Footer, CartDrawer, QuickView, ProductCard.
+- `src/data/home.ts`: contenido editable del home (subcategorías, sugeridos y banner de temporada).
+- `src/components/`: Header, Hero, Universos (categorías), Sugeridos, BannerTemporada, Subcategorias, Escena, Tiendas, Footer, CartDrawer, QuickView, ProductCard. `ficha/` tiene el detalle del producto.

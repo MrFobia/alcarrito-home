@@ -45,12 +45,15 @@ export function Hero() {
   }
 
   const fade = Math.max(0, 1 - y / 520)
+  // Con movimiento reducido el fondo y el texto no se desplazan.
+  const mover = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1
 
   return (
-    <section ref={ref} onMouseMove={onMove} className="relative -mt-16 h-[620px] overflow-hidden tablet:-mt-20 tablet:h-[680px] desktop:-mt-24 desktop:h-[clamp(560px,calc(100svh-230px),760px)]">
+    // El alto deja asomar el título y la imagen de Categorías en la primera pantalla.
+    <section ref={ref} onMouseMove={onMove} className="relative -mt-16 h-[clamp(580px,calc(100svh-180px),620px)] overflow-hidden tablet:-mt-20 tablet:h-[clamp(600px,calc(100svh-200px),680px)] desktop:-mt-24 desktop:h-[clamp(540px,calc(100svh-180px),760px)]">
       {/* Se recorta 2 px antes del borde: con zoom, el video dejaba una línea bajo el degradado. */}
       <div className="absolute inset-x-0 bottom-0.5 top-0 overflow-hidden">
-      <div className="absolute inset-0 will-change-transform" style={{ transform: `translate3d(${m.x * -14}px, ${y * 0.38 + m.y * -10}px, 0) scale(1.08)` }}>
+      <div className="absolute inset-0 will-change-transform" style={{ transform: `translate3d(${m.x * -14 * mover}px, ${(y * 0.38 + m.y * -10) * mover}px, 0) scale(1.08)` }}>
         <img src={hero} alt="" className="size-full object-cover" />
         {vid && (
           <>
@@ -73,12 +76,12 @@ export function Hero() {
       </div>
       <div
         className="pointer-events-none absolute left-1/2 -ml-[380px] h-[440px] w-[760px] rounded-full bg-[#4F6BFF] opacity-[.24] blur-[70px]"
-        style={{ top: 90, transform: `translate3d(${m.x * 40}px, ${m.y * 30 + y * 0.15}px, 0)` }}
+        style={{ top: 90, transform: `translate3d(${m.x * 40 * mover}px, ${(m.y * 30 + y * 0.15) * mover}px, 0)` }}
       />
       <div className="absolute inset-0 -bottom-1 bg-[linear-gradient(180deg,#00000052_0%,#0000008f_52%,#000000fa_100%)] desktop:bg-[radial-gradient(ellipse_44%_52%_at_50%_50%,#0000008c_0%,#00000066_55%,#00000000_100%),linear-gradient(180deg,#000000b3_0%,#00000033_26%,#00000033_60%,#000_97%)]" />
 
       <div className="relative mx-auto h-full max-w-[1440px]">
-      <div className="relative mx-auto flex max-w-[860px] flex-col items-center px-canva pt-[104px] text-center tablet:pt-[150px] desktop:h-full desktop:justify-center desktop:pb-16 desktop:pt-24" style={{ opacity: fade, transform: `translateY(${y * 0.12}px)` }}>
+      <div className="relative mx-auto flex max-w-[860px] flex-col items-center px-canva pt-[104px] text-center tablet:pt-[150px] desktop:h-full desktop:justify-center desktop:pb-16 desktop:pt-24" style={{ opacity: fade, transform: `translateY(${y * 0.12 * mover}px)` }}>
         <h1 className="animate-fade-up text-balance text-[40px] font-medium leading-[44px] tracking-[-0.8px] tablet:text-[48px] tablet:leading-[52px] wide:text-[58px] wide:leading-[64px] wide:tracking-[-1.1px]">
           Todo lo que eleva tu ritmo,
           <br />

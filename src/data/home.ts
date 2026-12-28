@@ -2,7 +2,8 @@
  * Contenido editable del home: subcategorías destacadas, sugeridos de la semana y banner de temporada.
  * Para cambiar de temporada basta con editar `temporada`; el componente no cambia.
  */
-import type { Category } from './catalog'
+import { type Category, type universes } from './catalog'
+import { categorias } from './buscar'
 import { searchHref } from '../router'
 import audifonos from '../assets/ficha/relleno/tecnologia/studio-oscura.jpg'
 import parlantes from '../assets/ficha/relleno/tecnologia/parlante-oscura.jpg'
@@ -32,11 +33,14 @@ export const subcategorias: Subcategoria[] = [
 
 export const subcategoriasDe = (c: Category) => subcategorias.filter((s) => s.categorias.includes(c))
 export const hrefSubcategoria = (s: Subcategoria) => searchHref(s.q)
+/** Una categoría sin productos propios lleva a su primera subcategoría: nunca a una página vacía. */
+export const hrefCategoria = (u: (typeof universes)[number]) =>
+  categorias.includes(u) ? searchHref('', u.category) : hrefSubcategoria(subcategoriasDe(u.category)[0])
 
 /** Ids de `allProducts`, sin repetir, en el orden en que se muestran. */
 export const sugeridos = [
   'studio', 'termo', 'reloj', 'camara', 'lampara', 'tenis', 'parlante', 'difusor',
-  'libreta', 'mirrorless', 'parlanteAtelier', 'dialTermo', 'bolsoCompacto', 'kitCreador', 'kitBaterias', 'camaraDV',
+  'libreta', 'mirrorless', 'parlanteAtelier', 'dialTermo', 'bolsoCompacto', 'kitCreador', 'sd64', 'camaraDV',
 ]
 
 export const temporada = {

@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Avatar, Badge, DropdownMenuItem, DropdownMenuNavList, Icon, IconMenu, NotificationBell, type IconName } from 'antonia-bookcase'
 import logo from '../assets/img/logo-alcarrito.svg'
 import { universes } from '../data/catalog'
-import { categorias } from '../data/buscar'
+import { hrefCategoria } from '../data/home'
 import { useCart } from '../cart'
-import { searchHref, type Route } from '../router'
+import type { Route } from '../router'
 import { Buscador } from './Buscador'
 import { DESKTOP, TABLET, useMedia } from '../useMedia'
 import { useBuscadorHero } from './useBuscadorHero'
@@ -52,9 +52,6 @@ function Profile({ size }: { size: 'sm' | 'md' }) {
     </div>
   )
 }
-
-/** Productos de la categoría; las que aún no tienen llevan a los universos del home. */
-const hrefCategoria = (u: (typeof universes)[number]) => (categorias.includes(u) ? searchHref('', u.category) : '#universos')
 
 function Categories() {
   const [open, setOpen] = useState(false)
@@ -131,6 +128,8 @@ function Menu({ id, onClose }: { id: string; onClose: () => void }) {
  */
 export function Header({ route }: { route: Route }) {
   const home = route.page === 'home'
+  // La ficha usa todo el ancho de la pantalla: el encabezado se alinea con ella.
+  const ancho = route.page === 'producto' ? 'max-w-none' : 'max-w-[1440px]'
   const { count, open: enCarrito, setOpen, bump } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -138,7 +137,7 @@ export function Header({ route }: { route: Route }) {
   const tablet = useMedia(TABLET)
   const desktop = useMedia(DESKTOP)
   const abierto = menu && !desktop
-  const { hueco, caja, fondo, nav } = useBuscadorHero(home, tablet)
+  const { hueco, caja, fondo, nav } = useBuscadorHero(home, `${tablet}-${desktop}`)
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24)
@@ -151,9 +150,9 @@ export function Header({ route }: { route: Route }) {
   useEffect(() => {
     if (!abierto) return
     const html = document.documentElement
-    const main = document.querySelector('main')
+    const detras = document.querySelectorAll('main, footer')
     html.style.overflow = 'hidden'
-    main?.setAttribute('inert', '')
+    detras.forEach((e) => e.setAttribute('inert', ''))
     const esc = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       setMenu(false)
@@ -162,7 +161,7 @@ export function Header({ route }: { route: Route }) {
     window.addEventListener('keydown', esc)
     return () => {
       html.style.overflow = ''
-      main?.removeAttribute('inert')
+      detras.forEach((e) => e.removeAttribute('inert'))
       window.removeEventListener('keydown', esc)
     }
   }, [abierto])
@@ -207,7 +206,7 @@ export function Header({ route }: { route: Route }) {
 
   return (
     <header className={`sticky top-0 transition-colors duration-300 ${abierto ? 'z-50 bg-canvas' : scrolled ? 'z-40 bg-black/80 backdrop-blur-xl' : home ? 'z-40 bg-transparent' : 'z-40 bg-black'}`}>
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-3 px-canva tablet:h-20 tablet:gap-4 desktop:h-24">
+      <div className={`mx-auto flex h-16 ${ancho} items-center gap-3 px-canva tablet:h-20 tablet:gap-4 desktop:h-24`}>
         {!desktop && (
           <button
             ref={boton}
@@ -247,7 +246,7 @@ export function Header({ route }: { route: Route }) {
         </div>
       )}
       {desktop && !home && (
-        <nav aria-label="Navegación principal" className={`mx-auto flex max-w-[1440px] items-center justify-between overflow-visible px-canva transition-all duration-300 ${scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-12 opacity-100'} ${enCarrito ? 'invisible' : ''}`}>
+        <nav inert={scrolled} aria-label="Navegación principal" className={`mx-auto flex ${ancho} items-center justify-between overflow-visible px-canva transition-all duration-300 ${scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-12 opacity-100'} ${enCarrito ? 'invisible' : ''}`}>
           {enlacesNav}
           {accesosNav}
         </nav>

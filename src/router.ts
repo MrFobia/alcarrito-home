@@ -36,6 +36,11 @@ export function goToSearch(q: string, cat?: Category) {
 
 export function useRoute() {
   const [route, setRoute] = useState(() => parse(window.location.hash))
+  // Al abrir o recargar en un ancla del home (#tiendas), la sección aún no existía cuando el navegador la buscó.
+  useEffect(() => {
+    const { hash } = window.location
+    if (/^#[\w-]+$/.test(hash)) requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView())
+  }, [])
   useEffect(() => {
     const on = () => {
       const next = parse(window.location.hash)

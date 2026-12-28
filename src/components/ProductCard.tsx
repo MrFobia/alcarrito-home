@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Button, ButtonCorner, Card, NumberRating } from 'antonia-bookcase'
 import { formatCOP, type Product } from '../data/catalog'
+import { shortName } from '../data/ficha/productos'
 import { useCart } from '../cart'
 import { goToProduct } from '../router'
 import { WIDE, useMedia } from '../useMedia'
@@ -72,7 +73,7 @@ export function ProductCard({ product: p, height, tabletHeight = height, small, 
       >
       {small ? (
         <div className="pc-panel glass-sm absolute flex flex-col rounded-2xl px-3 py-2">
-          <p className="truncate text-[13px] font-medium leading-[18px] text-ink">{p.name}</p>
+          <p className="line-clamp-2 text-[13px] font-medium leading-[18px] text-ink">{shortName[p.id] ?? p.name}</p>
           <div className="flex h-4 items-center justify-between gap-2">
             <p className="text-[12px] font-semibold leading-4 text-ink">{formatCOP(p.price)}</p>
             <span className="pc-rating flex h-4 items-center"><NumberRating value={p.rating} /></span>
@@ -86,7 +87,7 @@ export function ProductCard({ product: p, height, tabletHeight = height, small, 
       ) : (
         <div className="pc-panel glass absolute inset-x-0 bottom-0 flex flex-col rounded-2xl px-4 py-[11px]">
           <div className="flex h-5 items-center justify-between gap-3">
-            <p className="min-w-0 truncate text-[14px] font-medium leading-5 text-white">{p.name}</p>
+            <p className="min-w-0 truncate text-[14px] font-medium leading-5 text-white">{shortName[p.id] ?? p.name}</p>
             <p className="shrink-0 text-[14px] font-semibold leading-5 text-white">{formatCOP(p.price)}</p>
           </div>
           <div className="pc-more">

@@ -52,7 +52,8 @@
   --color-star: #ffc83d;
 }
 
-html { scroll-behavior: smooth; }
+/* El foco con teclado se detiene por encima del dock flotante. */
+html { scroll-behavior: smooth; scroll-padding-bottom: 96px; }
 body {
   margin: 0;
   background: var(--color-canvas);

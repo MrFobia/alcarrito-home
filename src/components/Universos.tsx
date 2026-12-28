@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { Card } from 'antonia-bookcase'
+import { Button, Icon } from 'antonia-bookcase'
 import audioStudioVideo from '../assets/audio-studio.mp4'
 import setupLuzVideo from '../assets/setup-luz.mp4'
 import ritualCafeVideo from '../assets/ritual-cafe.mp4'
 import estiloUrbanoVideo from '../assets/estilo-urbano.mp4'
 import objetosViajeVideo from '../assets/objetos-viaje.mp4'
 import { universes } from '../data/catalog'
-import { goToSearch } from '../router'
-import { SectionHeader } from './ui'
-import { useReveal } from './useReveal'
+import { hrefCategoria, hrefSubcategoria, subcategoriasDe } from '../data/home'
+import { searchHref } from '../router'
+import { DESKTOP, useMedia } from '../useMedia'
+
+type Universo = (typeof universes)[number]
 
 // Sin video con movimiento reducido o ahorro de datos: queda la foto y el archivo no se pide.
 const canPlayVideo = () => {
@@ -25,74 +27,161 @@ const videos: Record<string, string> = {
   'Objetos & Viaje': objetosViajeVideo,
 }
 
-/** Card Universo con video al pasar el mouse o enfocar. Capas: foto (Card) < video < degradado < texto. */
-function VideoUniverse({ u, video, onPick, className }: { u: (typeof universes)[number]; video: string; onPick: () => void; className: string }) {
-  const [enabled] = useState(canPlayVideo)
-  const [hover, setHover] = useState(false)
-  const [focus, setFocus] = useState(false)
-  const ref = useRef<HTMLVideoElement>(null)
-  const active = enabled && (hover || focus)
-
-  useEffect(() => {
-    const v = ref.current
-    if (!v) return
-    if (active) v.play().catch(() => {})
-    else {
-      v.pause()
-      v.currentTime = 0
-    }
-  }, [active])
-
+function Enlaces({ u }: { u: Universo }) {
   return (
-    <button
-      onClick={onPick}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={(e) => setFocus(e.currentTarget.matches(':focus-visible'))}
-      onBlur={() => setFocus(false)}
-      className={`group block h-[220px] w-full cursor-pointer tablet:h-[280px] wide:h-[340px] rounded-[24px] text-left transition-[transform,box-shadow] duration-300 ease-out ${
-        active ? '-translate-y-1 shadow-[0_12px_28px_rgba(0,0,0,0.28)]' : ''
-      } ${className}`}
-    >
-      <Card variant="photo" contrast="on-card" interactive src={u.image} className="!h-full">
-        {enabled && (
-          <span aria-hidden className="pointer-events-none absolute -bottom-oncard -left-oncard -right-oncard -z-[5] block h-[220px] tablet:h-[280px] wide:h-[340px] overflow-hidden rounded-[24px]">
-            <video
-              ref={ref}
-              src={video}
-              poster={u.image}
-              muted
-              playsInline
-              loop
-              preload="metadata"
-              aria-hidden
-              className={`block size-full object-cover transition-[opacity,transform] duration-300 ease-out ${active ? 'scale-105 opacity-100' : 'scale-100 opacity-0'}`}
-            />
-            <span className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(29,28,28,0.1)_65%,#1d1c1c_100%)]" />
-          </span>
-        )}
-        <p className={`text-[18px] font-medium leading-[22px] tracking-[-0.3px] text-white tablet:text-[20px] tablet:leading-[26px] transition-transform duration-300 ease-out ${active ? 'translate-x-1' : ''}`}>{u.name}</p>
-        <p className="text-[12px] leading-5 text-sub">{u.count} piezas</p>
-      </Card>
-    </button>
+    <ul className="flex flex-wrap items-center gap-2" aria-label={`Subcategorías de ${u.name}`}>
+      {subcategoriasDe(u.category).map((s) => (
+        <li key={s.nombre}>
+          <Button variant="secondary" size="xs" href={hrefSubcategoria(s)} className="!min-h-11">{s.nombre}</Button>
+        </li>
+      ))}
+      <li>
+        <Button variant="tertiary" size="xs" href={hrefCategoria(u)} aria-label={`Ver todo en ${u.name}`} className="!min-h-11">Ver todo</Button>
+      </li>
+    </ul>
   )
 }
 
-/** Card Universo de Figma (3183:1643): foto a sangre de 252×340, degradado a #1d1c1c desde el 65 % y texto con 24 px de margen.
- * Tablet: 3 + 2 en las 6 columnas. Móvil: la primera a todo el ancho y las demás de a dos. */
-export function Universos() {
-  const ref = useReveal<HTMLElement>()
+/** Imagen fija de escritorio: las cinco apiladas con fundido; solo se reproduce el video activo y a la vista. */
+function Escaparate({ activa }: { activa: number }) {
+  const [conVideo] = useState(canPlayVideo)
+  const [pausado, setPausado] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const marco = useRef<HTMLDivElement>(null)
+  const refs = useRef<(HTMLVideoElement | null)[]>([])
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 })
+    io.observe(marco.current!)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    refs.current.forEach((v, i) => {
+      if (!v) return
+      if (i === activa && visible && !pausado) v.play().catch(() => {})
+      else v.pause()
+    })
+  }, [activa, visible, pausado])
+
   return (
-    <section id="universos" ref={ref} className="reveal mx-auto flex max-w-[1440px] scroll-mt-32 flex-col gap-5 px-canva pb-8 pt-10 tablet:gap-7 desktop:pb-14 desktop:pt-16">
-      <SectionHeader title="Explora por universo" link="Ver todas las categorías" />
-      <div className="grid grid-cols-2 gap-4 tablet:grid-cols-6 wide:grid-cols-5 wide:gap-[17px]">
+    <div ref={marco} className="sticky top-28 h-(--alto-imagen) overflow-hidden rounded-[24px] bg-card">
+      {universes.map((u, i) => (
+        <div key={u.name} className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${i === activa ? 'opacity-100' : 'opacity-0'}`}>
+          <img src={u.image} alt="" className="size-full object-cover" />
+          {conVideo && (
+            <video
+              ref={(v) => { refs.current[i] = v }}
+              src={videos[u.name]}
+              muted
+              playsInline
+              loop
+              preload="none"
+              aria-hidden="true"
+              className="absolute inset-0 size-full object-cover"
+            />
+          )}
+        </div>
+      ))}
+      {conVideo && (
+        <div className="absolute bottom-4 left-4">
+          <Button variant="secondary" size="xs" iconOnly aria-label={pausado ? 'Reanudar el video de la categoría' : 'Pausar el video de la categoría'} className="!size-11" onClick={() => setPausado((v) => !v)}>
+            <Icon name={pausado ? 'play' : 'pause'} size={16} />
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Escritorio: la imagen queda fija y el texto avanza con el scroll. La activa es la que cruza el centro de la imagen. */
+function Recorrido() {
+  const [activa, setActiva] = useState(0)
+  const items = useRef<(HTMLLIElement | null)[]>([])
+
+  useEffect(() => {
+    let io: IntersectionObserver
+    const observar = () => {
+      io?.disconnect()
+      const alto = window.innerHeight
+      // Mismas medidas que la imagen: fija a 112 px y de hasta 720 px de alto.
+      const linea = Math.round(112 + Math.min(720, alto - 208) / 2)
+      io = new IntersectionObserver(
+        (entradas) => {
+          for (const e of entradas) if (e.isIntersecting) setActiva(items.current.indexOf(e.target as HTMLLIElement))
+        },
+        // `root: document` mide contra esta ventana aunque la página vaya dentro de un iframe.
+        { root: document, rootMargin: `-${linea}px 0px -${Math.max(0, alto - linea - 1)}px 0px` },
+      )
+      items.current.forEach((li) => li && io.observe(li))
+    }
+    observar()
+    window.addEventListener('resize', observar)
+    return () => {
+      io.disconnect()
+      window.removeEventListener('resize', observar)
+    }
+  }, [])
+
+  return (
+    // El relleno de la lista centra la primera y la última frente a la imagen: cada una tiene su turno completo.
+    <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-start gap-10 [--alto-imagen:min(720px,calc(100svh-208px))] [--alto-item:clamp(260px,34svh,320px)] wide:gap-16">
+      <Escaparate activa={activa} />
+      <ul className="py-[calc((var(--alto-imagen)-var(--alto-item))/2)]">
         {universes.map((u, i) => (
-          <VideoUniverse
+          <li
             key={u.name}
-            className={`${i === 0 ? 'col-span-2' : ''} ${i < 3 ? 'tablet:col-span-2' : 'tablet:col-span-3'} wide:col-span-1`}
-            u={u} video={videos[u.name]} onPick={() => goToSearch('', u.category)} />
+            ref={(li) => { items.current[i] = li }}
+            onFocus={() => setActiva(i)}
+            aria-current={i === activa ? 'true' : undefined}
+            className="flex min-h-(--alto-item) flex-col justify-center gap-4"
+          >
+            <div className={`transition-colors duration-300 motion-reduce:transition-none ${i === activa ? 'text-white' : 'text-white/55'}`}>
+              <h3 className="text-[32px] font-medium leading-[38px] tracking-[-0.5px] wide:text-[44px] wide:leading-[50px] wide:tracking-[-0.8px]">{u.name}</h3>
+              <p className="mt-1 text-[14px] leading-5">{u.count} piezas</p>
+            </div>
+            <Enlaces u={u} />
+          </li>
         ))}
+      </ul>
+    </div>
+  )
+}
+
+/** Móvil y tablet: sin sticky; una tarjeta por categoría con la foto y sus enlaces. En tablet, 1 + 2 + 2. */
+function Lista() {
+  return (
+    <ul className="grid gap-6 tablet:grid-cols-2 tablet:gap-x-4 tablet:gap-y-8">
+      {universes.map((u, i) => (
+        <li key={u.name} className={`flex min-w-0 flex-col gap-3 ${i === 0 ? 'tablet:col-span-2' : ''}`}>
+          <a href={hrefCategoria(u)} className={`relative block h-[152px] overflow-hidden rounded-[24px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${i === 0 ? 'tablet:h-[240px]' : 'tablet:h-[200px]'}`}>
+            <img src={u.image} alt="" loading={i ? 'lazy' : undefined} className="size-full object-cover" />
+            <span className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_30%,#000000d9_100%)]" />
+            <span className="absolute inset-x-4 bottom-3">
+              <h3 className="text-[20px] font-medium leading-[26px] tracking-[-0.3px] text-white">{u.name}</h3>
+              <span className="block text-[12px] leading-5 text-sub">{u.count} piezas</span>
+            </span>
+          </a>
+          <Enlaces u={u} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function Universos() {
+  const escritorio = useMedia(DESKTOP)
+  // Sin `reveal`: su transform rompe el sticky y ocultaría lo que debe asomarse bajo el hero.
+  return (
+    <section id="universos" className="mx-auto flex max-w-[1440px] scroll-mt-32 flex-col gap-4 px-canva pb-8 pt-6 tablet:gap-6 desktop:scroll-mt-24 desktop:pb-14">
+      {/* Mismo diseño que SectionHeader, con un destino real en el enlace. */}
+      <div className="flex flex-col items-start gap-1 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-6">
+        <h2 className="text-[24px] font-medium leading-[32px] tracking-[-0.3px] tablet:text-[32px] tablet:leading-[36px] tablet:tracking-[-0.5px] desktop:text-[36px] desktop:leading-[44px]">Explora por categoría</h2>
+        <div className="flex shrink-0 items-center tablet:h-12">
+          <Button variant="tertiary" size="sm" href={searchHref('')} className="!min-h-11">Ver todos los productos</Button>
+        </div>
       </div>
+      {escritorio ? <Recorrido /> : <Lista />}
     </section>
   )
 }
