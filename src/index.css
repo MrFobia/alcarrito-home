@@ -225,9 +225,10 @@ body {
  * desliza a mano y se detiene en cada tarjeta.
  */
 .tiendas { padding-block: 40px; }
-.tiendas-marco { display: flex; flex-direction: column; gap: 24px; }
-.tiendas-ventana { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ds-responsive-space-canva-lateral); scrollbar-width: none; }
-.tiendas-fila { display: flex; width: max-content; min-width: 100%; justify-content: center; gap: 16px; margin: 0; padding: 4px var(--ds-responsive-space-canva-lateral); list-style: none; }
+/* `--lado`: el mismo margen del resto del home, también cuando la pantalla supera los 1440 px del contenido. */
+.tiendas-marco { container-type: inline-size; display: flex; flex-direction: column; gap: 24px; }
+.tiendas-ventana { --lado: calc(max(0px, (100cqi - 1440px) / 2) + var(--ds-responsive-space-canva-lateral)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--lado); scrollbar-width: none; }
+.tiendas-fila { display: flex; width: max-content; min-width: 100%; justify-content: center; gap: 16px; margin: 0; padding: 4px var(--lado); list-style: none; }
 .tienda { display: flex; width: min(82vw, 340px); flex: none; flex-direction: column; gap: 16px; scroll-snap-align: start; }
 .tienda-foto { position: relative; height: 420px; overflow: hidden; border-radius: 24px; background: var(--color-card); }
 .tienda-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity .5s ease, scale .9s cubic-bezier(.2, 0, 0, 1); }
@@ -261,14 +262,10 @@ body {
 .tienda-producto:hover { background: #303134; }
 .tienda-producto:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .tienda-producto[data-lugar="activo"] { z-index: 2; }
-.tienda-producto[data-lugar="siguiente"] { z-index: 1; opacity: .8; transform: translateY(-12px) scale(.92); }
-/* De las que no están al frente solo asoma el borde: su contenido se cortaría. */
-.tienda-producto > * { transition: opacity .25s ease; }
-.tienda-producto:is([data-lugar="siguiente"], [data-lugar="espera"]) > * { opacity: 0; }
-.tienda-producto[data-lugar="espera"] { opacity: 0; transform: translateY(-20px) scale(.86); }
+.tienda-producto[data-lugar="espera"] { opacity: 0; transform: scale(.94); }
 .tienda-producto[data-lugar="visto"] { z-index: 3; opacity: 0; transform: translateY(40px); }
 @media (prefers-reduced-motion: reduce) {
-  .tienda-foto > img, .tienda-producto, .tienda-producto > * { transition: none; }
+  .tienda-foto > img, .tienda-producto { transition: none; }
 }
 
 /* Info Glass de las cards de producto (Figma 3137:2606 y 3137:2684). */

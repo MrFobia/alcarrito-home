@@ -30,10 +30,10 @@ function TarjetaTienda({ tienda: t, productos, activo }: { tienda: Tienda; produ
         {productos.map((p, i) => (
           <img key={p.id} src={foto(p)} alt="" loading="lazy" data-activo={i === activo || undefined} style={{ objectPosition: ENFOQUE[p.id] }} />
         ))}
-        {/* Pila de productos: el activo al frente y el siguiente asomado detrás. Solo el activo se puede abrir. */}
+        {/* Solo se ve el producto activo; los demás esperan invisibles para la transición. */}
         <div className="tienda-pila">
           {productos.map((p, i) => (
-            <a key={p.id} href={productHref(p.id)} inert={i !== activo} data-lugar={i === activo ? 'activo' : i < activo ? 'visto' : i === activo + 1 ? 'siguiente' : 'espera'} className="tienda-producto">
+            <a key={p.id} href={productHref(p.id)} inert={i !== activo} data-lugar={i === activo ? 'activo' : i < activo ? 'visto' : 'espera'} className="tienda-producto">
               <img src={p.image} alt="" loading="lazy" className="size-12 shrink-0 rounded-[10px] object-cover" />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-[14px] font-medium leading-5">{shortName[p.id] ?? p.name}</span>{' '}
