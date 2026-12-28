@@ -191,7 +191,7 @@ export function Header({ route }: { route: Route }) {
   )
 
   const buscador = (
-    <div ref={hueco} className="relative h-16 min-w-0 flex-1">
+    <div ref={hueco} className="relative h-12 min-w-0 flex-1">
       {home && desktop && (
         <nav ref={nav} aria-label="Navegación principal" className="absolute inset-0 flex items-center justify-between pl-4 pr-2 wide:pl-6">
           {enlacesNav}
@@ -199,7 +199,7 @@ export function Header({ route }: { route: Route }) {
         </nav>
       )}
       {/* Con el menú abierto, el buscador del home no queda encima del menú. */}
-      <div ref={caja} className={`w-full ${home && abierto ? 'invisible' : ''}`}>
+      <div ref={caja} className={`mx-auto w-full tablet:max-w-[720px] ${home && abierto ? 'invisible' : ''}`}>
         <Buscador texto={route.page === 'buscar' ? route.q : undefined} categoria={route.page === 'buscar' ? route.cat : undefined} />
       </div>
     </div>
@@ -226,9 +226,8 @@ export function Header({ route }: { route: Route }) {
           <img src={logo} alt="AlCarrito" width={86} height={42} className="h-auto w-[70px] tablet:w-[86px]" />
         </a>
         {tablet && buscador}
-        <div className="ml-auto flex items-center gap-2 desktop:gap-4">
+        <div className="ml-auto flex items-center gap-2">
           <Profile size={tablet ? 'md' : 'sm'} />
-          <div className="flex items-center gap-2">
           <NotificationBell size="sm" />
           <button onClick={() => setOpen(true)} aria-label="Carrito" className="relative grid size-10 cursor-pointer place-items-center rounded-full border border-nav text-ink transition hover:border-nav hover:bg-card tablet:size-12">
             <Icon name="shopping-cart" size={20} />
@@ -238,7 +237,6 @@ export function Header({ route }: { route: Route }) {
               </Badge>
             )}
           </button>
-          </div>
         </div>
       </div>
       {!tablet && (

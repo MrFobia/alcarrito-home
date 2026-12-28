@@ -61,6 +61,35 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Search input de CAOS sobre la versión anterior que trae la librería: Size=sm (48 px, como
+ * el avatar) en el encabezado y Size=lg (64 px) en el hero; useBuscadorHero mueve `--alto` entre los dos. Los botones de la
+ * derecha los pone Buscador.tsx: aquí se les reserva el lugar (12 + 32 + 4 + 32 + 4 px, y 24 más con el de borrar).
+ */
+.buscador [data-figma-part="Input"] {
+  height: var(--alto, 48px);
+  padding-block: 0;
+  gap: var(--ds-responsive-space-general-2xl);
+  padding-left: var(--ds-responsive-space-field-xl);
+  padding-right: 84px;
+  font-weight: 400;
+}
+.buscador[data-lleno] [data-figma-part="Input"] { padding-right: 108px; }
+.buscador [data-figma-part="Input"] > [data-figma-part="Button"] { display: none; }
+.buscador [data-figma-part="Input"] > [data-figma-part="Field"] { gap: 8px; }
+.buscador [data-figma-part="Input"] > [data-figma-part="Field"]::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url("./assets/iconos/buscar.svg") center / 16px no-repeat;
+}
+.buscador input[type="search"] {
+  font-size: var(--ds-responsive-typography-field-size-md);
+  line-height: var(--ds-responsive-typography-field-line-height-md);
+}
+.buscador input[type="search"]::placeholder { color: var(--color-ds-text-field-label-secondary); }
+
 /* Info Glass de las cards de producto (Figma 3137:2606 y 3137:2684). */
 .glass {
   backdrop-filter: blur(12px);

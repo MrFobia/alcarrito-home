@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import { SearchInput } from 'antonia-bookcase'
+import { useRef, useState } from 'react'
+import { Button, Icon, SearchInput } from 'antonia-bookcase'
+import microfono from '../assets/iconos/microfono.svg'
+import camara from '../assets/iconos/camara.svg'
 import { searchable, type Category } from '../data/catalog'
 import { POPULARES, buscar, buscarCategorias, categorias } from '../data/buscar'
 import { goToProduct, goToSearch } from '../router'
@@ -24,9 +26,12 @@ const guardarRecientes = (v: string[]) => {
 
 /**
  * Buscador del sitio: el Search input de CAOS con categoría (en «Todas» al empezar), sugerencias mientras se escribe y,
- * con el campo vacío, búsquedas recientes y populares. El componente va tal cual, con su lupa como botón. `texto` y `categoria` son los de la página de resultados.
+ * con el campo vacío, búsquedas recientes y populares. La versión instalada de CAOS aún no trae la composición
+ * nueva de Figma (lupa dentro del campo; borrar, micrófono y cámara a la derecha): se ajusta aquí y en `.buscador`
+ * (index.css). Se busca con Enter o al elegir una sugerencia. `texto` y `categoria` son los de la página de resultados.
  */
 export function Buscador({ texto = '', categoria }: { texto?: string; categoria?: Category }) {
+  const campo = useRef<HTMLInputElement>(null)
   const tablet = useMedia(TABLET)
   const desktop = useMedia(DESKTOP)
   const [q, setQ] = useState(texto)
@@ -70,8 +75,9 @@ export function Buscador({ texto = '', categoria }: { texto?: string; categoria?
     : []
 
   return (
-    <div role="search">
+    <div role="search" className="buscador relative" data-lleno={q ? '' : undefined}>
       <SearchInput
+        ref={campo}
         label="Busca productos, marcas o tiendas"
         placeholder={desktop ? 'Busca productos, marcas o tiendas' : '¿Qué estás buscando?'}
         value={q}
@@ -84,6 +90,28 @@ export function Buscador({ texto = '', categoria }: { texto?: string; categoria?
         suggestions={escribiendo ? { keywords: sugeridas, popular: sugeridas.length ? undefined : POPULARES } : { recent: recientes, popular: POPULARES }}
         onClearRecent={() => guardar([])}
       />
+      <div className="absolute inset-y-0 right-3 flex items-center gap-1">
+        {q && (
+          <button
+            type="button"
+            aria-label="Borrar la búsqueda"
+            onMouseDown={(e) => e.preventDefault()} // el campo no pierde el foco
+            onClick={() => {
+              setQ('')
+              campo.current?.focus()
+            }}
+            className="relative mr-1 grid size-4 cursor-pointer place-items-center rounded-sm text-ink before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <Icon name="close" size={16} />
+          </button>
+        )}
+        <Button variant="tertiary" size="xs" iconOnly aria-label="Buscar por voz">
+          <img src={microfono} alt="" width={20} height={20} className="max-w-none shrink-0" />
+        </Button>
+        <Button variant="tertiary" size="xs" iconOnly aria-label="Buscar con una foto">
+          <img src={camara} alt="" width={20} height={20} className="max-w-none shrink-0" />
+        </Button>
+      </div>
     </div>
   )
 }
