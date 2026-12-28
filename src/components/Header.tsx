@@ -127,11 +127,11 @@ function Menu({ id, onClose }: { id: string; onClose: () => void }) {
 
 /**
  * En el home el buscador arranca en el hero y la navegación ocupa su lugar en la barra; con el scroll el buscador sube y
- * la reemplaza. En las demás páginas el buscador está siempre en la barra y la navegación va en una segunda fila.
+ * la reemplaza. Con el carrito abierto la navegación se oculta, para no distraer de la compra. En las demás páginas el buscador está siempre en la barra y la navegación va en una segunda fila.
  */
 export function Header({ route }: { route: Route }) {
   const home = route.page === 'home'
-  const { count, setOpen, bump } = useCart()
+  const { count, open: enCarrito, setOpen, bump } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menu, setMenu] = useState(false)
   const boton = useRef<HTMLButtonElement>(null)
@@ -193,7 +193,7 @@ export function Header({ route }: { route: Route }) {
   const buscador = (
     <div ref={hueco} className="relative h-12 min-w-0 flex-1">
       {home && desktop && (
-        <nav ref={nav} aria-label="Navegación principal" className="absolute inset-0 flex items-center justify-between pl-4 pr-2 wide:pl-6">
+        <nav ref={nav} aria-label="Navegación principal" className={`absolute inset-0 flex items-center justify-between pl-4 pr-2 wide:pl-6 ${enCarrito ? 'invisible' : ''}`}>
           {enlacesNav}
           {accesosNav}
         </nav>
@@ -216,7 +216,7 @@ export function Header({ route }: { route: Route }) {
             aria-expanded={menu}
             aria-controls="menu-principal"
             onClick={() => setMenu((m) => !m)}
-            className="-ml-1.5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-ink focus-visible:outline-2 focus-visible:outline-accent"
+            className={`-ml-1.5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-ink focus-visible:outline-2 focus-visible:outline-accent ${enCarrito ? 'invisible' : ''}`}
           >
             <IconMenu variant={menu ? 'close' : 'menu'} />
           </button>
@@ -247,7 +247,7 @@ export function Header({ route }: { route: Route }) {
         </div>
       )}
       {desktop && !home && (
-        <nav aria-label="Navegación principal" className={`mx-auto flex max-w-[1440px] items-center justify-between overflow-visible px-canva transition-all duration-300 ${scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-12 opacity-100'}`}>
+        <nav aria-label="Navegación principal" className={`mx-auto flex max-w-[1440px] items-center justify-between overflow-visible px-canva transition-all duration-300 ${scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-12 opacity-100'} ${enCarrito ? 'invisible' : ''}`}>
           {enlacesNav}
           {accesosNav}
         </nav>

@@ -6,6 +6,7 @@ import ritualCafeVideo from '../assets/ritual-cafe.mp4'
 import estiloUrbanoVideo from '../assets/estilo-urbano.mp4'
 import objetosViajeVideo from '../assets/objetos-viaje.mp4'
 import { universes } from '../data/catalog'
+import { goToSearch } from '../router'
 import { SectionHeader } from './ui'
 import { useReveal } from './useReveal'
 
@@ -79,7 +80,7 @@ function VideoUniverse({ u, video, onPick, className }: { u: (typeof universes)[
 
 /** Card Universo de Figma (3183:1643): foto a sangre de 252×340, degradado a #1d1c1c desde el 65 % y texto con 24 px de margen.
  * Tablet: 3 + 2 en las 6 columnas. Móvil: la primera a todo el ancho y las demás de a dos. */
-export function Universos({ onPick }: { onPick: (c: string) => void }) {
+export function Universos() {
   const ref = useReveal<HTMLElement>()
   return (
     <section id="universos" ref={ref} className="reveal mx-auto flex max-w-[1440px] scroll-mt-32 flex-col gap-5 px-canva pb-8 pt-10 tablet:gap-7 desktop:pb-14 desktop:pt-16">
@@ -89,7 +90,7 @@ export function Universos({ onPick }: { onPick: (c: string) => void }) {
           <VideoUniverse
             key={u.name}
             className={`${i === 0 ? 'col-span-2' : ''} ${i < 3 ? 'tablet:col-span-2' : 'tablet:col-span-3'} wide:col-span-1`}
-            u={u} video={videos[u.name]} onPick={() => onPick(u.category)} />
+            u={u} video={videos[u.name]} onPick={() => goToSearch('', u.category)} />
         ))}
       </div>
     </section>

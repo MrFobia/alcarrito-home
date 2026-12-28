@@ -2,8 +2,9 @@ import { CartProvider } from './cart'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Universos } from './components/Universos'
-import { FeedDescubrimiento, FeedEspejo } from './components/Feed'
-import { Destacado } from './components/Destacado'
+import { Sugeridos } from './components/Sugeridos'
+import { BannerTemporada } from './components/BannerTemporada'
+import { Subcategorias } from './components/Subcategorias'
 import { Escena } from './components/Escena'
 import { Tiendas } from './components/Tiendas'
 import { Footer } from './components/Footer'
@@ -15,7 +16,6 @@ import { useRoute } from './router'
 
 export default function App() {
   const route = useRoute()
-  const pick = () => document.getElementById('feed')?.scrollIntoView()
   return (
     <CartProvider>
       <QuickViewProvider>
@@ -27,11 +27,11 @@ export default function App() {
         ) : (
         <main>
           <Hero />
-          <Universos onPick={pick} />
-          <FeedDescubrimiento />
+          <Universos />
+          <Sugeridos />
+          <BannerTemporada />
+          <Subcategorias />
           <Escena />
-          <FeedEspejo />
-          <Destacado />
           <Tiendas />
         </main>
         )}
