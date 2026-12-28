@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Breadcrumb, BreadcrumbItem, Button, ButtonCorner, ButtonLink, Card, Chip, ChipGroup, NumberPicker, StarRating, Tag } from 'antonia-bookcase'
+import { Breadcrumb, BreadcrumbItem, Button, ButtonCorner, Card, Chip, ChipGroup, NumberPicker, StarRating, Tag } from 'antonia-bookcase'
 import { formatCOP, type Product } from '../../data/catalog'
 import { shortName, tiendaDe } from '../../data/ficha/productos'
 import { compra, envioNeutro, pagos, politicas } from '../../data/ficha/compra'
@@ -127,13 +127,13 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
         <div className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
   <StarRating readOnly size="sm" value={Math.round(p.rating)} label={`${rating(p.rating)} de 5 estrellas`} />
-  <span className="text-[12px] font-light leading-5 text-sub">
+  <span className="flex items-center gap-1 text-[12px] font-light leading-5 text-sub">
     {rating(p.rating)}
-    {totalResenas && ' · '}
+    {totalResenas && <span aria-hidden="true">·</span>}
     {totalResenas && (conResenas ? (
-      <button type="button" onClick={() => irA('resenas')} className="cursor-pointer underline underline-offset-4 outline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">{totalResenas} reseñas</button>
+      <Button variant="tertiary" size="xs" onClick={() => irA('resenas')}>{`${totalResenas} reseñas`}</Button>
     ) : `${totalResenas} reseñas`)}
-    {d?.vendidos && ` · ${d.vendidos} vendidos`}
+    {d?.vendidos && <><span aria-hidden="true">·</span>{` ${d.vendidos} vendidos`}</>}
   </span>
           </div>
           <h1 className="titulo-seccion text-ink">{p.name}</h1>
@@ -206,7 +206,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
     <span className="text-[14px] font-semibold leading-5 text-ink">{envio.titulo}</span>
     <span className="text-[12px] font-light leading-5 text-apoyo">{envio.detalle}</span>
   </div>
-  <ButtonLink iconRight={false} className="shrink-0" onClick={() => notify('Pronto podrás cambiar la ciudad de envío')}>Cambiar ciudad</ButtonLink>
+  <Button variant="tertiary" size="xs" className="shrink-0" onClick={() => notify('Pronto podrás cambiar la ciudad de envío')}>Cambiar ciudad</Button>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
   <div className="flex min-w-0 flex-col gap-0.5">

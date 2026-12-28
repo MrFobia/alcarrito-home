@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, ButtonLink, Card, Icon } from 'antonia-bookcase'
+import { Button, Card, Icon } from 'antonia-bookcase'
 import audioStudioVideo from '../assets/audio-studio.mp4'
 import setupLuzVideo from '../assets/setup-luz.mp4'
 import ritualCafeVideo from '../assets/ritual-cafe.mp4'
@@ -186,7 +186,7 @@ export function Universos() {
       <div className="flex flex-col items-start gap-1 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-6">
         <h2 className="titulo-seccion">Explora por categoría</h2>
         <div className="flex shrink-0 items-center tablet:h-12">
-          <ButtonLink href={searchHref('')} iconRight={false}>Ver todos los productos</ButtonLink>
+          <Button variant="tertiary" size="sm" href={searchHref('')}>Ver todos los productos</Button>
         </div>
       </div>
       {escritorio ? <Recorrido /> : <Lista />}

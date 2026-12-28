@@ -1,4 +1,4 @@
-import { ButtonLink } from 'antonia-bookcase'
+import { Button } from 'antonia-bookcase'
 import type { Product } from '../../data/catalog'
 import { compra } from '../../data/ficha/compra'
 import { diaADia } from '../../data/ficha/dia-a-dia'
@@ -36,9 +36,9 @@ export function Claves({ product: p }: { product: Product }) {
           <h2 className="text-[14px] font-semibold leading-5 text-ink">{c.titulo}</h2>
           <p className="max-w-[70ch] text-[14px] font-light leading-5 text-apoyo">{c.texto}</p>
           {c.enlace && (
-            <ButtonLink iconRight={false} onClick={() => irA('ficha-tecnica')}>
+            <Button variant="tertiary" size="xs" onClick={() => irA('ficha-tecnica')}>
               Ver ficha completa
-            </ButtonLink>
+            </Button>
           )}
         </li>
       ))}

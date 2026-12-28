@@ -1,4 +1,4 @@
-import { ButtonLink } from 'antonia-bookcase'
+import { Button } from 'antonia-bookcase'
 import { allProducts, type Product } from '../../data/catalog'
 import { enGrilla, idsRelacionados } from '../../data/ficha/relacionados'
 import { ProductCard } from '../ProductCard'
@@ -18,7 +18,7 @@ export function Relacionados({ product }: { product: Product }) {
       <div className="flex flex-col items-start gap-1 tablet:flex-row tablet:items-end tablet:justify-between">
         <TituloFicha>Productos relacionados</TituloFicha>
         <div className="flex items-center">
-          <ButtonLink iconRight={false} href="#feed">Ver más productos</ButtonLink>
+          <Button variant="tertiary" size="sm" href="#feed">Ver más productos</Button>
         </div>
       </div>
       <div className="grid gap-4 tablet:grid-cols-2 wide:grid-cols-[1.3fr_1fr_1fr]">

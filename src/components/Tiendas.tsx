@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FocusEvent } from 'react'
-import { Icon, NumberRating } from 'antonia-bookcase'
+import { Button, Icon, NumberRating } from 'antonia-bookcase'
 import { allProducts, formatCOP, type Product } from '../data/catalog'
 import { shortName, tiendas, type Tienda } from '../data/ficha/productos'
 import { tiendasHome } from '../data/home'
@@ -44,18 +44,15 @@ function TarjetaTienda({ tienda: t, productos, activo }: { tienda: Tienda; produ
           ))}
         </div>
       </div>
-      <a href={searchHref(t.name)} className="group flex flex-col gap-1 rounded-lg text-ink no-underline outline-offset-4">
-        <span className="flex items-center gap-2">
+      <div className="flex flex-col items-start gap-1">
+        <span className="flex w-full items-center gap-2">
           <span className="titulo-item text-ink">{t.name}</span>
           {t.oficial && <Icon name="verify" size={16} className="shrink-0 text-link" role="img" aria-label="Tienda oficial" />}
           <span className="ml-auto"><NumberRating value={t.rating} /></span>
         </span>
         <span className="text-[14px] font-light leading-5 text-body">{t.tagline} · {t.detail.split(' · ')[0]}</span>
-        <span className="mt-1 flex min-h-7 items-center gap-1 text-[14px] font-semibold leading-5 text-ink">
-          Ver tienda
-          <Icon name="chevron-right" size={16} className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
-        </span>
-      </a>
+        <Button variant="tertiary" size="xs" href={searchHref(t.name)} aria-label={`Ver tienda ${t.name}`}>Ver tienda</Button>
+      </div>
     </li>
   )
 }

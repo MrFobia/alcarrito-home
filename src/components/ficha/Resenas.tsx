@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Avatar, Button, ButtonLink, Chip, ChipGroup, NumberRating, Pagination, StarRating } from 'antonia-bookcase'
+import { Avatar, Button, Chip, ChipGroup, NumberRating, Pagination, StarRating } from 'antonia-bookcase'
 import { allProducts, formatCOP, type Product } from '../../data/catalog'
 import { resenas, type Resena } from '../../data/ficha/resenas'
 import { goToProduct } from '../../router'
@@ -98,9 +98,9 @@ function ResenasInterno({ product }: { product: Product }) {
                   <div className="flex flex-col gap-0.5">
                     <span className="text-[14px] font-semibold leading-5 text-ink">{v.nombre} · {formatCOP(v.precio)}</span>
                     {ficha && (
-                      <ButtonLink iconRight={false} href={`#/producto/${ficha}`} onClick={(e) => { e.preventDefault(); goToProduct(ficha) }}>
+                      <Button variant="tertiary" size="xs" className="self-start" href={`#/producto/${ficha}`} onClick={(e) => { e.preventDefault(); goToProduct(ficha) }}>
                         Ver variante
-                      </ButtonLink>
+                      </Button>
                     )}
                   </div>
                 </div>

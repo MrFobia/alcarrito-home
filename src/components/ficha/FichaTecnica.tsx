@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ButtonLink, ListItem } from 'antonia-bookcase'
+import { Button, ListItem } from 'antonia-bookcase'
 import type { Product } from '../../data/catalog'
 import { fichaTecnica, type FilaFicha } from '../../data/ficha/ficha-tecnica'
 import { TituloFicha } from '../ui'
@@ -34,9 +34,9 @@ export function FichaTecnica({ product }: { product: Product }) {
       <TituloFicha id="ficha-tecnica-titulo">{datos.titulo}</TituloFicha>
       <Filas filas={filas} />
       {extra.length > 0 && (
-        <ButtonLink iconRight={false} aria-expanded={completa} onClick={() => setCompleta((v) => !v)}>
+        <Button variant="tertiary" size="xs" aria-expanded={completa} onClick={() => setCompleta((v) => !v)}>
           {completa ? 'Ver menos' : 'Ver ficha técnica completa'}
-        </ButtonLink>
+        </Button>
       )}
     </section>
   )
