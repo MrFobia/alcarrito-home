@@ -316,6 +316,20 @@ body {
 .pcard { height: var(--pc-m); aspect-ratio: auto; }
 @media (width >= 48rem) { .pcard { height: var(--pc-t); } }
 @media (width >= 80rem) { .pcard { height: var(--pc-h); } }
+/* Los datos van en un panel de cristal oscuro sobre la foto, en lugar del velo gris del componente: la foto queda limpia. */
+.pcard > [data-theme="dark"] {
+  flex: none;
+  gap: 12px;
+  margin: 0 12px 12px;
+  padding: 12px;
+  border: 1px solid var(--color-ds-border-general-default-on-card);
+  border-radius: 16px;
+  background: var(--color-ds-background-container-surface-opacity);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+/* Sobre fotos claras, el gris de la descripción no contrasta con el cristal. */
+.pcard [data-figma-part="Status"] { color: var(--color-ds-text-neutral-body); }
 
 /*
  * Punto de producto sobre una foto (PuntoProducto.tsx): 40 px cerrado y 297×100 abierto. Crece desde el centro del punto;
