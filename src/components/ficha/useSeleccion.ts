@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Product } from '../../data/catalog'
 import { compra } from '../../data/ficha/compra'
+import type { FilaFicha } from '../../data/ficha/ficha-tecnica'
 import { irA } from '../../scroll'
 
 /**
@@ -18,6 +19,7 @@ export function useSeleccion(p: Product) {
   const [error, setError] = useState(false)
 
   const kitSel = d?.kits?.find((k) => k.id === kit)
+  const kitBase = d?.kits?.find((k) => k.price === p.price) ?? d?.kits?.[0]
   const colorSel = d?.colores?.find((c) => c.id === color)
   const price = kitSel?.price ?? p.price
   const variant = [kitSel && (esTalla ? `Talla ${kitSel.label}` : kitSel.label), colorSel?.label].filter(Boolean).join(' · ') || undefined
@@ -26,6 +28,8 @@ export function useSeleccion(p: Product) {
   return {
     kitSel,
     colorSel,
+    /** Variantes con las que está escrita la ficha técnica. */
+    base: { kit: kitBase?.label, color: d?.colores?.[0]?.label },
     qty,
     price,
     variant,
@@ -48,3 +52,12 @@ export function useSeleccion(p: Product) {
 }
 
 export type Seleccion = ReturnType<typeof useSeleccion>
+
+/** La ficha técnica con lo elegido: la fila que muestra la variante base («Capacidad: 64 GB») pasa a la seleccionada. */
+export function conVariante(filas: FilaFicha[], { base, kitSel, colorSel }: Seleccion): FilaFicha[] {
+  return filas.map(([k, v]) => {
+    if (v === base.kit && kitSel) return [k, kitSel.label]
+    if (v === base.color && colorSel) return [k, colorSel.label]
+    return [k, v]
+  })
+}

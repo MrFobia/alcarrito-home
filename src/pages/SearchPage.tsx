@@ -48,11 +48,11 @@ export function SearchPage({ q, cat }: { q: string; cat?: Category }) {
       )}
 
       {lista.length > 0 ? (
-        <div className="mt-5 grid gap-4 tablet:mt-7 tablet:grid-cols-2 tablet:gap-5 desktop:grid-cols-3 wide:grid-cols-4">
+        <div key={`${q}|${cat}`} className="mov-resultados mt-5 grid gap-4 tablet:mt-7 tablet:grid-cols-2 tablet:gap-5 desktop:grid-cols-3 wide:grid-cols-4">
           {lista.map((p) => <ProductCard key={p.id} product={p} height={360} />)}
         </div>
       ) : (
-        <div className="mt-10 flex flex-col items-center gap-6">
+        <div key={`${q}|${cat}`} className="mov-vacio mt-10 flex flex-col items-center gap-6">
           <EmptyState
             type="no-results"
             headingLevel={2}

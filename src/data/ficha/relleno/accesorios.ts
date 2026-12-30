@@ -6,12 +6,12 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
     imagen: new URL('../../../assets/ficha/relleno/accesorios/sd64-oscura.jpg', import.meta.url).href,
     alt: 'Tarjeta SD negra sobre piedra oscura con luz lateral cálida',
     etiquetas: [
-      { label: 'CAPACIDAD', texto: '64 GB · SDXC' },
+      { label: 'VIDEO', texto: 'Full HD 1080p' },
       { label: 'VELOCIDAD', texto: 'Clase 10 · 80 MB/s' },
     ],
     filas: [
       ['Capacidad', '64 GB'],
-      ['Formato', 'SDXC'],
+      ['Formato', 'SDHC (32 GB) · SDXC (64 y 128 GB)'],
       ['Clase de velocidad', 'Clase 10'],
       ['Lectura', 'Hasta 80 MB/s'],
       ['Escritura', 'Hasta 45 MB/s'],
@@ -25,7 +25,7 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
       ['Temperatura de uso', 'De -25 a 85 °C'],
       ['Seguro de escritura', 'Interruptor lateral'],
       ['Dimensiones', '32 × 24 × 2,1 mm'],
-      ['Sistema de archivos', 'exFAT'],
+      ['Sistema de archivos', 'FAT32 (32 GB) · exFAT (64 y 128 GB)'],
       ['En la caja', 'Tarjeta y estuche'],
     ],
   },
@@ -35,7 +35,7 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
     alt: 'Tarjeta SD negra sobre piedra oscura con luz lateral cálida',
     etiquetas: [
       { label: 'VELOCIDAD', texto: 'UHS-I · U3 · 95 MB/s' },
-      { label: 'CAPACIDAD', texto: '64 GB · SDXC' },
+      { label: 'VIDEO', texto: '4K Ultra HD' },
     ],
     filas: [
       ['Capacidad', '64 GB'],
@@ -52,7 +52,7 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
     filasExtra: [
       ['Resistencia', 'Agua, golpes y rayos X'],
       ['Temperatura de uso', 'De -25 a 85 °C'],
-      ['Compatibilidad', 'Cámaras SD y SDXC'],
+      ['Compatibilidad', 'Cámaras compatibles con SDXC'],
       ['Sistema de archivos', 'exFAT'],
       ['En la caja', 'Tarjeta y estuche'],
     ],
@@ -118,18 +118,18 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
     imagen: new URL('../../../assets/ficha/relleno/accesorios/kitBaterias-oscura.jpg', import.meta.url).href,
     alt: 'Dos baterías recargables y un cargador doble sobre piedra oscura con luz lateral',
     etiquetas: [
-      { label: 'CARGA', texto: 'Doble · USB-C' },
-      { label: 'CAPACIDAD', texto: '2 × 1200 mAh' },
+      { label: 'CARGA', texto: 'Carga doble por USB-C' },
+      { label: 'CAPACIDAD', texto: '1200 mAh por batería' },
     ],
     filas: [
-      ['Incluye', '2 baterías y cargador doble'],
+      ['Incluye', '2 baterías y cargador doble (kit x2)'],
       ['Capacidad', '1200 mAh cada una'],
       ['Voltaje', '7,2 V'],
       ['Tecnología', 'Ion de litio'],
       ['Carga', 'USB-C · 2 h'],
       ['Ciclos de carga', 'Más de 500'],
       ['Protección', 'Sobrecarga y cortocircuito'],
-      ['Peso del kit', '190 g'],
+      ['Peso del kit', '190 g (kit x2)'],
       ['Condición', 'Nuevo · Empaque sellado'],
       ['Garantía', '12 meses con Tecno Foto'],
     ],
@@ -138,7 +138,7 @@ export const fichaaccesorios: Record<string, DatosFichaTecnica> = {
       ['Compatibilidad', 'Cámara DV HD y Mirrorless SL24'],
       ['Entrada del cargador', 'USB-C, 5 V'],
       ['Temperatura de uso', 'De 0 a 45 °C'],
-      ['En la caja', '2 baterías, cargador y cable USB-C'],
+      ['En la caja', '2 baterías, cargador y cable USB-C (kit x2)'],
     ],
   },
 }

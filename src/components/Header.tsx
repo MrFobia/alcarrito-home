@@ -240,10 +240,11 @@ export function Header({ route }: { route: Route }) {
           {/* El contador va fuera del botón, como en NotificationBell. */}
           <span className={`relative inline-flex ${TOQUE}`}>
             <Button variant="secondary" contrast="low" size={tablet ? 'sm' : 'xs'} iconOnly aria-label="Carrito" onClick={() => setOpen(true)}>
-              <Icon name="shopping-cart" size={tablet ? 20 : 16} />
+              {/* La `key` repite el gesto en cada producto agregado; antes del primero no hay movimiento. */}
+              <Icon key={bump} name="shopping-cart" size={tablet ? 20 : 16} className={bump ? 'mov-carro' : ''} />
             </Button>
             {count > 0 && (
-              <Badge key={bump} type="number" className="animate-pop pointer-events-none absolute -right-1 -top-1">
+              <Badge key={count} type="number" className="mov-pop pointer-events-none absolute -right-1 -top-1">
                 {count}
               </Badge>
             )}

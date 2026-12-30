@@ -37,7 +37,7 @@ export function DockPill({ visible, contentKey = 'base', children }: { visible: 
       <p role="status" className="sr-only">{noticeOn && notice ? [notice.title, notice.detail].filter(Boolean).join(' ') : ''}</p>
       <div
         inert={!show}
-        className={`pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+        className={`pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none ${
           show ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 motion-reduce:translate-y-0'
         }`}
       >
@@ -69,7 +69,7 @@ function Aviso({ title, detail, images }: Notice) {
           <AvatarGroup size="md" overflowMenu={false}>
             {images.slice(0, 3).map((src, i) => <Avatar key={i} variant="photo" src={src} />)}
           </AvatarGroup>
-          <Badge type="icon" state="success" icon="tick-circle" className="animate-pop absolute -bottom-0.5 -right-1" />
+          <Badge type="icon" state="success" icon="tick-circle" className="mov-pop absolute -bottom-0.5 -right-1" />
         </div>
       )}
       {!images && <Icon name="info-circle" size={24} />}

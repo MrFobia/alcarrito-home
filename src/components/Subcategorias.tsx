@@ -26,7 +26,7 @@ export function Subcategorias() {
           <li key={u.name} className="min-w-0 snap-start">
             <a
               href={hrefCategoria(u)}
-              className="group block h-full overflow-hidden rounded-[var(--ds-responsive-radius-container-on-canva)] border border-solid border-divisor bg-card text-ink no-underline transition-colors duration-200 hover:border-[var(--color-ds-border-general-hover-on-canva)] hover:bg-[var(--color-ds-background-container-hover-on-canva)]"
+              className="mov-sub block h-full overflow-hidden rounded-[var(--ds-responsive-radius-container-on-canva)] border border-solid border-divisor bg-card text-ink no-underline transition-colors duration-200 hover:border-[var(--color-ds-border-general-hover-on-canva)] hover:bg-[var(--color-ds-background-container-hover-on-canva)]"
             >
               <span className="block aspect-[4/3] overflow-hidden">
                 <img
@@ -37,7 +37,7 @@ export function Subcategorias() {
                   loading="lazy"
                   decoding="async"
                   style={{ objectPosition: encuadre[u.name] }}
-                  className="block size-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-105"
+                  className="block size-full object-cover"
                 />
               </span>
               <span className="block hyphens-auto break-words px-3 py-3 text-[14px] font-semibold leading-[18px] desktop:px-4 desktop:py-4 desktop:text-[16px] desktop:leading-[22px]">{u.name}</span>

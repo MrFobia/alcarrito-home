@@ -19,14 +19,9 @@ const piezas: { product: Product; x: number; y: number }[] = [
 export function Escena() {
   const ref = useReveal<HTMLElement>()
   const [abierta, setAbierta] = useState<string | null>(null)
-  // La luz se queda en el último producto mientras se apaga: así no salta de lugar al cerrar.
-  const [foco, setFoco] = useState(piezas[1])
   const scroller = useRef<HTMLDivElement>(null)
 
-  const abrir = (id: string) => {
-    setAbierta(id)
-    setFoco(piezas.find((p) => p.product.id === id)!)
-  }
+  const abrir = (id: string) => setAbierta(id)
   const cerrar = (id: string) => setAbierta((a) => (a === id ? null : a))
 
   const centrar = (x: number, behavior: ScrollBehavior) => {
@@ -74,11 +69,15 @@ export function Escena() {
       <div ref={scroller} className="overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[var(--ds-responsive-radius-container-on-canva)] [scrollbar-width:none]">
         <div className="relative aspect-[1328/486] h-[320px] overflow-hidden tablet:h-[440px] desktop:h-auto desktop:w-full">
           <img src={escena} alt="Escritorio con parlante, lámpara y termo" className="size-full max-w-none object-cover" />
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${abierta ? 'opacity-100' : 'opacity-0'}`}
-            style={{ background: `radial-gradient(circle at ${foco.x}% ${foco.y}%, transparent 12%, color-mix(in srgb, var(--color-ds-primitives-color-primary-n01) 50%, transparent) 42%)` }}
-          />
+          {/* Una luz por producto: al cambiar, una se funde con la otra en su sitio, sin saltar. */}
+          {piezas.map(({ product, x, y }) => (
+            <div
+              key={product.id}
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${abierta === product.id ? 'opacity-100' : 'opacity-0'}`}
+              style={{ background: `radial-gradient(circle at ${x}% ${y}%, transparent 12%, color-mix(in srgb, var(--color-ds-primitives-color-primary-n01) 50%, transparent) 42%)` }}
+            />
+          ))}
           {piezas.map(({ product, x, y }, i) => (
             <PuntoProducto
               key={product.id}

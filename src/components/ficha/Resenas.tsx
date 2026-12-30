@@ -1,120 +1,136 @@
-import { useMemo, useState } from 'react'
-import { Avatar, Button, Chip, ChipGroup, NumberRating, Pagination, StarRating } from 'antonia-bookcase'
-import { allProducts, formatCOP, type Product } from '../../data/catalog'
-import { resenas, type Resena } from '../../data/ficha/resenas'
-import { goToProduct } from '../../router'
+import { useMemo, useState, type CSSProperties } from 'react'
+import { Button, Card, Chip, ChipGroup, Pagination, RatingBar, StarRating } from 'antonia-bookcase'
+import type { Product } from '../../data/catalog'
+import { resenasDe, type Resena } from '../../data/ficha/resenas'
+import { goToProduct, productHref } from '../../router'
 import { useCart } from '../../cart'
 import { TituloFicha } from '../ui'
 import { useReveal } from '../useReveal'
 
 const POR_PAGINA = 3
-type Filtro = 'todas' | 'fotos' | 'cinco' | 'bateria'
 
-const cumple: Record<Filtro, (r: Resena) => boolean> = {
-  todas: () => true,
-  fotos: (r) => !!r.conFotos,
-  cinco: (r) => r.rating === 5,
-  bateria: (r) => /bater[ií]a/i.test(r.texto),
-}
-
-/** Sección 05 · Reseñas de la cámara (Figma 3328:918). Solo con datos del producto. */
+/**
+ * Sección 05 · Reseñas (Figma AlCarrito 2064:178674): a la izquierda el resumen con el reparto por estrellas y a la
+ * derecha las fotos de compradores, los filtros y las opiniones. Solo se pinta si el producto tiene reseñas.
+ */
 export function Resenas({ product }: { product: Product }) {
-  // key: al cambiar de producto se reinicia el estado (selección, filtros, preguntas nuevas).
-  return <ResenasInterno key={product.id} product={product} />
-}
-
-function ResenasInterno({ product }: { product: Product }) {
   const ref = useReveal<HTMLElement>()
+  // El reparto tiene su propio disparador: en celular queda muy por debajo del borde que activa la sección.
+  const refReparto = useReveal<HTMLDivElement>()
   const { notify } = useCart()
-  const datos = resenas[product.id]
-  const [filtro, setFiltro] = useState<Filtro>('todas')
+  const datos = useMemo(() => resenasDe(product), [product])
+  const [filtroId, setFiltroId] = useState('todas')
   const [pagina, setPagina] = useState(1)
-  const lista = useMemo(() => (datos ? datos.resenas.filter(cumple[filtro]) : []), [datos, filtro])
+  // Las opiniones solo entran animadas después de filtrar o paginar, no en la primera carga.
+  const [cambiado, setCambiado] = useState(false)
   if (!datos) return null
 
-  const paginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA))
-  const actual = Math.min(pagina, paginas)
-  const visibles = lista.slice((actual - 1) * POR_PAGINA, actual * POR_PAGINA)
-  const filtros: { id: Filtro; label: string }[] = [
-    { id: 'todas', label: 'Todas' },
-    { id: 'fotos', label: 'Con fotos' },
-    { id: 'cinco', label: '5 estrellas' },
-    { id: 'bateria', label: 'Batería' },
-  ]
+  const { promedio, total, distribucion, fotos, filtros } = datos
+  const filtro = filtros.find((f) => f.id === filtroId) ?? filtros[0]
+  const paginas = Math.ceil(filtro.total / POR_PAGINA)
+  const inicio = (pagina - 1) * POR_PAGINA
+  // Las páginas salen del total; mientras no haya servicio, las reseñas de ejemplo se repiten para llenarlas.
+  const visibles = Array.from({ length: Math.min(POR_PAGINA, filtro.total - inicio) }, (_, i) => filtro.lista[(inicio + i) % filtro.lista.length])
 
   return (
-    <section ref={ref} id="resenas" className="reveal scroll-mt-24 px-canva pb-4 pt-8 desktop:pt-10" aria-labelledby="ficha-resenas-titulo">
-      <TituloFicha id="ficha-resenas-titulo">{datos.titulo}</TituloFicha>
-
-      <div className="mt-5 flex flex-col items-start gap-5 tablet:mt-6 desktop:min-h-[72px] desktop:flex-row desktop:items-center desktop:justify-between">
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="w-14 text-[32px] font-semibold leading-10 text-ink">{String(datos.promedio).replace('.', ',')}</span>
-          <div className="flex flex-col gap-1">
-            <StarRating size="sm" readOnly value={Math.round(datos.promedio)} label={`${datos.promedio} de 5`} />
-            <span className="text-[14px] font-light leading-5 text-apoyo">de 5 · {datos.total} opiniones verificadas</span>
-          </div>
-          <Button variant="secondary" size="sm" onClick={() => notify('Podrás escribir tu reseña cuando recibas el producto')}>Escribir una reseña</Button>
-        </div>
-        <ChipGroup
-          selectionMode="single"
-          aria-label="Filtrar reseñas"
-          value={[filtro]}
-          onValueChange={(v) => {
-            if (v[0]) {
-              setFiltro(v[0] as Filtro)
-              setPagina(1)
-            }
-          }}
-          className="flex flex-wrap gap-2"
-        >
-          {filtros.map((f) => (
-            <Chip key={f.id} value={f.id} icon={false}>{f.label}</Chip>
-          ))}
-        </ChipGroup>
+    <section ref={ref} id="resenas" className="reveal flex scroll-mt-32 flex-col gap-6 px-canva py-8 desktop:py-10" aria-labelledby="ficha-resenas-titulo">
+      <div className="flex flex-wrap items-baseline gap-x-2">
+        <TituloFicha id="ficha-resenas-titulo">{datos.titulo}</TituloFicha>
+        <p className="text-[14px] font-light leading-5 text-body">{total} reseñas</p>
       </div>
 
-      <div className="mt-8 flex flex-col gap-6 desktop:mt-10 desktop:min-h-[196px] desktop:flex-row desktop:items-stretch desktop:gap-8">
-        {visibles.length === 0 && <p className="text-[14px] font-light leading-6 text-apoyo">No hay reseñas con este filtro.</p>}
-        {visibles.map((r, i) => {
-          const v = r.variante
-          const ficha = v.id && allProducts[v.id] ? v.id : null
-          return (
-            <div key={r.id} className="contents">
-              {i > 0 && <div className="h-px self-stretch bg-divisor desktop:h-auto desktop:w-px" aria-hidden="true" />}
-              <article className="flex w-full flex-col desktop:min-w-0 desktop:max-w-[396px] desktop:flex-1 items-start gap-4">
-                <div className="flex w-full items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <Avatar variant={r.avatar ? 'photo' : 'initials'} size="md" src={r.avatar} name={r.nombre} />
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-[16px] font-semibold leading-5 text-ink">{r.nombre}</span>
-                      <span className="text-[12px] font-light leading-5 text-apoyo">{r.ciudad}</span>
-                    </div>
-                  </div>
-                  <NumberRating value={r.rating} />
-                </div>
-                <p className="text-[14px] font-light leading-6 text-body">{r.texto}</p>
-                <div className="flex items-center gap-3 pt-2">
-                  <img src={v.image} alt="" className="size-11 shrink-0 rounded-lg object-cover" />
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-[14px] font-semibold leading-5 text-ink">{v.nombre} · {formatCOP(v.precio)}</span>
-                    {ficha && (
-                      <Button variant="tertiary" size="xs" className="self-start" href={`#/producto/${ficha}`} onClick={(e) => { e.preventDefault(); goToProduct(ficha) }}>
-                        Ver variante
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </article>
+      <div className="grid items-start gap-6 desktop:grid-cols-[minmax(320px,432px)_minmax(0,1fr)]">
+        <Card variant="simple" contrast="on-canva">
+          <div className="flex flex-col gap-6">
+            <p className="flex items-baseline gap-2">
+              <span className="text-[48px] font-semibold leading-[52px] text-ink">{String(promedio).replace('.', ',')}</span>
+              <span className="text-[14px] font-light leading-5 text-body">de 5</span>
+            </p>
+            <StarRating size="sm" readOnly value={promedio} />
+            <p className="text-[16px] font-light leading-[22px] text-body">Basado en {total} reseñas</p>
+            <div ref={refReparto} className="ficha-reparto flex gap-3">
+              {/* El lector de pantalla ya oye «5 estrellas» en cada barra. */}
+              <div aria-hidden="true" className="flex flex-col gap-2 text-[16px] font-light leading-5 text-body">
+                {distribucion.map((d) => <span key={d.stars}>{d.stars}</span>)}
+              </div>
+              <RatingBar className="reparto min-w-0 flex-1" distribution={distribucion} label="Reseñas por cantidad de estrellas" />
             </div>
-          )
-        })}
-      </div>
+            <div className="flex flex-col gap-2">
+              <Button variant="secondary" size="md" fullWidth onClick={() => notify('Podrás escribir tu reseña cuando recibas el producto')}>Escribir una reseña</Button>
+              <p className="text-[14px] font-light leading-5 text-body">Solo pueden opinar quienes compraron este producto.</p>
+            </div>
+          </div>
+        </Card>
 
-      {paginas > 1 && (
-        <div className="mt-8 flex justify-center desktop:mt-10">
-          <Pagination type="numeric" page={actual} totalPages={paginas} onPageChange={setPagina} />
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex flex-col gap-3">
+            {fotos.length > 0 && (
+              <>
+                <h3 className="text-[16px] font-semibold leading-5 text-ink">Fotos de compradores</h3>
+                <ul className="grid max-w-[528px] grid-cols-5 gap-2 tablet:gap-3" aria-label="Fotos de compradores">
+                  {fotos.map((f, i) => (
+                    <li key={f} className="ficha-foto aspect-square overflow-hidden rounded-[16px] tablet:rounded-[32px]">
+                      <img src={f} alt={`Foto ${i + 1} de ${fotos.length}`} loading="lazy" className="size-full object-cover" />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <ChipGroup
+              selectionMode="single"
+              aria-label="Filtrar reseñas"
+              value={[filtro.id]}
+              onValueChange={(v) => {
+                if (!v[0]) return
+                setFiltroId(v[0])
+                setPagina(1)
+                setCambiado(true)
+              }}
+              className="flex flex-wrap gap-2"
+            >
+              {filtros.map((f) => (
+                <Chip key={f.id} value={f.id} icon={false}>{f.id === 'fotos' || f.id === 'cinco' ? `${f.texto} (${f.total})` : f.texto}</Chip>
+              ))}
+            </ChipGroup>
+          </div>
+          <ul key={`${filtro.id}-${pagina}`} className="flex flex-col gap-4" aria-label="Opiniones">
+            {visibles.map((r, i) => (
+              <li key={r.nombre} className={cambiado ? 'mov-entra flex' : 'flex'} style={{ '--i': i } as CSSProperties}>
+                <Opinion resena={r} />
+              </li>
+            ))}
+          </ul>
+          {paginas > 1 && (
+            <div className="flex justify-center">
+              <Pagination type="numeric" page={pagina} totalPages={paginas} onPageChange={(n) => { setPagina(n); setCambiado(true) }} />
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </section>
+  )
+}
+
+function Opinion({ resena: r }: { resena: Resena }) {
+  const { otroId } = r
+  return (
+    <Card variant="simple" contrast="on-canva">
+      <article className="flex flex-col gap-2">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="min-w-0 text-[16px] font-semibold leading-5 text-ink">{r.nombre}</h3>
+          <p className="shrink-0 text-[14px] font-light leading-5 text-body">{r.fecha}</p>
+        </div>
+        <StarRating size="sm" readOnly value={r.estrellas} />
+        <p className="text-[16px] font-light leading-[22px] text-body">{r.texto}</p>
+        <p className="flex flex-wrap items-center gap-x-1 text-[14px] font-light leading-5 text-body">
+          Compró:{' '}
+          {otroId ? (
+            <Button variant="tertiary" size="xs" href={productHref(otroId)} onClick={(e) => { e.preventDefault(); goToProduct(otroId) }}>{r.compro}</Button>
+          ) : (
+            r.compro
+          )}
+        </p>
+      </article>
+    </Card>
   )
 }

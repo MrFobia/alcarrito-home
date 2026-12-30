@@ -1,0 +1,19 @@
+/*
+ * Ritmo común de las microinteracciones. Se animan transform (translate, scale, rotate), opacity y color.
+ * Única excepción: el panel de la Product card, que sí anima su alto (comunes.css).
+ * Cada regla con movimiento vive dentro de `@media (prefers-reduced-motion: no-preference)`; las de puntero, además,
+ * dentro de `(hover: hover) and (pointer: fine)`.
+ */
+:root {
+  --mov-toque: 120ms;
+  --mov-corto: 200ms;
+  --mov-medio: 320ms;
+  /* Superficies grandes: paneles que crecen y fotos que se acercan. */
+  --mov-panel: 480ms;
+  --mov-foto: 700ms;
+  --mov-suave: cubic-bezier(.4, 0, .1, 1);
+  --mov-salida: cubic-bezier(.2, 0, 0, 1);
+}
+
+/* Entrada compartida: fundido y 8 px hacia arriba. */
+@keyframes mov-entra { from { opacity: 0; translate: 0 8px; } }

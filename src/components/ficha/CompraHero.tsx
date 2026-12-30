@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Breadcrumb, BreadcrumbItem, Button, ButtonCorner, Card, Chip, ChipGroup, NumberPicker, StarRating, Tag } from 'antonia-bookcase'
 import { formatCOP, type Product } from '../../data/catalog'
 import { shortName, tiendaDe } from '../../data/ficha/productos'
 import { compra, envioNeutro, pagos, politicas } from '../../data/ficha/compra'
-import { resenas } from '../../data/ficha/resenas'
+import { resenasDe } from '../../data/ficha/resenas'
 import { useCart } from '../../cart'
 import { irA } from '../../scroll'
+import { Cambia } from './Cambia'
 import { Claves } from './Claves'
 import { GaleriaMovil } from './GaleriaMovil'
 import { BAJO_LA_FOTO } from './medidas'
@@ -44,8 +45,20 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
   const maxQty = d?.stock ?? 99
   const desktop = useMedia(DESKTOP)
 
+  // La foto nueva entra sobre la anterior: sin el fondo detrás se vería un parpadeo oscuro.
+  const marco = useRef<HTMLDivElement>(null)
+  const anterior = useRef(fotos[activa].foto)
+  useLayoutEffect(() => {
+    const antes = anterior.current
+    anterior.current = fotos[activa].foto
+    const img = marco.current?.querySelector<HTMLImageElement>('[data-figma-part="Canva"] img')
+    if (!img || antes === fotos[activa].foto || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+    img.parentElement!.style.background = `url("${antes}") center / cover`
+    img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.2, 0, 0, 1)' })
+  }, [activa, fotos])
+
   // Si la ficha tiene la sección de reseñas, el conteo es el de esa sección y lleva a ella.
-  const conResenas = resenas[p.id]
+  const conResenas = resenasDe(p)
   const totalResenas = conResenas?.total ?? d?.resenas
   // Las fotos son del primer color; al elegir otro se avisa para que nadie espere verlo en la foto.
   const colorDeFotos = d?.colores?.[0]
@@ -60,7 +73,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
             onClick={() => verFoto(i)}
             aria-label={`Ver foto ${i + 1} de ${fotos.length}`}
             aria-current={i === activa}
-            className={`block size-[68px] cursor-pointer overflow-hidden rounded-xl -outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus ${
+            className={`ficha-mini block size-[68px] cursor-pointer overflow-hidden rounded-xl -outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus ${
               i === activa ? 'border-2 border-ink' : 'border border-line'
             }`}
           >
@@ -78,6 +91,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
   )
   const favorito = (
     <ButtonCorner
+      className="favorito-ficha"
       variant="favorite"
       contrast="on-canva"
       pressed={fav}
@@ -104,7 +118,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
         {desktop ? (
           <div className="min-w-0">
             {/* 120 = encabezado compacto (96) + 24. El alto deja libre abajo el espacio del dock. */}
-            <div className="sticky top-[120px] flex h-[calc(100dvh-224px)] min-h-[420px] gap-4">
+            <div ref={marco} className="sticky top-[120px] flex h-[calc(100dvh-224px)] min-h-[420px] gap-4">
               {riel}
               <Card
                 variant="photo"
@@ -140,7 +154,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
           <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 tablet:flex-nowrap">
   <div className="flex flex-col gap-2">
     <div className="flex flex-wrap items-center gap-x-2">
-      <span className="titulo-seccion text-ink">{formatCOP(price)}</span>
+      <span className="titulo-seccion text-ink"><Cambia valor={price}>{formatCOP(price)}</Cambia></span>
       {/* El precio anterior y el descuento bajan juntos cuando no caben al lado. */}
       {oldPrice && (
         <span className="flex items-center gap-2 whitespace-nowrap">
@@ -199,7 +213,7 @@ export function CompraHero({ product: p, seleccion: sel, galeria: g, children }:
   <Button variant="secondary" className="min-w-0 tablet:flex-1" onClick={() => sel.validar() && add(sel.producto, sel.qty)}>Agregar al carrito</Button>
           </div>
 
-          <Claves product={p} />
+          <Claves product={p} seleccion={sel} />
           {line}
           <div className="flex items-center justify-between gap-4">
   <div className="flex min-w-0 flex-col gap-0.5">

@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import hero from '../assets/img/hero.jpg'
 import heroVideo from '../assets/hero-audifonos.mp4'
-import { Button, Chip, ChipGroup, Icon } from 'antonia-bookcase'
-import { POPULARES } from '../data/buscar'
-import { goToSearch } from '../router'
+import { Button, Icon } from 'antonia-bookcase'
 import { irA } from '../scroll'
 import { Dock } from './Dock'
 import { BUSCADOR_HERO } from './useBuscadorHero'
@@ -50,7 +48,7 @@ export function Hero() {
 
   return (
     // El alto deja asomar el título y la imagen de Categorías en la primera pantalla.
-    <section ref={ref} onMouseMove={onMove} className="relative -mt-16 h-[clamp(580px,calc(100svh-180px),620px)] overflow-hidden max-[359px]:h-[632px] tablet:-mt-20 tablet:h-[clamp(600px,calc(100svh-200px),680px)] desktop:-mt-24 desktop:h-[clamp(540px,calc(100svh-180px),760px)]">
+    <section ref={ref} onMouseMove={onMove} className="relative -mt-16 h-[clamp(484px,calc(100svh-276px),524px)] overflow-hidden max-[359px]:h-[536px] tablet:-mt-20 tablet:h-[clamp(548px,calc(100svh-252px),628px)] desktop:-mt-24 desktop:h-[clamp(540px,calc(100svh-180px),760px)]">
       {/* Se recorta 2 px antes del borde: con zoom, el video dejaba una línea bajo el degradado. */}
       <div className="absolute inset-x-0 bottom-0.5 top-0 overflow-hidden">
       <div className="absolute inset-0 will-change-transform" style={{ transform: `translate3d(${m.x * -14 * mover}px, ${(y * 0.38 + m.y * -10) * mover}px, 0) scale(1.08)` }}>
@@ -92,24 +90,18 @@ export function Hero() {
         </p>
         {/* Reserva el lugar del buscador, que vive en el encabezado y se ubica aquí mientras la página está arriba. */}
         <div id={BUSCADOR_HERO} className="mt-6 h-16 w-full max-w-[720px] tablet:mt-7" />
-        <div className="mt-5 flex flex-col items-center gap-3 tablet:flex-row">
-          <p id="hero-populares" className="text-[14px] font-light leading-5 text-sub">Popular ahora</p>
-          <ChipGroup aria-labelledby="hero-populares" className="flex flex-wrap justify-center gap-2">
-            {POPULARES.map((t) => <Chip key={t} icon={false} onClick={() => goToSearch(t)}>{t}</Chip>)}
-          </ChipGroup>
-        </div>
       </div>
 
-      {/* Pie del hero: pausa del video a la izquierda, y al centro el botón que baja al contenido. */}
+      {/* Pie del hero: al centro, el botón que baja al contenido. La pausa del video solo aparece al llegar con el teclado. */}
       <div className="absolute inset-x-canva bottom-4 grid grid-cols-[1fr_auto_1fr] items-center desktop:bottom-5" style={{ opacity: fade }}>
         <div className="flex items-center">
           {vid && (
-            <Button variant="tertiary" size="xs" iconOnly touchTarget aria-label={pausado ? 'Reanudar el video' : 'Pausar el video'} onClick={() => setPausado((v) => !v)}>
+            <Button variant="tertiary" size="xs" iconOnly touchTarget className="pointer-events-none opacity-0 focus-visible:opacity-100" aria-label={pausado ? 'Reanudar el video' : 'Pausar el video'} onClick={() => setPausado((v) => !v)}>
               <Icon name={pausado ? 'play' : 'pause'} size={16} />
             </Button>
           )}
         </div>
-        <Button variant="secondary" size="sm" iconOnly touchTarget aria-label="Ver más contenido" onClick={() => irA('universos')}>
+        <Button variant="tertiary" size="xs" iconOnly touchTarget aria-label="Ver más contenido" onClick={() => irA('universos')}>
           <Icon name="chevron-down" size={20} className="aviso-scroll" />
         </Button>
       </div>

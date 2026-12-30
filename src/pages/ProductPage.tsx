@@ -13,13 +13,12 @@ import { Relacionados } from '../components/ficha/Relacionados'
 import { DockFicha } from '../components/ficha/DockFicha'
 import { Dock } from '../components/Dock'
 import { EmptyState } from 'antonia-bookcase'
-import { DESKTOP, useMedia } from '../useMedia'
 
 /**
- * Ficha de producto (Figma 3307:276): compra · ficha técnica · combo · reseñas · preguntas · más de la tienda ·
+ * Ficha de producto (Figma 3307:276): compra · ficha técnica · preguntas · combo · reseñas · más de la tienda ·
  * relacionados · dock. Ficha técnica, reseñas y preguntas solo se pintan si el producto tiene datos (devuelven null si no).
  * La galería queda fija mientras pasa la información (a un lado en escritorio, arriba en móvil y tablet) y se libera en el
- * combo. En escritorio las preguntas van en la columna de información.
+ * combo. Las preguntas van en la columna de información: resuelven dudas antes de ofrecer más productos.
  */
 export function ProductPage({ id }: { id: string }) {
   const p = findProduct(id)
@@ -38,7 +37,6 @@ export function ProductPage({ id }: { id: string }) {
 function Ficha({ product: p }: { product: Product }) {
   const seleccion = useSeleccion(p)
   const galeria = useGaleria(p)
-  const desktop = useMedia(DESKTOP)
 
   // Con varias fichas abiertas, la pestaña dice cuál es cada una.
   useEffect(() => {
@@ -52,12 +50,11 @@ function Ficha({ product: p }: { product: Product }) {
   return (
     <main>
       <CompraHero product={p} seleccion={seleccion} galeria={galeria}>
-        <FichaTecnica product={p} />
-        {desktop && <Preguntas product={p} />}
+        <FichaTecnica product={p} seleccion={seleccion} />
+        <Preguntas product={p} />
       </CompraHero>
       <CompranJuntos product={p} seleccion={seleccion} />
       <Resenas product={p} />
-      {!desktop && <Preguntas product={p} />}
       <MasDeTienda product={p} />
       <Relacionados product={p} />
       <DockFicha product={p} seleccion={seleccion} />

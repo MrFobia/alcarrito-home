@@ -17,14 +17,14 @@ const ENFOQUE: Record<string, string> = { reloj: '45% 60%', difusor: '22% 50%', 
 /** La tarjeta entera enlaza a la ficha; el nombre va debajo, sobre fondo sólido, y es el nombre del enlace. */
 function Regalo({ p, className }: { p: Product; className: string }) {
   return (
-    <a href={productHref(p.id)} className="group flex min-h-11 min-w-0 flex-col gap-2 rounded-[var(--ds-responsive-radius-container-on-card)] text-ink no-underline outline-offset-4">
+    <a href={productHref(p.id)} className="mov-regalo group flex min-h-11 min-w-0 flex-col gap-2 rounded-[var(--ds-responsive-radius-container-on-card)] text-ink no-underline outline-offset-4">
       <span className={`block overflow-clip rounded-[var(--ds-responsive-radius-container-on-card)] ${className}`}>
         <img
           src={foto(p)}
           alt=""
           loading="lazy"
           style={{ objectPosition: ENFOQUE[p.id] }}
-          className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+          className="size-full object-cover"
         />
       </span>
       <span className="text-[14px] font-semibold leading-5 underline-offset-4 group-hover:underline group-focus-visible:underline">{p.name}</span>
@@ -56,7 +56,7 @@ export function BannerTemporada() {
   )
 
   return (
-    <section ref={ref} aria-labelledby="temporada-titulo" className="reveal mx-auto max-w-[1440px] px-canva py-8 desktop:py-14">
+    <section ref={ref} aria-labelledby="temporada-titulo" className="reveal mov-banner mx-auto max-w-[1440px] px-canva py-8 desktop:py-14">
       <Card className="text-ink">
       <div className="flex flex-col gap-6 tablet:gap-8 desktop:grid desktop:grid-cols-[4fr_8fr] desktop:items-stretch">
         <div className="flex flex-col items-start gap-6 desktop:justify-between">

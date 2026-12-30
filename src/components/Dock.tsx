@@ -40,7 +40,7 @@ export function CarritoEnDock() {
             {tablet && <button
               onClick={() => setQty(lineKey(p), 0)}
               aria-label={`Quitar ${p.name}`}
-              className="absolute left-[30px] top-0 grid size-[18px] cursor-pointer place-items-center rounded-full border border-card bg-spec text-ink-btn"
+              className="dock-quitar absolute left-[30px] top-0 grid size-[18px] cursor-pointer place-items-center rounded-full border border-card bg-spec text-ink-btn"
             >
               <Icon name="close" size={12} />
             </button>}

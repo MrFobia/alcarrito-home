@@ -1,0 +1,90 @@
+/* Microinteracciones: comunes. Ritmos y reglas en base.css. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /*
+   * Botón de CAOS (no expone atributo propio: se reconoce por sus clases base). La transición repite la del componente,
+   * porque esta regla la reemplaza. El buscador ya tiene sus animaciones y queda fuera.
+   */
+  :is(button, a).group.select-none.gap-ds-space-button-lg:not(.buscador *, .panel-busqueda *) {
+    transition: background-color .3s ease-out, border-color .3s ease-out, color .3s ease-out, scale var(--mov-corto) var(--mov-salida);
+  }
+  :is(button, a)[data-figma-part="Button corner "], .favorito-ficha {
+    transition: background-color var(--mov-corto) ease-out, box-shadow var(--mov-corto) ease-out, color var(--mov-corto) ease-out, scale var(--mov-corto) var(--mov-salida);
+  }
+  .dock-quitar { transition: scale var(--mov-corto) var(--mov-salida); }
+  :is(button, a).group.select-none.gap-ds-space-button-lg:not(.buscador *, .panel-busqueda *):active:not(:disabled, [aria-disabled="true"]) {
+    scale: .97;
+    transition-duration: .3s, .3s, .3s, var(--mov-toque);
+  }
+  :is(button, a)[data-figma-part="Button corner "]:active:not(:disabled), .favorito-ficha:active, .dock-quitar:active {
+    scale: .94;
+    transition-duration: var(--mov-toque);
+  }
+
+  /*
+   * Chip de CAOS. El asentamiento pide selección y foco de puntero: así no corre al cargar ni al volver con el teclado.
+   * Una transición no sirve aquí, porque la presión se suelta antes de que el chip quede seleccionado.
+   */
+  [data-chip-root]:has(> button[data-chip-body]:not(:disabled)) {
+    transition: background-color .2s ease-out, box-shadow .2s ease-out, scale var(--mov-corto) var(--mov-salida);
+  }
+  [data-chip-root]:has(> button[data-chip-body]:active:not(:disabled)) {
+    scale: .97;
+    transition: background-color .2s ease-out, box-shadow .2s ease-out, scale var(--mov-toque) var(--mov-salida);
+  }
+  [data-chip-root]:has(> button[data-chip-body]:is([aria-checked="true"], [aria-pressed="true"]):focus:not(:focus-visible, :active)) {
+    animation: mov-asienta var(--mov-medio) var(--mov-salida);
+  }
+
+  /* Product card: la foto crece dentro de su marco, que ya recorta. */
+  .pcard [data-figma-part="Subtract"] img { transition: scale var(--mov-foto) var(--mov-suave); }
+  .pcard .fav-pop [data-slot="icon"], .pcard .fav-pop[data-slot="icon"] { animation: mov-corazon var(--mov-medio) var(--mov-salida); }
+  .pcard-entra [data-figma-part="Number picker input"] { animation: mov-entra var(--mov-corto) var(--mov-salida) backwards; }
+
+  /* Menú, ruta de navegación y pie: CAOS cambia el color de golpe. */
+  header nav :is(a, button, button svg, button [data-figma-part="Icon-sizes"]), nav[aria-label]:not(footer *) li a { transition: color var(--mov-corto) ease-out, background-color var(--mov-corto) ease-out; }
+
+  /* Carrito: contador e icono del encabezado, y la marca de confirmación del dock. */
+  .mov-pop { animation: pop var(--mov-medio) ease; }
+  .mov-carro { animation: mov-carro var(--mov-medio) var(--mov-salida); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .pcard:hover [data-figma-part="Subtract"] img { scale: 1.06; }
+
+  /*
+   * Panel de la Product card. CAOS muestra la descripción y las acciones quitándoles `sr-only`: aparecen en un cuadro.
+   * Aquí siguen en el flujo con alto 0 y crecen; el margen negativo descuenta el `gap` mientras están plegadas. Siguen
+   * disponibles para el lector de pantalla y el teclado, que las abre con el foco.
+   */
+  .pcard :is([data-figma-part="Status"], .sr-only:has(> [data-figma-part="Desktop"])).sr-only {
+    position: static;
+    width: auto;
+    margin: 0;
+    clip-path: none;
+    white-space: normal;
+    transition: max-height var(--mov-panel) var(--mov-suave), grid-template-rows var(--mov-panel) var(--mov-suave), margin var(--mov-panel) var(--mov-suave), opacity var(--mov-medio) ease-out 140ms;
+  }
+  .pcard [data-figma-part="Status"].sr-only { height: auto; max-height: 36px; overflow: hidden; }
+  .pcard .sr-only:has(> [data-figma-part="Desktop"]) { display: grid; height: auto; grid-template-rows: 1fr; overflow: visible; }
+  /* El recorte deja 6 px para el anillo de foco del botón. */
+  .pcard .sr-only > [data-figma-part="Desktop"] { min-height: 0; overflow: clip; overflow-clip-margin: 6px; }
+  .pcard:not(:hover, :focus-within) :is([data-figma-part="Status"], .sr-only:has(> [data-figma-part="Desktop"])).sr-only {
+    opacity: 0;
+    transition-delay: 0s;
+    transition-duration: var(--mov-panel), var(--mov-panel), var(--mov-panel), var(--mov-toque);
+  }
+  .pcard:not(:hover, :focus-within) [data-figma-part="Status"].sr-only { max-height: 0; margin-top: -8px; }
+  .pcard:not(:hover, :focus-within) .sr-only:has(> [data-figma-part="Desktop"]) { grid-template-rows: 0fr; margin-top: -12px; }
+
+  /* Pie de página. `translate` no aplica a elementos en línea: los enlaces de texto pasan a inline-block. */
+  footer :is(li, [data-figma-part="Social"]) a { transition: translate var(--mov-corto) var(--mov-salida), text-decoration-color var(--mov-corto) ease-out; }
+  footer li span > a:not(:hover) { text-decoration: underline transparent; }
+  footer li span > a { display: inline-block; }
+  footer li span > a:hover { translate: 2px 0; }
+  footer [data-figma-part="Social"] a:hover { translate: 0 -2px; }
+}
+
+@keyframes mov-asienta { 0% { scale: .97; } 55% { scale: 1.02; } }
+@keyframes mov-corazon { 50% { scale: 1.25; } }
+@keyframes mov-carro { 35% { rotate: -10deg; } 70% { rotate: 5deg; } }

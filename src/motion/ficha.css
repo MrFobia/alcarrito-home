@@ -1,0 +1,28 @@
+/* Microinteracciones: ficha. Ritmos y reglas en base.css. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Dato que cambia (precio, total) y contenido que llega por una acción (filas, opiniones, pregunta nueva). */
+  .mov-cambia { animation: ficha-cambia var(--mov-corto) var(--mov-salida); }
+  .mov-entra { animation: mov-entra var(--mov-corto) var(--mov-salida) calc(var(--i, 0) * 40ms) backwards; }
+
+  /* Miniaturas y combo: presión. */
+  .ficha-mini { transition: scale var(--mov-toque) var(--mov-salida); }
+  .ficha-mini:active { scale: .97; }
+  .ficha-mini img { transition: scale var(--mov-corto) var(--mov-salida); }
+  .ficha-combo { transition: scale var(--mov-toque) var(--mov-salida); }
+  .ficha-combo:has(label:active, input:active) { scale: .97; }
+  .ficha-combo-enlace [data-figma-part="canva"] img,
+  .ficha-foto img { transition: scale var(--mov-corto) var(--mov-salida); }
+
+  /* Reparto de estrellas: se llena al verse. La barra de CAOS ya anima su transform: basta con soltarla desde 0. */
+  .ficha-reparto [data-figma-part="Bar"] { transition-delay: 120ms; }
+  .ficha-reparto:not(.is-in) [data-figma-part="Bar"] { transform: scaleX(0); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ficha-mini:hover img,
+    .ficha-combo-enlace:hover [data-figma-part="canva"] img,
+    .ficha-foto:hover img { scale: 1.04; }
+  }
+}
+
+@keyframes ficha-cambia { from { opacity: 0; translate: 0 4px; } }

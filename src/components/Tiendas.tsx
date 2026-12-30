@@ -39,7 +39,7 @@ function TarjetaTienda({ tienda: t, productos, activo }: { tienda: Tienda; produ
                 <span className="truncate text-[14px] font-semibold leading-5">{shortName[p.id] ?? p.name}</span>{' '}
                 <span className="text-[14px] font-light leading-5 text-sub">{formatCOP(p.price)}</span>
               </span>
-              <Icon name="chevron-right" size={20} className="shrink-0" />
+              <Icon name="chevron-right" size={20} className="mov-flecha shrink-0" />
             </a>
           ))}
         </div>

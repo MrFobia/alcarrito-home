@@ -6,8 +6,8 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
     imagen: new URL('../../../assets/ficha/relleno/tecnologia/studio-oscura.jpg', import.meta.url).href,
     alt: 'Audífonos negros sobre una superficie de piedra oscura con luz lateral cálida',
     etiquetas: [
-      { label: 'ACÚSTICA', texto: 'ANC Adaptativa 42 dB' },
-      { label: 'AUTONOMÍA', texto: '40 h batería USB-C' },
+      { label: 'ACÚSTICA', texto: 'ANC adaptativa de 42 dB' },
+      { label: 'AUTONOMÍA', texto: 'Hasta 40 h de batería' },
     ],
     filas: [
       ['Cancelación', 'ANC adaptativa · 42 dB'],
@@ -54,7 +54,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
       ['Controles', 'Volumen, pausa y llamada'],
       ['Micrófono', 'Manos libres integrado'],
       ['Dimensiones', '17 × 9 × 5 cm'],
-      ['Entrada auxiliar', 'Cable de 3,5 mm incluido'],
+      ['Entrada auxiliar', '3,5 mm · cable no incluido'],
       ['En la caja', 'Parlante, cable USB-C y manual'],
     ],
   },
@@ -64,7 +64,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
     alt: 'Parlante hexagonal negro sobre una mesa de madera oscura con luz lateral',
     etiquetas: [
       { label: 'SONIDO', texto: '360° · Bluetooth' },
-      { label: 'DISEÑO', texto: 'Tela hexagonal mate' },
+      { label: 'DISEÑO', texto: 'Diseño hexagonal en tela mate' },
     ],
     filas: [
       ['Conectividad', 'Bluetooth 5.2 y Wi-Fi'],
@@ -97,7 +97,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
     ],
     filas: [
       ['Tipo', 'Cámara instantánea'],
-      ['Revelado', 'Instantáneo · 90 s'],
+      ['Revelado', '90 segundos'],
       ['Formato de foto', 'Tarjeta de 62 × 46 mm'],
       ['Flash', 'Automático integrado'],
       ['Enfoque', '0,6 m a infinito'],
@@ -140,7 +140,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
       ['Ráfaga', '10 fotos por segundo'],
       ['Memoria', 'Tarjeta SD UHS-I'],
       ['Batería', 'Aprox. 380 fotos por carga'],
-      ['En la caja', 'Cuerpo, batería, cargador y correa'],
+      ['En la caja', 'Cuerpo, batería, cargador y correa · Lente 18-55 mm en ese kit'],
       ['Compatibilidad', 'App para iOS y Android'],
     ],
   },
@@ -159,7 +159,7 @@ export const fichatecnologia: Record<string, DatosFichaTecnica> = {
       ['Micrófono', 'Direccional con cable de 3,5 mm'],
       ['Trípode', 'Mini, con rótula de 360°'],
       ['Batería', '2 recargables USB-C'],
-      ['Memoria', 'Tarjeta SD de 64 GB'],
+      ['Memoria', 'SD 64 GB'],
       ['Peso del kit', '1,1 kg'],
       ['Condición', 'Nuevo · Empaque sellado'],
       ['Garantía', '12 meses con Tecno Foto'],

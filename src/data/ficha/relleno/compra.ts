@@ -13,7 +13,7 @@ const galeria = (id: string, grupo: string, fotos = id) => {
   return fs.map((f) => ({ thumb: f, foto: f }))
 }
 
-const OFERTA = 'Oferta hasta el 31 dic · IVA incluido'
+const OFERTA = 'Oferta hasta el 31 de dic. · IVA incluido'
 const GRATIS = 'Envío gratis con Inter Rapidísimo'
 const PAGO = 'Envío con Inter Rapidísimo'
 const g12 = 'Garantía 12 meses · Devoluciones sin costo 30 días'
@@ -33,7 +33,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
     sobre: {
       titulo: 'Sobre los audífonos',
       texto:
-        'Apaga el ruido de la oficina o del bus y concéntrate en tu música, tus llamadas o tu trabajo. La batería te dura toda la semana y se pliegan en su estuche para llevarlos a cualquier parte.',
+        'Apaga el ruido de la oficina o del bus y concéntrate en tu música, tus llamadas o tu trabajo. La batería te dura toda la semana. Los audífonos se pliegan en su estuche para que los lleves a cualquier parte.',
     },
     envio: { titulo: GRATIS, detalle: llegaEn(2) },
     politicas: g12,
@@ -194,7 +194,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
     sobre: {
       titulo: 'Sobre el termo',
       texto:
-        'Lleva tu café caliente a la oficina o tu agua fría a la caminata, sin que cambie la temperatura. La boca ancha facilita agregar hielo y limpiarlo por dentro.',
+        'Lleva tu café caliente a la oficina o tu agua fría a la caminata y conserva la temperatura por horas. La boca ancha facilita agregar hielo y limpiarlo por dentro.',
     },
     envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
@@ -328,7 +328,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
     sobre: {
       titulo: 'Sobre la tarjeta',
       texto:
-        'Guarda cientos de fotos y horas de video Full HD en una tarjeta que resiste agua y golpes. Sirve en la mayoría de cámaras SD y SDXC.',
+        'Guarda cientos de fotos y horas de video Full HD en una tarjeta que resiste agua y golpes. Sirve en la mayoría de cámaras con ranura SD.',
     },
     envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
@@ -388,7 +388,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
     sobre: {
       titulo: 'Sobre el bolso',
       texto:
-        'Cabe tu cámara, un lente y dos accesorios en un bolso que no estorba al viajar. Llévalo en la mano, al hombro o en el cinturón con el pasador.',
+        'Guarda tu cámara, un lente y dos accesorios en un bolso que no estorba al viajar. Llévalo en la mano, al hombro o en el cinturón con el pasador.',
     },
     envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,
@@ -408,7 +408,7 @@ export const compraRelleno: Record<string, DatosCompra> = {
     sobre: {
       titulo: 'Sobre las baterías',
       texto:
-        'Duplica el tiempo de grabación con una batería de repuesto siempre lista. Cárgalas por USB-C mientras usas la otra.',
+        'Duplica el tiempo de grabación con una batería de repuesto siempre lista. Carga una por USB-C mientras usas la otra.',
     },
     envio: { titulo: PAGO, detalle: llegaEn(2) },
     politicas: g12,

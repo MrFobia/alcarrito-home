@@ -49,8 +49,9 @@ export const compra: Record<string, DatosCompra> = {
       { thumb: asset('thumb5.jpg'), foto: asset('thumb5.jpg') },
     ],
     avatar: asset('thumb2.jpg'),
+    resenas: 128,
     vendidos: 350,
-    oferta: 'Oferta hasta el 31 dic · IVA incluido',
+    oferta: 'Oferta hasta el 31 de dic. · IVA incluido',
     kits: [
       { id: 'lente', label: 'Con lente gran angular', price: 1249900 },
       { id: 'lente-sd', label: 'Con lente y SD 64 GB', price: 1329900 },
@@ -72,7 +73,7 @@ export const compra: Record<string, DatosCompra> = {
 /** Envío, medios de pago y políticas: son de la tienda, así que van en todos los productos (texto neutro). */
 export const envioNeutro = { titulo: 'Envío con Inter Rapidísimo', detalle: 'Cambia la ciudad para ver cuándo llega' }
 export const pagos = {
-  detalle: 'Pago en Casa o tarjeta débito / crédito',
+  detalle: 'Pago en Casa, Bre-B o tarjeta débito o crédito',
   logos: [
     { nombre: 'Visa', src: asset('visa.svg'), w: 32, h: 10.39 },
     { nombre: 'Mastercard', src: asset('mastercard.svg'), w: 29.126, h: 18 },

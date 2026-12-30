@@ -27,7 +27,7 @@ const videos: Record<string, string> = {
 
 function Enlaces({ u }: { u: Universo }) {
   return (
-    <ul className="flex flex-wrap items-center gap-2" aria-label={`Subcategorías de ${u.name}`}>
+    <ul className="mov-enlaces flex flex-wrap items-center gap-2" aria-label={`Subcategorías de ${u.name}`}>
       {subcategoriasDe(u.category).map((s) => (
         <li key={s.nombre}>
           <Button variant="secondary" size="sm" href={hrefSubcategoria(s)}>{s.nombre}</Button>
@@ -100,6 +100,9 @@ function Escaparate({ activa }: { activa: number }) {
 function Recorrido() {
   const [activa, setActiva] = useState(0)
   const items = useRef<(HTMLLIElement | null)[]>([])
+  // Los enlaces de la primera fila ya están a la vista al cargar: solo entran animados después del primer cambio.
+  const [movido, setMovido] = useState(false)
+  if (activa !== 0 && !movido) setMovido(true)
 
   useEffect(() => {
     let io: IntersectionObserver
@@ -126,7 +129,7 @@ function Recorrido() {
   return (
     <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-start gap-10 [--alto-imagen:min(640px,calc(100svh-180px))] wide:gap-16">
       <Escaparate activa={activa} />
-      <ul className="flex flex-col divide-y divide-line">
+      <ul className="mov-filas flex flex-col divide-y divide-line" data-movido={movido || undefined}>
         {universes.map((u, i) => {
           const esActiva = i === activa
           return (
@@ -162,7 +165,7 @@ function Lista() {
     <ul className="grid grid-cols-2 gap-4 tablet:grid-cols-3 tablet:gap-x-4 tablet:gap-y-6">
       {universes.map((u) => (
         <li key={u.name} className="min-w-0">
-          <a href={hrefCategoria(u)} className="block rounded-[var(--ds-responsive-radius-container-on-canva)] text-ink no-underline">
+          <a href={hrefCategoria(u)} className="mov-uni block rounded-[var(--ds-responsive-radius-container-on-canva)] text-ink no-underline">
             <Card variant="photo" interactive src={u.image} className="h-[148px] tablet:h-[180px]">
               {/* El velo de la Card empieza muy abajo: este lo refuerza detrás del texto para que se lea sobre fotos claras. */}
               <div className="-m-oncard bg-[linear-gradient(to_bottom,transparent,color-mix(in_srgb,var(--color-ds-primitives-color-primary-n01)_64%,transparent)_40%)] p-oncard pt-8">

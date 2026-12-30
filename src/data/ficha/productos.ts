@@ -42,9 +42,9 @@ export type Tienda = { name: string; rating: number; tagline: string; detail: st
 
 /** Tiendas de la ficha. Tecno Foto viene de Figma; las demás reusan las tiendas del home. */
 export const tiendas: Record<string, Tienda> = {
-  tecnoFoto: { name: 'Tecno Foto', rating: 4.8, tagline: 'Tecnología', detail: 'Despacho hoy desde Bogotá · Garantía local 12 meses · 99 % a tiempo', oficial: true },
+  tecnoFoto: { name: 'Tecno Foto', rating: 4.8, tagline: 'Tecnología', detail: 'Despacho hoy desde Bogotá · Garantía local 12 meses · 99 % de entregas a tiempo', oficial: true },
   sonidoAndino: { name: 'Sonido Andino', rating: 4.8, tagline: 'Tecnología', detail: 'Despacho desde Medellín · Garantía local 12 meses', oficial: true },
-  homieStudio: { name: 'Homie Studio', rating: 4.9, tagline: 'Hogar y Muebles', detail: 'Despacho desde Bogotá · Curaduría de escritorio', oficial: true },
+  homieStudio: { name: 'Homie Studio', rating: 4.9, tagline: 'Hogar y Muebles', detail: 'Despacho desde Bogotá · Selección para tu escritorio', oficial: true },
   altosDelHuila: { name: 'Altos del Huila', rating: 4.9, tagline: 'Electrodomésticos', detail: 'Tostión semanal desde Pitalito', oficial: false },
   kanasWayuu: { name: 'Kanas Wayuu', rating: 4.8, tagline: 'Mujer', detail: 'Piezas hechas a mano en Riohacha', oficial: false },
   // El Mensajero de Papel solo vende libros: ningún producto del home es suyo. Libreta, termo, reloj y tenis son de Casa Nómada.

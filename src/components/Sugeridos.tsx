@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Button } from 'antonia-bookcase'
 import { allProducts, type Product } from '../data/catalog'
@@ -78,6 +78,24 @@ export function Sugeridos() {
   const [todos, setTodos] = useState(false)
   const resto = useRef<HTMLDivElement>(null)
   const columnas = wide ? COLUMNAS_TRES : COLUMNAS_DOS
+
+  // Marca cada tarjeta la primera vez que se ve, escalonando las que llegan juntas (ver motion/inicio.css).
+  const primera = useRef(true)
+  useEffect(() => {
+    const io = new IntersectionObserver((entradas) => {
+      entradas
+        .filter((e) => e.isIntersecting)
+        .forEach((e, i) => {
+          const el = e.target as HTMLElement
+          el.style.setProperty('--mov-i', String(Math.min(i, 6)))
+          el.dataset.mov = primera.current ? 'sube' : 'entra'
+          io.unobserve(el)
+        })
+      if (entradas.some((e) => e.isIntersecting)) primera.current = false
+    })
+    ref.current!.querySelectorAll<HTMLElement>('.pcard:not([data-mov])').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [ref, wide, tablet, todos])
 
   const verMas = () => {
     flushSync(() => setTodos(true))

@@ -1,0 +1,48 @@
+/* Microinteracciones: inicio. Ritmos y reglas en base.css. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Universos, escritorio: la categoría activa avanza y sus enlaces entran (desde el primer cambio, no al cargar). */
+  .mov-filas .titulo-bloque { transition: translate var(--mov-corto) var(--mov-salida); }
+  .mov-filas [aria-current] .titulo-bloque { translate: 4px 0; }
+  .mov-filas[data-movido] .mov-enlaces { animation: mov-entra var(--mov-corto) var(--mov-salida) backwards; }
+
+  /* Universos (móvil y tablet), Subcategorías y regalos del banner: la foto se acerca apenas; las tarjetas ceden al tocar. */
+  .mov-uni [data-figma-part="Canva"] img,
+  .mov-sub img,
+  .mov-regalo img { transition: scale var(--mov-foto) var(--mov-suave); }
+  .mov-uni { transition: scale var(--mov-toque) var(--mov-salida); }
+  /* Repite los colores de la tarjeta: esta regla reemplaza su `transition-colors`. */
+  .mov-sub { transition: color var(--mov-corto), background-color var(--mov-corto), border-color var(--mov-corto), scale var(--mov-toque) var(--mov-salida); }
+  :is(.mov-uni, .mov-sub):active { scale: .98; }
+
+  /* Tiendas: la fila del producto cede al tocar y su flecha avanza. Repite la transición de index.css y suma `scale`. */
+  .tienda-pila .tienda-producto { transition: transform .45s var(--mov-salida), opacity var(--mov-medio), background-color var(--mov-corto), scale var(--mov-toque) var(--mov-salida); }
+  .tienda-pila .tienda-producto:active { scale: .98; }
+  .tienda-producto .mov-flecha { transition: translate var(--mov-corto) var(--mov-salida); }
+  .tienda-producto:focus-visible .mov-flecha { translate: 4px 0; }
+
+  /*
+   * Sugeridos: cada tarjeta sube 8 px la primera vez que se ve. La tanda inicial no lleva opacidad, porque ya la funde
+   * el `reveal` de la sección. Es `animation` para no chocar con las transiciones de la tarjeta.
+   */
+  .is-in [data-mov] { animation: mov-sube var(--mov-medio) var(--mov-salida) calc(var(--mov-i) * 40ms) backwards; }
+  .is-in [data-mov="entra"] { animation-name: mov-entra; }
+
+  /* Resultados de búsqueda: entran al llegar y al cambiar de filtro o de búsqueda. */
+  .mov-resultados > *, .mov-vacio { animation: mov-entra var(--mov-medio) var(--mov-salida) backwards; }
+  .mov-resultados > :nth-child(2) { animation-delay: 40ms; }
+  .mov-resultados > :nth-child(3) { animation-delay: 80ms; }
+  .mov-resultados > :nth-child(4) { animation-delay: 120ms; }
+  .mov-resultados > :nth-child(5) { animation-delay: 160ms; }
+  .mov-resultados > :nth-child(6) { animation-delay: 200ms; }
+  .mov-resultados > :nth-child(n + 7) { animation-delay: 240ms; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mov-uni:hover [data-figma-part="Canva"] img { scale: 1.05; }
+    .mov-sub:hover img { scale: 1.06; }
+    .mov-banner:hover .mov-regalo img { scale: 1.03; }
+    .mov-banner .mov-regalo:hover img { scale: 1.06; }
+    .tienda-producto:hover .mov-flecha { translate: 4px 0; }
+  }
+}
+@keyframes mov-sube { from { translate: 0 8px; } }

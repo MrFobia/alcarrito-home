@@ -13,7 +13,7 @@ const simple = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-
 const claves = (t: string) => (simple(t).match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 3 && !COMUNES.has(w))
 const COMUNES = new Set(['como', 'cual', 'cuanto', 'cuando', 'donde', 'para', 'pero', 'puede', 'puedo', 'pueden', 'tiene', 'este', 'esta', 'esto', 'viene', 'sirve', 'producto'])
 
-/** Sección 06 · Preguntas sobre este producto (Figma 3328:1206); en escritorio, en la columna derecha de la ficha. Solo con datos del producto. */
+/** Sección 06 · Preguntas sobre este producto (Figma 3328:1206) en la columna de información, después de la ficha técnica. Solo con datos del producto. */
 export function Preguntas({ product }: { product: Product }) {
   // key: al cambiar de producto se reinicia el estado (selección, filtros, preguntas nuevas).
   return <PreguntasInterno key={product.id} product={product} />
@@ -22,6 +22,7 @@ export function Preguntas({ product }: { product: Product }) {
 function PreguntasInterno({ product }: { product: Product }) {
   const ref = useReveal<HTMLElement>()
   const { notify } = useCart()
+  // En móvil y tablet la columna de información ya es una superficie de card.
   const desktop = useMedia(DESKTOP)
   const datos = preguntas[product.id]
   const [texto, setTexto] = useState('')
@@ -45,7 +46,7 @@ function PreguntasInterno({ product }: { product: Product }) {
   }
 
   return (
-    <section ref={ref} className={`reveal ${desktop ? 'border-t border-divisor pt-10' : 'px-canva pb-10 pt-8'}`} aria-labelledby="ficha-preguntas-titulo">
+    <section ref={ref} className={"reveal border-t border-line pt-10 desktop:border-divisor"} aria-labelledby="ficha-preguntas-titulo">
       <TituloFicha id="ficha-preguntas-titulo">Preguntas sobre este producto</TituloFicha>
 
       <div className="mt-5 flex flex-col gap-3 tablet:mt-6 tablet:flex-row tablet:items-center">
@@ -64,9 +65,9 @@ function PreguntasInterno({ product }: { product: Product }) {
         {q.length > 0 && (sinParecidas ? `Nadie ha preguntado eso todavía. Envíala y ${tienda} te responde.` : 'Estas preguntas ya respondidas se parecen a la tuya.')}
       </p>
 
-      <Accordion contrast="on-canva" className="mt-6">
+      <Accordion contrast={desktop ? 'on-canva' : 'on-card'} className="mt-6">
         {lista.map((p) => (
-          <AccordionItem key={p.id} value={p.id} title={p.pregunta} icon={false}>
+          <AccordionItem key={p.id} value={p.id} title={p.pregunta} icon={false} className={nuevas.includes(p) ? 'mov-entra' : undefined}>
             <p className="max-w-[70ch] self-stretch text-[14px] font-light leading-5 text-apoyo">{p.respuesta ?? `Pendiente de respuesta de ${tienda}`}</p>
           </AccordionItem>
         ))}

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "@fontsource-variable/roboto";
+@import "./motion/base.css";
+@import "./motion/comunes.css";
+@import "./motion/inicio.css";
+@import "./motion/ficha.css";
 
 /*
  * Tokens, fuentes y utilidades de los componentes: antonia-bookcase/style.css (se importa en main.tsx).
@@ -387,6 +391,12 @@ body {
   .punto:active { scale: 1; }
 }
 
+/* Reparto de reseñas (Figma AlCarrito 2064:178793): pista gris claro y porcentaje en píldora clara, con tokens de CAOS. */
+.reparto li { height: 20px; }
+.reparto [role="progressbar"] > div { background: var(--color-ds-background-general-gray-fifth); }
+.reparto [data-figma-part="Container"] { background: var(--color-ds-background-general-gray-secondary-unicolor); }
+.reparto [data-figma-part="Percentage"] { color: var(--color-ds-text-neutral-black-unicolor); }
+
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -398,7 +408,6 @@ body {
 .aviso-scroll { animation: aviso-scroll 2s ease-in-out infinite; }
 @keyframes aviso-scroll { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } }
 @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
-.animate-pop { animation: pop .45s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

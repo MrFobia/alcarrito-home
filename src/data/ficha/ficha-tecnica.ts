@@ -13,7 +13,7 @@ export type DatosFichaTecnica = {
   etiquetas: [{ label: string; texto: string }, { label: string; texto: string }]
   /** Filas visibles, repartidas en dos columnas. */
   filas: FilaFicha[]
-  /** Filas que se despliegan con «Ver ficha técnica completa». Sin ellas, el enlace no aparece. */
+  /** Filas que se despliegan con «Ver más especificaciones». Sin ellas, el enlace no aparece. */
   filasExtra?: FilaFicha[]
 }
 
@@ -27,7 +27,7 @@ export const fichaTecnica: Record<string, DatosFichaTecnica> = {
     imagen: lente,
     alt: 'Cámara con su lente gran angular desmontado',
     etiquetas: [
-      { label: 'BAYONETA', texto: 'Lente intercambiable' },
+      { label: 'LENTE', texto: 'Lente gran angular desmontable' },
       { label: 'SENSOR', texto: '24 MP · Video HD 1080p' },
     ],
     filas: [

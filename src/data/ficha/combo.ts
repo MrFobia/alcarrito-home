@@ -15,7 +15,7 @@ export const combos: Record<string, DatosCombo> = {
       { id: 'camaraDV', label: 'Esta cámara', price: 1249900 },
       { id: 'sd64', label: 'Tarjeta SD 64 GB', price: 49900 },
       { id: 'bolsoDV', label: 'Bolso DV HD', price: 119900 },
-      { id: 'kitBaterias', label: 'Kit baterías', price: 89900 },
+      { id: 'kitBaterias', label: 'Kit baterías x2', price: 89900 },
     ],
   },
 }

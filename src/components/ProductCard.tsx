@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { ProductCard as CardProducto } from 'antonia-bookcase'
 import { formatCOP, lineKey, type Product } from '../data/catalog'
 import { shortName } from '../data/ficha/productos'
@@ -7,6 +7,17 @@ import { productHref } from '../router'
 import { WIDE, useMedia } from '../useMedia'
 
 type Props = { product: Product; height: number; /** Alto entre 768 y 1279 px, si la fila cambia. */ tabletHeight?: number; small?: boolean; className?: string }
+
+/** true si `activo` pasó de no a sí con la tarjeta ya en pantalla: lo que se ve al montar no se anima. */
+function useRecienActivado(activo: boolean) {
+  const [previo, setPrevio] = useState(activo)
+  const [recien, setRecien] = useState(false)
+  if (previo !== activo) {
+    setPrevio(activo)
+    setRecien(activo)
+  }
+  return recien
+}
 
 /**
  * Product card de CAOS conectada al carrito y a los favoritos. Aquí solo se decide el alto que ocupa en cada cuadrícula y
@@ -19,6 +30,8 @@ export function ProductCard({ product: p, height, tabletHeight = height, small, 
   const key = lineKey(p)
   const cantidad = lines.find((l) => lineKey(l.product) === key)?.qty ?? 0
   const nombre = shortName[p.id] ?? p.name
+  const marcado = useRecienActivado(fav)
+  const agregado = useRecienActivado(cantidad > 0)
 
   return (
     <CardProducto
@@ -35,8 +48,9 @@ export function ProductCard({ product: p, height, tabletHeight = height, small, 
       favorite={fav}
       favoriteLabel={`Guardar ${nombre} en favoritos`}
       onFavoriteChange={() => toggleFav(p.id)}
+      favoriteButtonProps={{ className: marcado ? 'fav-pop' : undefined }}
       style={{ '--pc-h': `${height}px`, '--pc-t': `${tabletHeight}px`, '--pc-m': `${small ? height : Math.min(400, Math.max(280, height))}px` } as CSSProperties}
-      className={`pcard min-w-0 ${className}`}
+      className={`pcard min-w-0 ${agregado ? 'pcard-entra' : ''} ${className}`}
     />
   )
 }
